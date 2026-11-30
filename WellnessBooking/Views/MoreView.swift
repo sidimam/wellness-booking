@@ -56,8 +56,8 @@ struct MoreView: View {
                         NavigationLink { ServerProfilesView() } label: { Label(engine.serverUser?.isAdmin == true ? "Profili mywellness (\(engine.profiles.count))" : "Collega il mio account mywellness", systemImage: engine.serverUser?.isAdmin == true ? "person.2" : "person.crop.circle.badge.plus") }
                     }
                     NavigationLink { ServerSettingsView() } label: { Label("Scheduler e osservazione", systemImage: "clock.badge") }
-                    NavigationLink { CloudflareAccessView() } label: {
-                        LabeledContent { Text(engine.cfAccessClientID.isEmpty ? "No" : "Attivo").foregroundStyle(.secondary) } label: { Label("Cloudflare Access", systemImage: "cloud.fill") }
+                    NavigationLink { HeadersView() } label: {
+                        LabeledContent { Text(engine.gatewayHeadersSummary).foregroundStyle(.secondary) } label: { Label("Header", systemImage: "list.bullet.rectangle") }
                     }
                     if let s = engine.serverStatus {
                         LabeledContent { Text(s.push ? "attivo" : "non configurato").foregroundStyle(s.push ? .green : .orange) } label: { Label("Push dal gateway", systemImage: "bell.and.waves.left.and.right") }

@@ -1083,34 +1083,6 @@
         }
       }
     },
-    "Attivo": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiv"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Active"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actif"
-          }
-        }
-      }
-    },
     "Autore": {
       "localizations": {
         "de": {
@@ -1619,34 +1591,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cours complet : j'entre en liste d'attente et l'observation réserve dès qu'une place se libère."
-          }
-        }
-      }
-    },
-    "Cloudflare Access": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cloudflare Access"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cloudflare Access"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cloudflare Access"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cloudflare Access"
           }
         }
       }
@@ -6137,34 +6081,6 @@
         }
       }
     },
-    "Rimuovi service token": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service-Token entfernen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove service token"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eliminar service token"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer le service token"
-          }
-        }
-      }
-    },
     "Riprova": {
       "localizations": {
         "de": {
@@ -6697,34 +6613,6 @@
         }
       }
     },
-    "Se l'indirizzo del gateway è protetto da Cloudflare Access, l'app invia queste intestazioni su ogni richiesta (come Unraid Drive). Lascia vuoto per disattivare. I valori restano nel Keychain di questo iPhone.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ist die Gateway-Adresse durch Cloudflare Access geschützt, sendet die App diese Header bei jeder Anfrage (wie Unraid Drive). Leer lassen zum Deaktivieren. Die Werte bleiben im Schlüsselbund dieses iPhones."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If the gateway address is protected by Cloudflare Access, the app sends these headers on every request (like Unraid Drive). Leave empty to disable. Values stay in this iPhone's Keychain."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si la dirección del gateway está protegida por Cloudflare Access, la app envía estas cabeceras en cada petición (como Unraid Drive). Déjalo vacío para desactivar. Los valores quedan en el llavero de este iPhone."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si l'adresse du gateway est protégée par Cloudflare Access, l'app envoie ces en-têtes à chaque requête (comme Unraid Drive). Laissez vide pour désactiver. Les valeurs restent dans le trousseau de cet iPhone."
-          }
-        }
-      }
-    },
     "Se una classe è piena, l'app entra in lista d'attesa e controlla di continuo i posti: appena qualcuno disdice, prenota al volo e ti avvisa con una notifica prioritaria, anche su Apple Watch.": {
       "localizations": {
         "de": {
@@ -6889,62 +6777,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Serveur maison (wellness-gateway)"
-          }
-        }
-      }
-    },
-    "Service token": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service-Token"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service token"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service token"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service token"
-          }
-        }
-      }
-    },
-    "Service token dell'applicazione Access che protegge l'indirizzo del gateway (Zero Trust → Access → Service Auth). Inviato come intestazione su ogni richiesta.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service-Token der Access-Anwendung, die die Gateway-Adresse schützt (Zero Trust → Access → Service Auth). Wird bei jeder Anfrage als Header gesendet."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service token of the Access application protecting the gateway address (Zero Trust → Access → Service Auth). Sent as a header on every request."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service token de la aplicación Access que protege la dirección del gateway (Zero Trust → Access → Service Auth). Se envía como cabecera en cada petición."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service token de l'application Access qui protège l'adresse du gateway (Zero Trust → Access → Service Auth). Envoyé en en-tête à chaque requête."
           }
         }
       }
@@ -11293,6 +11125,454 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auch um"
+          }
+        }
+      }
+    },
+    "Header": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Header"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Headers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabeceras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En-têtes"
+          }
+        }
+      }
+    },
+    "Aggiungi header": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Header hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add header"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir cabecera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un en-tête"
+          }
+        }
+      }
+    },
+    "Nome (es. X-Api-Key)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name (z. B. X-Api-Key)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name (e.g. X-Api-Key)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre (p. ej. X-Api-Key)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom (ex. X-Api-Key)"
+          }
+        }
+      }
+    },
+    "Valore": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeur"
+          }
+        }
+      }
+    },
+    "Manca il nome.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Name fehlt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name is missing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta el nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nom manque."
+          }
+        }
+      }
+    },
+    "Nome non valido: solo lettere, cifre e - _ . senza spazi.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungültiger Name: nur Buchstaben, Ziffern und - _ . ohne Leerzeichen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid name: letters, digits and - _ . only, no spaces."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre no válido: solo letras, cifras y - _ . sin espacios."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom non valide : uniquement lettres, chiffres et - _ . sans espaces."
+          }
+        }
+      }
+    },
+    "Nome non valido: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungültiger Name: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid name: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre no válido: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom non valide : %@"
+          }
+        }
+      }
+    },
+    "Questo header lo gestisce l'app: non viene mandato.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Header setzt die App selbst: er wird nicht gesendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app sets this header itself: it is not sent."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app gestiona esta cabecera: no se envía."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'app gère cet en-tête elle-même : il n'est pas envoyé."
+          }
+        }
+      }
+    },
+    "Due header hanno lo stesso nome.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei Header haben denselben Namen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two headers have the same name."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos cabeceras tienen el mismo nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux en-têtes ont le même nom."
+          }
+        }
+      }
+    },
+    "%lld attivi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld aktiv"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld active"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld activas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld actifs"
+          }
+        }
+      }
+    },
+    "Nessuno": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun"
+          }
+        }
+      }
+    },
+    "Salvato": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesichert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistré"
+          }
+        }
+      }
+    },
+    "Aggiungi gli header di Cloudflare Access": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudflare-Access-Header hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the Cloudflare Access headers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir las cabeceras de Cloudflare Access"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter les en-têtes Cloudflare Access"
+          }
+        }
+      }
+    },
+    "Con l'interruttore spento gli header restano salvati ma non partono.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei ausgeschaltetem Schalter bleiben die Header gespeichert, werden aber nicht gesendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the switch off the headers stay saved but are not sent."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con el interruptor apagado las cabeceras quedan guardadas pero no se envían."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrupteur désactivé, les en-têtes restent enregistrés mais ne sont pas envoyés."
+          }
+        }
+      }
+    },
+    "Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token (Zero Trust → Access → Service Auth). Con + aggiungi altri header: partono su ogni richiesta al gateway.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CF-Access-Client-Id und CF-Access-Client-Secret sind vorbereitet: Client Id und Client Secret des Service-Tokens (Zero Trust → Access → Service Auth). Mit + fügst du weitere Header hinzu: Sie werden bei jeder Anfrage an das Gateway gesendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CF-Access-Client-Id and CF-Access-Client-Secret are ready: the Client Id and Client Secret of the service token (Zero Trust → Access → Service Auth). Add more headers with +: they are sent with every request to the gateway."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CF-Access-Client-Id y CF-Access-Client-Secret ya están listas: Client Id y Client Secret del service token (Zero Trust → Access → Service Auth). Con + añades otras cabeceras: se envían en cada solicitud al gateway."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CF-Access-Client-Id et CF-Access-Client-Secret sont prêts : Client Id et Client Secret du service token (Zero Trust → Access → Service Auth). Avec + ajoutez d'autres en-têtes : ils partent avec chaque requête vers le gateway."
+          }
+        }
+      }
+    },
+    "Header HTTP che l'app aggiunge a ogni richiesta al gateway. Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token di Cloudflare Access (Zero Trust → Access → Service Auth). Con + ne aggiungi altri; scorri a sinistra per toglierne uno. Un header senza valore non parte. I valori restano nel Keychain di questo iPhone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP-Header, die die App jeder Anfrage an das Gateway hinzufügt. CF-Access-Client-Id und CF-Access-Client-Secret sind vorbereitet: Client Id und Client Secret des Cloudflare-Access-Service-Tokens (Zero Trust → Access → Service Auth). Mit + fügst du weitere hinzu; nach links wischen entfernt einen. Ein Header ohne Wert wird nicht gesendet. Die Werte bleiben im Schlüsselbund dieses iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP headers the app adds to every request to the gateway. CF-Access-Client-Id and CF-Access-Client-Secret are ready: the Client Id and Client Secret of the Cloudflare Access service token (Zero Trust → Access → Service Auth). Add more with +; swipe left to remove one. A header without a value is not sent. The values stay in this iPhone's Keychain."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cabeceras HTTP que la app añade a cada solicitud al gateway. CF-Access-Client-Id y CF-Access-Client-Secret ya están listas: Client Id y Client Secret del service token de Cloudflare Access (Zero Trust → Access → Service Auth). Con + añades otras; desliza a la izquierda para quitar una. Una cabecera sin valor no se envía. Los valores se quedan en el llavero de este iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En-têtes HTTP que l'app ajoute à chaque requête vers le gateway. CF-Access-Client-Id et CF-Access-Client-Secret sont prêts : Client Id et Client Secret du service token Cloudflare Access (Zero Trust → Access → Service Auth). Avec + ajoutez-en d'autres ; balayez vers la gauche pour en retirer un. Un en-tête sans valeur n'est pas envoyé. Les valeurs restent dans le trousseau de cet iPhone."
           }
         }
       }

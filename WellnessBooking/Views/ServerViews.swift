@@ -9,8 +9,7 @@ struct ServerLoginFields: View {
     @Binding var busy: Bool
     var onSuccess: () -> Void = {}
     @State private var useAccess = false
-    @State private var cfID = ""
-    @State private var cfSecret = ""
+    @State private var headers: [CustomHeader] = []
 
     var body: some View {
         TextField("https://booking.manieridimambro.it", text: $url)
@@ -19,50 +18,137 @@ struct ServerLoginFields: View {
         PasswordField(title: "Password del gateway", text: $password)
         Toggle(isOn: $useAccess.animation()) { Label("Connessione tramite Cloudflare Access", systemImage: "cloud.fill") }
         if useAccess {
-            TextField("CF-Access-Client-Id", text: $cfID).textInputAutocapitalization(.never).autocorrectionDisabled().font(.footnote.monospaced())
-            PasswordField(title: "CF-Access-Client-Secret", text: $cfSecret, contentType: .oneTimeCode, monospaced: true)
-            Text("Service token dell'applicazione Access che protegge l'indirizzo del gateway (Zero Trust → Access → Service Auth). Inviato come intestazione su ogni richiesta.")
+            HeaderRows(headers: $headers)
+            if let p = headers.saveProblem { Label(p, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange) }
+            Text("Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token (Zero Trust → Access → Service Auth). Con + aggiungi altri header: partono su ogni richiesta al gateway.")
                 .font(.caption).foregroundStyle(.secondary)
         }
         Button {
             busy = true
             Task {
-                await engine.setCloudflareAccess(clientID: useAccess ? cfID : "", clientSecret: useAccess ? cfSecret : "")
+                await engine.saveGatewayHeaders(headers, on: useAccess)
                 if await engine.serverLogin(url: url, username: username, password: password) { onSuccess() }
                 busy = false
             }
         } label: {
             HStack { Label("Collega al gateway", systemImage: "server.rack"); Spacer(); if busy { ProgressView() } }
         }
-        .disabled(url.isEmpty || username.isEmpty || password.isEmpty || busy || (useAccess && (cfID.isEmpty || cfSecret.isEmpty)))
-        .onAppear { cfID = engine.cfAccessClientID; cfSecret = engine.cfAccessClientSecret; useAccess = !cfID.isEmpty }
+        .disabled(url.isEmpty || username.isEmpty || password.isEmpty || busy
+                  || (useAccess && (headers.activeCount == 0 || headers.saveProblem != nil)))
+        .onAppear { headers = HeadersView.initial(engine); useAccess = engine.gatewayHeadersOn }
     }
 }
 
-/// Modifica del service token Cloudflare Access a gateway già collegato.
-struct CloudflareAccessView: View {
+/// Righe degli header (nome e valore) con «Aggiungi header» in fondo; scorri a sinistra per togliere una riga.
+/// I valori dei nomi che sembrano segreti (secret, token, key…) sono nascosti, con l'occhio per vederli.
+struct HeaderRows: View {
+    @Binding var headers: [CustomHeader]
+    @FocusState private var focused: UUID?
+
+    var body: some View {
+        ForEach($headers) { $h in
+            VStack(alignment: .leading, spacing: 6) {
+                TextField("Nome (es. X-Api-Key)", text: $h.name)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .font(.footnote.monospaced().weight(.semibold))
+                    .focused($focused, equals: h.id)
+                if h.looksSecret {
+                    PasswordField(title: "Valore", text: $h.value, contentType: .oneTimeCode, monospaced: true)
+                } else {
+                    TextField("Valore", text: $h.value)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled().font(.footnote.monospaced())
+                }
+                if let w = h.warning { Label(w, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange) }
+            }
+            .padding(.vertical, 2)
+        }
+        .onDelete { headers.remove(atOffsets: $0) }
+        Button {
+            let h = CustomHeader(name: "", value: "")
+            headers.append(h)
+            focused = h.id
+        } label: { Label("Aggiungi header", systemImage: "plus.circle.fill") }
+    }
+}
+
+/// Pagina «Header» (Altro › Server di casa): interruttore di Cloudflare Access e header aggiunti a ogni richiesta al
+/// gateway. Di base CF-Access-Client-Id e CF-Access-Client-Secret; con «+» se ne aggiungono altri.
+struct HeadersView: View {
     @EnvironmentObject var engine: BookingEngine
-    @Environment(\.dismiss) private var dismiss
-    @State private var cfID = ""
-    @State private var cfSecret = ""
+    @State private var on = false
+    @State private var headers: [CustomHeader] = []
+    @State private var loaded = false
+    @State private var error: String?
+    @State private var saved = false
+
+    /// Elenco da mostrare: quello salvato, o le due voci di Cloudflare Access se è vuoto.
+    static func initial(_ engine: BookingEngine) -> [CustomHeader] {
+        let h = engine.gatewayHeaders
+        return h.isEmpty ? CustomHeader.cloudflareDefaults : h
+    }
+
     var body: some View {
         Form {
             Section {
-                TextField("CF-Access-Client-Id", text: $cfID).textInputAutocapitalization(.never).autocorrectionDisabled().font(.footnote.monospaced())
-                PasswordField(title: "CF-Access-Client-Secret", text: $cfSecret, contentType: .oneTimeCode, monospaced: true)
-            } header: { Text("Service token") } footer: {
-                Text("Se l'indirizzo del gateway è protetto da Cloudflare Access, l'app invia queste intestazioni su ogni richiesta (come Unraid Drive). Lascia vuoto per disattivare. I valori restano nel Keychain di questo iPhone.")
+                Toggle(isOn: $on.animation()) { Label("Connessione tramite Cloudflare Access", systemImage: "cloud.fill") }
+            } footer: {
+                Text("Con l'interruttore spento gli header restano salvati ma non partono.")
+            }
+            if on {
+                Section {
+                    HeaderRows(headers: $headers)
+                } header: { Text("Header") } footer: {
+                    Text("Header HTTP che l'app aggiunge a ogni richiesta al gateway. Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token di Cloudflare Access (Zero Trust → Access → Service Auth). Con + ne aggiungi altri; scorri a sinistra per toglierne uno. Un header senza valore non parte. I valori restano nel Keychain di questo iPhone.")
+                }
+                if !headers.hasCloudflare {
+                    Section {
+                        Button { restoreCloudflare() } label: { Label("Aggiungi gli header di Cloudflare Access", systemImage: "lock.shield") }
+                    }
+                }
             }
             Section {
-                Button("Salva") { Task { await engine.setCloudflareAccess(clientID: cfID, clientSecret: cfSecret); await engine.refreshServer(force: true); dismiss() } }
-                if !engine.cfAccessClientID.isEmpty {
-                    Button("Rimuovi service token", role: .destructive) { Task { await engine.setCloudflareAccess(clientID: "", clientSecret: ""); dismiss() } }
+                Button { Task { await save() } } label: { Label("Salva", systemImage: "checkmark.circle") }
+                    .disabled(!changed)
+                if let error { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.callout) }
+                if saved && !changed { Label("Salvato", systemImage: "checkmark").foregroundStyle(.green) }
+            }
+        }
+        .navigationTitle("Header")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if on {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { headers.append(CustomHeader(name: "", value: "")) } label: { Image(systemName: "plus") }
+                        .accessibilityLabel(Text("Aggiungi header"))
                 }
             }
         }
-        .navigationTitle("Cloudflare Access")
-        .navigationBarTitleDisplayMode(.inline)
-        .onAppear { cfID = engine.cfAccessClientID; cfSecret = engine.cfAccessClientSecret }
+        .onAppear {
+            guard !loaded else { return }
+            loaded = true
+            on = engine.gatewayHeadersOn
+            headers = HeadersView.initial(engine)
+        }
+    }
+
+    /// Confronto per nome e valore con quanto è salvato (gli id non contano).
+    private var changed: Bool {
+        func pairs(_ h: [CustomHeader]) -> [[String]] { h.cleaned.map { [$0.name, $0.value] } }
+        return on != engine.gatewayHeadersOn || pairs(headers) != pairs(engine.gatewayHeaders)
+    }
+
+    private func restoreCloudflare() {
+        let names = Set(headers.map { $0.trimmedName.lowercased() })
+        for d in CustomHeader.cloudflareDefaults where !names.contains(d.name.lowercased()) { headers.append(d) }
+    }
+
+    private func save() async {
+        error = nil
+        if on, let p = headers.saveProblem { error = p; return }
+        await engine.saveGatewayHeaders(headers, on: on)
+        headers = HeadersView.initial(engine)
+        saved = true
+        if engine.isServerMode { await engine.refreshServer(force: true) }
     }
 }
 

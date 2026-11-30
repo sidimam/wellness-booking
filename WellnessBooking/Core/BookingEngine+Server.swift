@@ -4,18 +4,38 @@ import SwiftUI
 /// Modalità server: l'app è il telecomando del container wellness-gateway su Unraid.
 extension BookingEngine {
     var serverUsername: String { Keychain.get("gw.username") ?? "" }
-    var cfAccessClientID: String { Keychain.get("gw.cf-id") ?? "" }
-    var cfAccessClientSecret: String { Keychain.get("gw.cf-secret") ?? "" }
-    var cfAccessHeaders: [String: String] {
-        guard !cfAccessClientID.isEmpty, !cfAccessClientSecret.isEmpty else { return [:] }
-        return ["CF-Access-Client-Id": cfAccessClientID, "CF-Access-Client-Secret": cfAccessClientSecret]
+    /// Header aggiunti a ogni richiesta al gateway (pagina «Header»), nel Keychain come JSON in `gw.headers`.
+    /// Le build fino alla 25 tenevano solo il service token di Cloudflare Access in `gw.cf-id` e `gw.cf-secret`:
+    /// finché non si salva la pagina nuova, quei due valori diventano le due voci predefinite.
+    var gatewayHeaders: [CustomHeader] {
+        if let s = Keychain.get("gw.headers"), let list = try? JSONDecoder().decode([CustomHeader].self, from: Data(s.utf8)) { return list }
+        return [CustomHeader(name: CustomHeader.cfID, value: Keychain.get("gw.cf-id") ?? ""),
+                CustomHeader(name: CustomHeader.cfSecret, value: Keychain.get("gw.cf-secret") ?? "")]
     }
-    /// Salva (o cancella) il service token Cloudflare Access usato su ogni richiesta al gateway.
-    func setCloudflareAccess(clientID: String, clientSecret: String) async {
-        let id = clientID.trimmingCharacters(in: .whitespacesAndNewlines), sec = clientSecret.trimmingCharacters(in: .whitespacesAndNewlines)
-        if id.isEmpty || sec.isEmpty { Keychain.delete("gw.cf-id"); Keychain.delete("gw.cf-secret") }
-        else { Keychain.set(id, for: "gw.cf-id"); Keychain.set(sec, for: "gw.cf-secret") }
-        await gateway.setExtraHeaders(cfAccessHeaders)
+    /// Interruttore «Connessione tramite Cloudflare Access»: con l'interruttore spento gli header restano salvati ma non partono.
+    var gatewayHeadersOn: Bool {
+        if let v = Keychain.get("gw.headers-on") { return v == "1" }
+        return !(Keychain.get("gw.cf-id") ?? "").isEmpty
+    }
+    /// Header che partono davvero: interruttore acceso, nome valido, valore non vuoto.
+    var activeGatewayHeaders: [String: String] {
+        guard gatewayHeadersOn else { return [:] }
+        var out: [String: String] = [:]
+        for h in gatewayHeaders where h.isSendable { out[h.trimmedName] = h.trimmedValue }
+        return out
+    }
+    /// Riga di riepilogo in Altro: «No» se spento, altrimenti quanti header partono.
+    var gatewayHeadersSummary: String {
+        guard gatewayHeadersOn else { return String(localized: "No") }
+        let n = gatewayHeaders.activeCount
+        return n == 0 ? String(localized: "Nessuno") : String(localized: "\(n) attivi")
+    }
+    /// Salva elenco e interruttore e li applica subito alle richieste al gateway.
+    func saveGatewayHeaders(_ list: [CustomHeader], on: Bool) async {
+        if let d = try? JSONEncoder().encode(list.cleaned) { Keychain.set(String(decoding: d, as: UTF8.self), for: "gw.headers") }
+        Keychain.set(on ? "1" : "0", for: "gw.headers-on")
+        Keychain.delete("gw.cf-id"); Keychain.delete("gw.cf-secret")
+        await gateway.setExtraHeaders(activeGatewayHeaders)
         objectWillChange.send()
     }
     var gatewayHostLabel: String {
@@ -25,7 +45,7 @@ extension BookingEngine {
     }
 
     func restoreServer() async {
-        await gateway.setExtraHeaders(cfAccessHeaders)
+        await gateway.setExtraHeaders(activeGatewayHeaders)
         guard Keychain.get("gw.token") != nil else { return }
         do {
             let me = try await gateway.me()
@@ -50,7 +70,7 @@ extension BookingEngine {
         guard let base = URL(string: url.trimmingCharacters(in: .whitespaces)), base.scheme != nil else {
             lastError = String(localized: "Indirizzo del server non valido"); return false
         }
-        await gateway.configure(baseURL: base, token: nil, extraHeaders: cfAccessHeaders)
+        await gateway.configure(baseURL: base, token: nil, extraHeaders: activeGatewayHeaders)
         do {
             let r = try await gateway.login(username: username, password: password, deviceName: UIDevice.current.name)
             settings.serverURL = base.absoluteString
