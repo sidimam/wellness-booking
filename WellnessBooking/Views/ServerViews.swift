@@ -9,10 +9,14 @@ struct ServerLoginFields: View {
     @Binding var busy: Bool
     var onSuccess: () -> Void = {}
     @State private var headers: [CustomHeader] = []
+    @State private var loaded = false
 
     var body: some View {
         TextField("https://booking.manieridimambro.it", text: $url)
             .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.URL)
+            // Caricati dal primo campo, che è sempre visibile: nel walkthrough il modulo sta in un riquadro basso e le righe
+            // in fondo (pulsante compreso) nascono solo scorrendo, quindi un onAppear lì non partiva e le righe restavano vuote.
+            .onAppear { guard !loaded else { return }; loaded = true; headers = HeadersView.initial(engine) }
         TextField("Nome utente del gateway", text: $username).textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.username)
         PasswordField(title: "Password del gateway", text: $password)
         HeaderRows(headers: $headers)
@@ -30,7 +34,6 @@ struct ServerLoginFields: View {
             HStack { Label("Collega al gateway", systemImage: "server.rack"); Spacer(); if busy { ProgressView() } }
         }
         .disabled(url.isEmpty || username.isEmpty || password.isEmpty || busy || headers.saveProblem != nil)
-        .onAppear { headers = HeadersView.initial(engine) }
     }
 }
 

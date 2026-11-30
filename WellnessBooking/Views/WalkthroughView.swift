@@ -57,7 +57,7 @@ struct WalkthroughView: View {
                 ServerLoginFields(url: $gwURL, username: $gwUser, password: $gwPass, busy: $gwBusy) { done() }
                 if let e = engine.lastError, !gwUser.isEmpty { Text(e).font(.footnote).foregroundStyle(.red) }
             }
-            .frame(height: 260).scrollContentBackground(.hidden)
+            .frame(height: 340).scrollContentBackground(.hidden)
             Button("Continua senza server") { withAnimation { page = 3 } }.font(.footnote)
             Spacer()
         }
