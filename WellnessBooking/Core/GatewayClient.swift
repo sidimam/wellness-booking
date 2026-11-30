@@ -287,7 +287,7 @@ actor GatewayClient {
             if let ct = http.value(forHTTPHeaderField: "Content-Type"), ct.contains("text/html") {
                 let host = http.url?.host ?? ""
                 let msg = host.hasSuffix("cloudflareaccess.com") || http.statusCode == 302 || http.statusCode == 403
-                    ? String(localized: "Bloccato da Cloudflare Access: attiva \"Connessione tramite Cloudflare Access\" e inserisci Client ID e Client Secret del service token.")
+                    ? String(localized: "Bloccato da Cloudflare Access: in Altro › Header scrivi in CF-Access-Client-Id e CF-Access-Client-Secret il Client Id e il Client Secret del service token.")
                     : String(localized: "Il server ha risposto con una pagina web (proxy o Cloudflare Access?)")
                 throw Failure(message: msg, status: http.statusCode)
             }

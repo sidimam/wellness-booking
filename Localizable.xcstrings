@@ -1223,34 +1223,6 @@
         }
       }
     },
-    "Bloccato da Cloudflare Access: attiva \"Connessione tramite Cloudflare Access\" e inserisci Client ID e Client Secret del service token.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Von Cloudflare Access blockiert: aktiviere „Verbindung über Cloudflare Access“ und gib Client ID und Client Secret des Service-Tokens ein."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blocked by Cloudflare Access: turn on \"Connect through Cloudflare Access\" and enter the service token Client ID and Client Secret."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bloqueado por Cloudflare Access: activa \"Conexión mediante Cloudflare Access\" e introduce Client ID y Client Secret del service token."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bloqué par Cloudflare Access : activez « Connexion via Cloudflare Access » et saisissez le Client ID et le Client Secret du service token."
-          }
-        }
-      }
-    },
     "Blu": {
       "localizations": {
         "de": {
@@ -1900,34 +1872,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connectée en tant que %@"
-          }
-        }
-      }
-    },
-    "Connessione tramite Cloudflare Access": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbindung über Cloudflare Access"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connect through Cloudflare Access"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conexión mediante Cloudflare Access"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connexion via Cloudflare Access"
           }
         }
       }
@@ -11493,62 +11437,6 @@
         }
       }
     },
-    "Con l'interruttore spento gli header restano salvati ma non partono.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bei ausgeschaltetem Schalter bleiben die Header gespeichert, werden aber nicht gesendet."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With the switch off the headers stay saved but are not sent."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con el interruptor apagado las cabeceras quedan guardadas pero no se envían."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Interrupteur désactivé, les en-têtes restent enregistrés mais ne sont pas envoyés."
-          }
-        }
-      }
-    },
-    "Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token (Zero Trust → Access → Service Auth). Con + aggiungi altri header: partono su ogni richiesta al gateway.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CF-Access-Client-Id und CF-Access-Client-Secret sind vorbereitet: Client Id und Client Secret des Service-Tokens (Zero Trust → Access → Service Auth). Mit + fügst du weitere Header hinzu: Sie werden bei jeder Anfrage an das Gateway gesendet."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CF-Access-Client-Id and CF-Access-Client-Secret are ready: the Client Id and Client Secret of the service token (Zero Trust → Access → Service Auth). Add more headers with +: they are sent with every request to the gateway."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CF-Access-Client-Id y CF-Access-Client-Secret ya están listas: Client Id y Client Secret del service token (Zero Trust → Access → Service Auth). Con + añades otras cabeceras: se envían en cada solicitud al gateway."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CF-Access-Client-Id et CF-Access-Client-Secret sont prêts : Client Id et Client Secret du service token (Zero Trust → Access → Service Auth). Avec + ajoutez d'autres en-têtes : ils partent avec chaque requête vers le gateway."
-          }
-        }
-      }
-    },
     "Header HTTP che l'app aggiunge a ogni richiesta al gateway. Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token di Cloudflare Access (Zero Trust → Access → Service Auth). Con + ne aggiungi altri; scorri a sinistra per toglierne uno. Un header senza valore non parte. I valori restano nel Keychain di questo iPhone.": {
       "localizations": {
         "de": {
@@ -11573,6 +11461,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "En-têtes HTTP que l'app ajoute à chaque requête vers le gateway. CF-Access-Client-Id et CF-Access-Client-Secret sont prêts : Client Id et Client Secret du service token Cloudflare Access (Zero Trust → Access → Service Auth). Avec + ajoutez-en d'autres ; balayez vers la gauche pour en retirer un. Un en-tête sans valeur n'est pas envoyé. Les valeurs restent dans le trousseau de cet iPhone."
+          }
+        }
+      }
+    },
+    "Bloccato da Cloudflare Access: in Altro › Header scrivi in CF-Access-Client-Id e CF-Access-Client-Secret il Client Id e il Client Secret del service token.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von Cloudflare Access blockiert: Trage unter Mehr › Header in CF-Access-Client-Id und CF-Access-Client-Secret Client Id und Client Secret des Service-Tokens ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocked by Cloudflare Access: in More › Headers enter the service token Client Id and Client Secret in CF-Access-Client-Id and CF-Access-Client-Secret."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueado por Cloudflare Access: en Más › Cabeceras escribe en CF-Access-Client-Id y CF-Access-Client-Secret el Client Id y el Client Secret del service token."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqué par Cloudflare Access : dans Plus › En-têtes, saisissez dans CF-Access-Client-Id et CF-Access-Client-Secret le Client Id et le Client Secret du service token."
+          }
+        }
+      }
+    },
+    "Se l'indirizzo è protetto da Cloudflare Access, scrivi in CF-Access-Client-Id e CF-Access-Client-Secret il Client Id e il Client Secret del service token (Zero Trust → Access → Service Auth). Con + aggiungi altri header. Partono su ogni richiesta solo quelli con un valore.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist die Adresse durch Cloudflare Access geschützt, trage in CF-Access-Client-Id und CF-Access-Client-Secret Client Id und Client Secret des Service-Tokens ein (Zero Trust → Access → Service Auth). Mit + fügst du weitere Header hinzu. Gesendet werden bei jeder Anfrage nur Header mit einem Wert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the address is protected by Cloudflare Access, enter the service token Client Id and Client Secret in CF-Access-Client-Id and CF-Access-Client-Secret (Zero Trust → Access → Service Auth). Add more headers with +. Only headers with a value are sent with each request."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si la dirección está protegida por Cloudflare Access, escribe en CF-Access-Client-Id y CF-Access-Client-Secret el Client Id y el Client Secret del service token (Zero Trust → Access → Service Auth). Con + añades otras cabeceras. En cada solicitud solo se envían las que tienen un valor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si l'adresse est protégée par Cloudflare Access, saisissez dans CF-Access-Client-Id et CF-Access-Client-Secret le Client Id et le Client Secret du service token (Zero Trust → Access → Service Auth). Avec + ajoutez d'autres en-têtes. Seuls ceux qui ont une valeur partent avec chaque requête."
           }
         }
       }

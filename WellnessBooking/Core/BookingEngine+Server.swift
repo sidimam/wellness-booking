@@ -12,28 +12,21 @@ extension BookingEngine {
         return [CustomHeader(name: CustomHeader.cfID, value: Keychain.get("gw.cf-id") ?? ""),
                 CustomHeader(name: CustomHeader.cfSecret, value: Keychain.get("gw.cf-secret") ?? "")]
     }
-    /// Interruttore «Connessione tramite Cloudflare Access»: con l'interruttore spento gli header restano salvati ma non partono.
-    var gatewayHeadersOn: Bool {
-        if let v = Keychain.get("gw.headers-on") { return v == "1" }
-        return !(Keychain.get("gw.cf-id") ?? "").isEmpty
-    }
-    /// Header che partono davvero: interruttore acceso, nome valido, valore non vuoto.
+    /// Header che partono davvero: tutti quelli configurati, cioè con un nome valido e un valore. Nessun interruttore:
+    /// le due voci di Cloudflare Access vuote non partono.
     var activeGatewayHeaders: [String: String] {
-        guard gatewayHeadersOn else { return [:] }
         var out: [String: String] = [:]
         for h in gatewayHeaders where h.isSendable { out[h.trimmedName] = h.trimmedValue }
         return out
     }
-    /// Riga di riepilogo in Altro: «No» se spento, altrimenti quanti header partono.
+    /// Riga di riepilogo in Altro: «Nessuno» o quanti header partono.
     var gatewayHeadersSummary: String {
-        guard gatewayHeadersOn else { return String(localized: "No") }
         let n = gatewayHeaders.activeCount
         return n == 0 ? String(localized: "Nessuno") : String(localized: "\(n) attivi")
     }
-    /// Salva elenco e interruttore e li applica subito alle richieste al gateway.
-    func saveGatewayHeaders(_ list: [CustomHeader], on: Bool) async {
+    /// Salva l'elenco e lo applica subito alle richieste al gateway.
+    func saveGatewayHeaders(_ list: [CustomHeader]) async {
         if let d = try? JSONEncoder().encode(list.cleaned) { Keychain.set(String(decoding: d, as: UTF8.self), for: "gw.headers") }
-        Keychain.set(on ? "1" : "0", for: "gw.headers-on")
         Keychain.delete("gw.cf-id"); Keychain.delete("gw.cf-secret")
         await gateway.setExtraHeaders(activeGatewayHeaders)
         objectWillChange.send()

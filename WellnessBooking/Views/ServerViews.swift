@@ -8,7 +8,6 @@ struct ServerLoginFields: View {
     @Binding var password: String
     @Binding var busy: Bool
     var onSuccess: () -> Void = {}
-    @State private var useAccess = false
     @State private var headers: [CustomHeader] = []
 
     var body: some View {
@@ -16,26 +15,22 @@ struct ServerLoginFields: View {
             .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.URL)
         TextField("Nome utente del gateway", text: $username).textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.username)
         PasswordField(title: "Password del gateway", text: $password)
-        Toggle(isOn: $useAccess.animation()) { Label("Connessione tramite Cloudflare Access", systemImage: "cloud.fill") }
-        if useAccess {
-            HeaderRows(headers: $headers)
-            if let p = headers.saveProblem { Label(p, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange) }
-            Text("Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token (Zero Trust → Access → Service Auth). Con + aggiungi altri header: partono su ogni richiesta al gateway.")
-                .font(.caption).foregroundStyle(.secondary)
-        }
+        HeaderRows(headers: $headers)
+        if let p = headers.saveProblem { Label(p, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange) }
+        Text("Se l'indirizzo è protetto da Cloudflare Access, scrivi in CF-Access-Client-Id e CF-Access-Client-Secret il Client Id e il Client Secret del service token (Zero Trust → Access → Service Auth). Con + aggiungi altri header. Partono su ogni richiesta solo quelli con un valore.")
+            .font(.caption).foregroundStyle(.secondary)
         Button {
             busy = true
             Task {
-                await engine.saveGatewayHeaders(headers, on: useAccess)
+                await engine.saveGatewayHeaders(headers)
                 if await engine.serverLogin(url: url, username: username, password: password) { onSuccess() }
                 busy = false
             }
         } label: {
             HStack { Label("Collega al gateway", systemImage: "server.rack"); Spacer(); if busy { ProgressView() } }
         }
-        .disabled(url.isEmpty || username.isEmpty || password.isEmpty || busy
-                  || (useAccess && (headers.activeCount == 0 || headers.saveProblem != nil)))
-        .onAppear { headers = HeadersView.initial(engine); useAccess = engine.gatewayHeadersOn }
+        .disabled(url.isEmpty || username.isEmpty || password.isEmpty || busy || headers.saveProblem != nil)
+        .onAppear { headers = HeadersView.initial(engine) }
     }
 }
 
@@ -71,11 +66,10 @@ struct HeaderRows: View {
     }
 }
 
-/// Pagina «Header» (Altro › Server di casa): interruttore di Cloudflare Access e header aggiunti a ogni richiesta al
-/// gateway. Di base CF-Access-Client-Id e CF-Access-Client-Secret; con «+» se ne aggiungono altri.
+/// Pagina «Header» (Altro › Server di casa): header aggiunti a ogni richiesta al gateway. Di base CF-Access-Client-Id e
+/// CF-Access-Client-Secret (Cloudflare Access); con «+» se ne aggiungono altri. Parte ogni header con nome e valore.
 struct HeadersView: View {
     @EnvironmentObject var engine: BookingEngine
-    @State private var on = false
     @State private var headers: [CustomHeader] = []
     @State private var loaded = false
     @State private var error: String?
@@ -90,20 +84,13 @@ struct HeadersView: View {
     var body: some View {
         Form {
             Section {
-                Toggle(isOn: $on.animation()) { Label("Connessione tramite Cloudflare Access", systemImage: "cloud.fill") }
+                HeaderRows(headers: $headers)
             } footer: {
-                Text("Con l'interruttore spento gli header restano salvati ma non partono.")
+                Text("Header HTTP che l'app aggiunge a ogni richiesta al gateway. Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token di Cloudflare Access (Zero Trust → Access → Service Auth). Con + ne aggiungi altri; scorri a sinistra per toglierne uno. Un header senza valore non parte. I valori restano nel Keychain di questo iPhone.")
             }
-            if on {
+            if !headers.hasCloudflare {
                 Section {
-                    HeaderRows(headers: $headers)
-                } header: { Text("Header") } footer: {
-                    Text("Header HTTP che l'app aggiunge a ogni richiesta al gateway. Già pronti CF-Access-Client-Id e CF-Access-Client-Secret: Client Id e Client Secret del service token di Cloudflare Access (Zero Trust → Access → Service Auth). Con + ne aggiungi altri; scorri a sinistra per toglierne uno. Un header senza valore non parte. I valori restano nel Keychain di questo iPhone.")
-                }
-                if !headers.hasCloudflare {
-                    Section {
-                        Button { restoreCloudflare() } label: { Label("Aggiungi gli header di Cloudflare Access", systemImage: "lock.shield") }
-                    }
+                    Button { restoreCloudflare() } label: { Label("Aggiungi gli header di Cloudflare Access", systemImage: "lock.shield") }
                 }
             }
             Section {
@@ -116,17 +103,14 @@ struct HeadersView: View {
         .navigationTitle("Header")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if on {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { headers.append(CustomHeader(name: "", value: "")) } label: { Image(systemName: "plus") }
-                        .accessibilityLabel(Text("Aggiungi header"))
-                }
+            ToolbarItem(placement: .primaryAction) {
+                Button { headers.append(CustomHeader(name: "", value: "")) } label: { Image(systemName: "plus") }
+                    .accessibilityLabel(Text("Aggiungi header"))
             }
         }
         .onAppear {
             guard !loaded else { return }
             loaded = true
-            on = engine.gatewayHeadersOn
             headers = HeadersView.initial(engine)
         }
     }
@@ -134,7 +118,7 @@ struct HeadersView: View {
     /// Confronto per nome e valore con quanto è salvato (gli id non contano).
     private var changed: Bool {
         func pairs(_ h: [CustomHeader]) -> [[String]] { h.cleaned.map { [$0.name, $0.value] } }
-        return on != engine.gatewayHeadersOn || pairs(headers) != pairs(engine.gatewayHeaders)
+        return pairs(headers) != pairs(engine.gatewayHeaders)
     }
 
     private func restoreCloudflare() {
@@ -144,8 +128,8 @@ struct HeadersView: View {
 
     private func save() async {
         error = nil
-        if on, let p = headers.saveProblem { error = p; return }
-        await engine.saveGatewayHeaders(headers, on: on)
+        if let p = headers.saveProblem { error = p; return }
+        await engine.saveGatewayHeaders(headers)
         headers = HeadersView.initial(engine)
         saved = true
         if engine.isServerMode { await engine.refreshServer(force: true) }
