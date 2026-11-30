@@ -4,6 +4,18 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
+## Novità 1.2 (build 26, 30 novembre 2026)
+
+- **Header verso il gateway** (Altro › Header, e nel modulo «Collega al gateway»): `CF-Access-Client-Id` e
+  `CF-Access-Client-Secret` già pronti per Cloudflare Access, «+» per aggiungerne altri. Partono quelli con nome e valore,
+  senza interruttore.
+- **Persone del centro** (con il server di casa): classifica MOVEs settimanale e mensile, compagni di corso, scheda del socio
+  con lo storico delle lezioni; partecipanti nella scheda della lezione.
+- Regole del gateway con data di validità, limite settimanale e secondo tentativo («Prenoto … e alle …»); le lezioni di oggi
+  restano visibili fino a mezzanotte.
+- Il dettaglio di ogni build è nella pagina [Changelog](https://github.com/sidimam/wellness-booking/wiki/Changelog) della wiki
+  e in `changelog.md`.
+
 ## Novità 1.1 (build 2)
 
 - **Server di casa**: l'app si collega al container [wellness-gateway](https://github.com/sidimam/wellness-gateway) su Unraid,
