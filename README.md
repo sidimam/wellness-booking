@@ -4,6 +4,18 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
+## Novità 1.3 (build 28, 6 dicembre 2026)
+
+- **Aspetto come l'app del centro**: intestazione con la sfumatura del colore dell'app e titoli grandi bianchi, lezioni come
+  schede con immagine, orario, durata e pulsante **PRENOTA**; scheda della lezione con immagine grande, partecipanti,
+  istruttore, informazioni e «Massimo N partecipanti».
+- **Scheda «Centro»** (con il gateway 0.2.16 o successivo): avvisi del club con le chiusure e le **festività nazionali
+  italiane**. Nei giorni di chiusura il gateway non prova a prenotare: le lezioni seguite restano ferme come «Centro chiuso»
+  (viola, anche su Watch e widget) e ripartono da sole se la chiusura viene tolta. Gli amministratori aggiungono chiusure
+  (giorni o fascia oraria) e segnano aperta una festività.
+- Dalla build 27: voci del Portachiavi solo su questo dispositivo, redirect verso il gateway non seguiti, Face ID per
+  Avvia/Ferma da Siri con l'iPhone bloccato.
+
 ## Novità 1.2 (build 26, 30 novembre 2026)
 
 - **Header verso il gateway** (Altro › Header, e nel modulo «Collega al gateway»): `CF-Access-Client-Id` e
@@ -40,7 +52,9 @@ piena, tiene un **osservazione** che prende al volo i posti che si liberano.
   ultime ore utili (la disdetta è possibile fino a 2 h prima). Appena `availablePlaces > 0` chiama `Book`
   e manda una **notifica prioritaria** (Time Sensitive, passa Focus/Non disturbare, arriva su Apple Watch).
 - **Scheda lezione**: toccando una lezione si vede quando l'app prenoterà (apertura comunicata dal centro o giorni/ora
-  impostati) e si attiva la prenotazione automatica singola o settimanale. Il cerchio a sinistra serve per la selezione multipla.
+  impostati) e si attiva la prenotazione automatica singola o settimanale. PRENOTA sulla scheda fa lo stesso senza aprirla;
+  Seleziona serve per aggiungerne più di una.
+- **Centro** (con il gateway ≥ 0.2.16): chiusure del club e festività nazionali; in quei giorni il gateway non prenota.
 - **Limite prenotazioni attive**: default 5 (regola del centro, modificabile in Altro → Centro). Il conteggio include le
   prenotazioni fatte direttamente su mywellness (`isParticipant` dal calendario letto con il login).
 - **Account**: login con le credenziali mywellness (Keychain). Centro configurabile tramite URL del widget.
