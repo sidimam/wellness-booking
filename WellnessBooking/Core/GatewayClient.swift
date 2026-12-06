@@ -262,8 +262,17 @@ actor GatewayClient {
         cfg.timeoutIntervalForRequest = 25
         cfg.waitsForConnectivity = true
         cfg.timeoutIntervalForResource = 40
-        session = URLSession(configuration: cfg)
+        session = URLSession(configuration: cfg, delegate: NoRedirect(), delegateQueue: nil)
     }
+
+    /// I redirect non si seguono: URLSession ripeterebbe la richiesta verso il nuovo host con gli header di Altro › Header
+    /// e il Bearer del dispositivo. Cloudflare Access (302 verso la pagina di login) e un indirizzo sbagliato diventano errori.
+    private final class NoRedirect: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
+        func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                        newRequest request: URLRequest) async -> URLRequest? { nil }
+    }
+
+    private static let cloudflareAccessMessage = String(localized: "Bloccato da Cloudflare Access: in Altro › Header scrivi in CF-Access-Client-Id e CF-Access-Client-Secret il Client Id e il Client Secret del service token.")
 
     func configure(baseURL: URL, token: String?, extraHeaders: [String: String] = [:]) { self.baseURL = baseURL; self.token = token; self.extraHeaders = extraHeaders }
     func setExtraHeaders(_ h: [String: String]) { extraHeaders = h }
@@ -284,10 +293,16 @@ actor GatewayClient {
         let (data, resp) = try await session.data(for: req)
         guard let http = resp as? HTTPURLResponse else { throw Failure(message: "Risposta non valida", status: 0) }
         guard (200..<300).contains(http.statusCode) else {
+            if (300..<400).contains(http.statusCode) {
+                let to = http.value(forHTTPHeaderField: "Location").flatMap { URL(string: $0)?.host } ?? ""
+                throw Failure(message: to.hasSuffix("cloudflareaccess.com") ? Self.cloudflareAccessMessage
+                              : String(localized: "Il server rimanda a un altro indirizzo: controlla l'indirizzo del gateway (https://…)."),
+                              status: http.statusCode)
+            }
             if let ct = http.value(forHTTPHeaderField: "Content-Type"), ct.contains("text/html") {
                 let host = http.url?.host ?? ""
                 let msg = host.hasSuffix("cloudflareaccess.com") || http.statusCode == 302 || http.statusCode == 403
-                    ? String(localized: "Bloccato da Cloudflare Access: in Altro › Header scrivi in CF-Access-Client-Id e CF-Access-Client-Secret il Client Id e il Client Secret del service token.")
+                    ? Self.cloudflareAccessMessage
                     : String(localized: "Il server ha risposto con una pagina web (proxy o Cloudflare Access?)")
                 throw Failure(message: msg, status: http.statusCode)
             }

@@ -2885,6 +2885,34 @@
         }
       }
     },
+    "Il server rimanda a un altro indirizzo: controlla l'indirizzo del gateway (https://…).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server leitet an eine andere Adresse weiter: Prüfe die Adresse des Gateways (https://…)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server redirects to another address: check the gateway address (https://…)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor redirige a otra dirección: comprueba la dirección del gateway (https://…)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur redirige vers une autre adresse : vérifie l’adresse de la passerelle (https://…)."
+          }
+        }
+      }
+    },
     "Impostazioni app": {
       "localizations": {
         "de": {

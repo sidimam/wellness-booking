@@ -5,6 +5,8 @@ struct StartEngineIntent: AppIntent {
     static var title: LocalizedStringResource = "Avvia prenotazioni automatiche"
     static var description = IntentDescription("Avvia il motore di Wellness Booking (scheduler e osservazione).")
     static var openAppWhenRun = true
+    /// Da iPhone bloccato (Siri, Action Button, Comandi rapidi) chiede prima Face ID o il codice.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
         BookingEngine.shared.start()
         return .result(dialog: "Motore avviato.")
@@ -14,6 +16,8 @@ struct StartEngineIntent: AppIntent {
 struct StopEngineIntent: AppIntent {
     static var title: LocalizedStringResource = "Ferma prenotazioni automatiche"
     static var description = IntentDescription("Ferma il motore di Wellness Booking.")
+    /// Da iPhone bloccato (Siri, Action Button, Comandi rapidi) chiede prima Face ID o il codice.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
         BookingEngine.shared.stop()
         return .result(dialog: "Motore fermato.")

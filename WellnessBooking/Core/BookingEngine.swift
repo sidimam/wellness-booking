@@ -58,6 +58,8 @@ final class BookingEngine: ObservableObject {
         items = Store.loadItems()
         log = Store.loadLog()
         gateway = GatewayClient(baseURL: URL(string: s.serverURL) ?? URL(string: "https://booking.manieridimambro.it")!, token: Keychain.get("gw.token"))
+        let moved = Keychain.migrateAccessibility()
+        if moved > 0 { addLog("Keychain: \(moved) voci ora valgono solo su questo dispositivo (fuori dai backup)") }
         Task { await restoreSession(); await restoreServer() }
         Store.onCloudChange = { [weak self] in Task { @MainActor in self?.mergeFromCloud() } }
     }
