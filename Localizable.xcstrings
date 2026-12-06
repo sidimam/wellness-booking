@@ -13274,6 +13274,566 @@
     },
     "🏆 #%lld": {
       "shouldTranslate": false
+    },
+    "Nero": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwarz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noir"
+          }
+        }
+      }
+    },
+    "Sicurezza del gateway": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gateway-Sicherheit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gateway security"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguridad del gateway"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sécurité de la passerelle"
+          }
+        }
+      }
+    },
+    "Sicurezza": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherheit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguridad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sécurité"
+          }
+        }
+      }
+    },
+    "non disponibile": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not available"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "non disponible"
+          }
+        }
+      }
+    },
+    "Livello di sicurezza": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherheitsstufe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security level"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel de seguridad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau de sécurité"
+          }
+        }
+      }
+    },
+    "Alto": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoch"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élevé"
+          }
+        }
+      }
+    },
+    "Medio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyen"
+          }
+        }
+      }
+    },
+    "Basso": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niedrig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faible"
+          }
+        }
+      }
+    },
+    "a posto": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Ordnung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "correcto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "attenzione": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "warning"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atención"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "attention"
+          }
+        }
+      }
+    },
+    "rischio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risiko"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "risk"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "riesgo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "risque"
+          }
+        }
+      }
+    },
+    "Controllo in corso…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geprüft…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification…"
+          }
+        }
+      }
+    },
+    "· in arrivo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· in Kürze"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· coming soon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· próximamente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· bientôt"
+          }
+        }
+      }
+    },
+    "Cosa fare: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was zu tun ist: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What to do: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué hacer: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que faire : %@"
+          }
+        }
+      }
+    },
+    "A posto %lld · attenzione %lld · rischio %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Ordnung %lld · Achtung %lld · Risiko %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK %lld · warning %lld · risk %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correctos %lld · atención %lld · riesgo %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK %lld · attention %lld · risque %lld"
+          }
+        }
+      }
+    },
+    "Gateway, container e app iPhone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gateway, Container und iPhone-App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gateway, container and iPhone app"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gateway, contenedor y app de iPhone"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passerelle, conteneur et app iPhone"
+          }
+        }
+      }
+    },
+    "Chiude il dettaglio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließt die Details"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closes the details"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra el detalle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferme le détail"
+          }
+        }
+      }
+    },
+    "Apre il dettaglio e cosa fare": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die Details und was zu tun ist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the details and what to do"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el detalle y qué hacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre le détail et que faire"
+          }
+        }
+      }
+    },
+    "Lo stesso livello della card «Livello di sicurezza» nelle Impostazioni della web UI: un punteggio da 0 a 100 calcolato dal gateway su gateway, container e app iPhone. Alto da 90, medio da 65. Tocca la riga per ogni controllo, con il dettaglio e cosa fare. Solo per gli amministratori.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieselbe Stufe wie die Karte „Sicherheitsstufe“ in den Einstellungen der Web-UI: eine Punktzahl von 0 bis 100, die das Gateway für Gateway, Container und iPhone-App berechnet. Hoch ab 90, mittel ab 65. Tippe auf die Zeile für jede Prüfung mit Details und was zu tun ist. Nur für Administratoren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same level as the “Security level” card in the web UI Settings: a score from 0 to 100 computed by the gateway on the gateway, the container and the iPhone app. High from 90, medium from 65. Tap the row for each check, with details and what to do. Administrators only."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mismo nivel que la tarjeta «Nivel de seguridad» en los Ajustes de la interfaz web: una puntuación de 0 a 100 calculada por el gateway sobre el gateway, el contenedor y la app de iPhone. Alto desde 90, medio desde 65. Toca la fila para ver cada control, con el detalle y qué hacer. Solo para administradores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le même niveau que la carte « Niveau de sécurité » dans les Réglages de l’interface web : un score de 0 à 100 calculé par la passerelle sur la passerelle, le conteneur et l’app iPhone. Élevé dès 90, moyen dès 65. Touchez la ligne pour chaque contrôle, avec le détail et que faire. Réservé aux administrateurs."
+          }
+        }
+      }
+    },
+    "Un punteggio da 0 a 100 calcolato ogni volta dal gateway con controlli sullo stato vero: accessi e blocco dei tentativi, header di sicurezza, cifratura di password e sessioni, permessi dei file, container (utente, immagine, privilegi, memoria) e dispositivi collegati. Ogni controllo pesa da 1 a 3: a posto vale tutto, «attenzione» metà, «rischio» niente. Alto da 90, medio da 65; un rischio grave porta sempre a basso.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Punktzahl von 0 bis 100, die das Gateway jedes Mal aus Prüfungen des echten Zustands berechnet: Anmeldungen und Sperre von Versuchen, Sicherheits-Header, Verschlüsselung von Passwörtern und Sitzungen, Dateirechte, Container (Benutzer, Image, Rechte, Speicher) und verbundene Geräte. Jede Prüfung zählt 1 bis 3: in Ordnung voll, „Achtung“ halb, „Risiko“ gar nicht. Hoch ab 90, mittel ab 65; ein ernstes Risiko bedeutet immer niedrig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A score from 0 to 100 computed each time by the gateway from checks on the real state: sign-in and attempt lockout, security headers, encryption of passwords and sessions, file permissions, the container (user, image, privileges, memory) and linked devices. Each check weighs 1 to 3: OK counts in full, “warning” half, “risk” nothing. High from 90, medium from 65; a serious risk always means low."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una puntuación de 0 a 100 calculada cada vez por el gateway con controles sobre el estado real: accesos y bloqueo de intentos, cabeceras de seguridad, cifrado de contraseñas y sesiones, permisos de los archivos, contenedor (usuario, imagen, privilegios, memoria) y dispositivos vinculados. Cada control pesa de 1 a 3: correcto vale todo, «atención» la mitad, «riesgo» nada. Alto desde 90, medio desde 65; un riesgo grave siempre lleva a bajo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un score de 0 à 100 calculé à chaque fois par la passerelle à partir de contrôles sur l’état réel : connexions et blocage des tentatives, en-têtes de sécurité, chiffrement des mots de passe et des sessions, permissions des fichiers, conteneur (utilisateur, image, privilèges, mémoire) et appareils liés. Chaque contrôle pèse de 1 à 3 : OK compte entièrement, « attention » à moitié, « risque » rien. Élevé dès 90, moyen dès 65 ; un risque grave donne toujours faible."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

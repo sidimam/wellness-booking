@@ -86,9 +86,9 @@ struct ClassDetailView: View {
         ZStack(alignment: .bottomLeading) {
             Group {
                 if let u = event.pictureUrl, let url = URL(string: u) {
-                    AsyncImage(url: url) { img in img.resizable().scaledToFill() } placeholder: { WTStyle.gradient(AppIconColor.tint(for: engine.settings.accent)) }
+                    AsyncImage(url: url) { img in img.resizable().scaledToFill() } placeholder: { WTStyle.headerGradient(AppIconColor.color(for: engine.settings.accent)) }
                 } else {
-                    WTStyle.gradient(AppIconColor.tint(for: engine.settings.accent))
+                    WTStyle.headerGradient(AppIconColor.color(for: engine.settings.accent))
                 }
             }
             .frame(height: 300).frame(maxWidth: .infinity).clipped()

@@ -171,6 +171,10 @@ extension BookingEngine {
         }
     }
 
+    // MARK: - Livello di sicurezza (gateway ≥ 0.2.14, amministratori)
+
+    func loadSecurity() async throws -> GWSecurity { try await gateway.security() }
+
     // MARK: - Chiusure del centro (gateway ≥ 0.2.16)
 
     func loadClosures() async {

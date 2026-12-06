@@ -15,6 +15,13 @@ enum WTStyle {
     static func gradient(_ c: Color) -> LinearGradient {
         LinearGradient(colors: [c, darker(c)], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
+    /// Altezza della fascia colorata finché non si conosce quella vera della zona del titolo (e sempre su iOS 17).
+    static let bandHeight: CGFloat = 168
+    /// Sfumatura dell'intestazione per il colore dell'app: il Nero va dal grigio scurissimo al nero.
+    static func headerBottom(_ c: AppIconColor) -> Color { c.header != nil ? .black : darker(c.tint) }
+    static func headerGradient(_ c: AppIconColor) -> LinearGradient {
+        LinearGradient(colors: [c.headerColor, headerBottom(c)], startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
 }
 
 extension WatchState {
@@ -32,21 +39,12 @@ extension WatchState {
 }
 
 extension View {
-    /// Intestazione colorata con titolo grande bianco, come nell'app del centro. La sfumatura sta dietro alla pagina
-    /// (con toolbarBackground visibile iOS 26+ nasconde il titolo grande) e sfuma nello sfondo raggruppato.
-    func wtHeader(_ accent: Color) -> some View {
-        self
-            .scrollContentBackground(.hidden)
-            .background {
-                VStack(spacing: 0) {
-                    WTStyle.gradient(accent).frame(height: 168)
-                    LinearGradient(colors: [WTStyle.darker(accent), Color(.systemGroupedBackground)], startPoint: .top, endPoint: .bottom).frame(height: 16)
-                    Color(.systemGroupedBackground)
-                }
-                .ignoresSafeArea()
-            }
-            .background(LargeTitleWhite())
-    }
+    /// Intestazione colorata con titolo grande, come nell'app del centro. Da iOS 18 la fascia scorre insieme alla pagina
+    /// (e si allunga tirando giù); su iOS 17, che non dà lo scorrimento, resta ferma dietro alla barra. Va messa dopo
+    /// `.toolbar`, così i pulsanti della barra ricevono il colore giusto con `wtBarTint()`.
+    func wtHeader(_ color: AppIconColor) -> some View { modifier(WTHeader(color: color)) }
+    /// Colore dei pulsanti della barra: bianco, verde acqua sul Nero.
+    func wtBarTint() -> some View { modifier(WTBarTint()) }
     /// Scheda arrotondata sullo sfondo raggruppato.
     func wtCard(padding: CGFloat = 12) -> some View {
         self.padding(padding)
@@ -139,25 +137,110 @@ struct ClassImage: View {
     }
 }
 
-/// Titoli bianchi (grande e piccolo) solo nella pila di navigazione di questa scheda (ogni scheda del TabView ha la
-/// sua): la sfumatura resta ferma dietro alla barra anche quando la pagina scorre.
-private struct LargeTitleWhite: UIViewControllerRepresentable {
+/// Fascia colorata dell'intestazione. Da iOS 18 legge lo scorrimento dell'elenco: `top` è il bordo in basso della barra
+/// in quel momento (168 punti su iPhone con il titolo grande, 116 quando si è chiuso) e `offset` quanto è scorsa la
+/// pagina oltre. La fascia finisce sempre dove comincia il contenuto, quindi sale con il testo; tirando giù si allunga.
+/// Chiuso il titolo grande, la barra resta colorata sopra il contenuto: il testo le passa sotto e titolo e pulsanti
+/// restano leggibili. Su iOS 17 la fascia resta ferma come nella build 28.
+private struct WTHeader: ViewModifier {
+    let color: AppIconColor
+    /// Quanto è scorsa la pagina dopo che il titolo grande si è chiuso (negativo tirando giù).
+    @State private var offset: CGFloat = 0
+    @State private var top: CGFloat = WTStyle.bandHeight
+
+    private var follows: Bool { if #available(iOS 18, *) { return true } else { return false } }
+
+    func body(content: Content) -> some View {
+        let band = max(0, top - offset)
+        content
+            .scrollContentBackground(.hidden)
+            .background {
+                ZStack(alignment: .top) {
+                    Color(.systemGroupedBackground)
+                    VStack(spacing: 0) {
+                        WTStyle.headerGradient(color).frame(height: band)
+                        LinearGradient(colors: [WTStyle.headerBottom(color), Color(.systemGroupedBackground)], startPoint: .top, endPoint: .bottom).frame(height: 16)
+                    }
+                }
+                .ignoresSafeArea()
+            }
+            .overlay(alignment: .top) {
+                // Solo a titolo grande chiuso: su iOS 26 il titolo grande sta nella pagina e una copertura lo nasconderebbe.
+                // Appena compare è identica alla fascia (stessa altezza), poi resta ferma mentre il testo le passa sotto.
+                if follows && offset > 0 {
+                    WTStyle.headerGradient(color).frame(height: top)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
+            .background(TitleColors(large: UIColor(color.onHeader), inline: UIColor(color.onHeader)))
+            .environment(\.wtBarTint, color.onHeader)
+            .modifier(ScrollTracker(offset: $offset, top: $top))
+    }
+}
+
+private struct ScrollPos: Equatable { var offset: CGFloat; var top: CGFloat }
+
+private struct ScrollTracker: ViewModifier {
+    @Binding var offset: CGFloat
+    @Binding var top: CGFloat
+    func body(content: Content) -> some View {
+        if #available(iOS 18, *) {
+            content.onScrollGeometryChange(for: ScrollPos.self) { g in
+                ScrollPos(offset: (g.contentOffset.y + g.contentInsets.top).rounded(), top: g.contentInsets.top.rounded())
+            } action: { _, new in
+                offset = new.offset
+                if new.top > 0 { top = new.top }
+            }
+        } else {
+            content
+        }
+    }
+}
+
+private struct WTBarTintKey: EnvironmentKey { static let defaultValue: Color = .accentColor }
+extension EnvironmentValues {
+    var wtBarTint: Color {
+        get { self[WTBarTintKey.self] }
+        set { self[WTBarTintKey.self] = newValue }
+    }
+}
+
+private struct WTBarTint: ViewModifier {
+    @Environment(\.wtBarTint) private var tint
+    func body(content: Content) -> some View { content.tint(tint) }
+}
+
+/// Colori dei titoli solo nella pila di navigazione di questa scheda (ogni scheda del TabView ha la sua): bianchi, verde
+/// acqua sul Nero, perché stanno sempre sulla fascia o sulla barra colorata.
+private struct TitleColors: UIViewControllerRepresentable {
+    let large: UIColor
+    let inline: UIColor
     func makeUIViewController(context: Context) -> Probe { Probe() }
-    func updateUIViewController(_ vc: Probe, context: Context) { vc.apply() }
+    func updateUIViewController(_ vc: Probe, context: Context) { vc.large = large; vc.inline = inline; vc.apply() }
     final class Probe: UIViewController {
+        var large: UIColor = .white
+        var inline: UIColor = .label
         private var visible = false
-        override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); visible = true; apply() }
-        /// Le pagine aperte sopra (Registro, Server…) non hanno la sfumatura: titoli di nuovo del colore di sistema.
-        override func viewWillDisappear(_ animated: Bool) { super.viewWillDisappear(animated); visible = false; set(.label) }
+        private var applied: (UIColor, UIColor)?
+        override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); visible = true; applied = nil; apply() }
+        /// Le pagine aperte sopra (Registro, Server…) non hanno la fascia: titoli di nuovo del colore di sistema.
+        override func viewWillDisappear(_ animated: Bool) { super.viewWillDisappear(animated); visible = false; applied = nil; set(.label, .label) }
         override func didMove(toParent parent: UIViewController?) { super.didMove(toParent: parent); apply() }
-        func apply() { if visible || navigationController?.topViewController == parent { set(.white) } }
-        private func set(_ color: UIColor) {
+        func apply() {
+            guard visible || navigationController?.topViewController == parent else { return }
+            if let a = applied, a.0 == large, a.1 == inline { return }
+            applied = (large, inline)
+            set(large, inline)
+        }
+        private func set(_ largeColor: UIColor, _ inlineColor: UIColor) {
             guard let bar = navigationController?.navigationBar else { return }
-            bar.largeTitleTextAttributes = [.foregroundColor: color]
-            bar.titleTextAttributes = [.foregroundColor: color]
+            bar.largeTitleTextAttributes = [.foregroundColor: largeColor]
+            bar.titleTextAttributes = [.foregroundColor: inlineColor]
             for a in [bar.standardAppearance, bar.scrollEdgeAppearance, bar.compactAppearance].compactMap({ $0 }) {
-                a.largeTitleTextAttributes[.foregroundColor] = color
-                a.titleTextAttributes[.foregroundColor] = color
+                a.largeTitleTextAttributes[.foregroundColor] = largeColor
+                a.titleTextAttributes[.foregroundColor] = inlineColor
             }
         }
     }

@@ -18,6 +18,8 @@ struct MoreView: View {
     @State private var gwUser = ""
     @State private var gwPass = ""
     @State private var gwBusy = false
+    @State private var security: GWSecurity?
+    @State private var securityError: String?
 
     var body: some View {
         Form {
@@ -71,6 +73,21 @@ struct MoreView: View {
                 Text(engine.isServerMode
                      ? "Il container su Unraid prenota e osserva 24 ore su 24 per tutti i profili e manda le notifiche push. Da qui scegli le lezioni e disdici."
                      : "Collega il container wellness-gateway del tuo NAS: prenota lui, sempre acceso, anche con l'iPhone spento. Senza server l'app lavora da sola ma solo in primo piano.")
+            }
+
+            if engine.isServerMode && engine.serverUser?.isAdmin == true {
+                Section {
+                    NavigationLink { GatewaySecurityView(initial: security) } label: {
+                        LabeledContent {
+                            if let s = security {
+                                HStack(spacing: 6) { SecurityLevelText(report: s); Text(verbatim: "\(s.punteggio)/100").monospacedDigit().foregroundStyle(.secondary) }
+                            } else if securityError != nil { Text("non disponibile").foregroundStyle(.secondary) }
+                            else { ProgressView() }
+                        } label: { Label("Sicurezza del gateway", systemImage: "checkmark.shield") }
+                    }
+                } header: { Text("Sicurezza") } footer: {
+                    Text("Lo stesso livello della card «Livello di sicurezza» nelle Impostazioni della web UI: un punteggio da 0 a 100 calcolato dal gateway su gateway, container e app iPhone. Alto da 90, medio da 65. Tocca la riga per ogni controllo, con il dettaglio e cosa fare. Solo per gli amministratori.")
+                }
             }
 
             if !engine.isServerMode {
@@ -181,7 +198,12 @@ struct MoreView: View {
             }
         }
         .navigationTitle("Altro")
-        .wtHeader(AppIconColor.tint(for: engine.settings.accent))
+        .wtHeader(AppIconColor.color(for: engine.settings.accent))
+        .task(id: engine.isServerMode && engine.serverUser?.isAdmin == true) {
+            guard engine.isServerMode && engine.serverUser?.isAdmin == true else { security = nil; securityError = nil; return }
+            do { security = try await engine.loadSecurity(); securityError = nil }
+            catch { securityError = error.localizedDescription }
+        }
         .onAppear {
             guard !loaded else { return }
             loaded = true

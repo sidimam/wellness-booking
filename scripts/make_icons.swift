@@ -1,7 +1,7 @@
 #!/usr/bin/env swift
 // Genera le icone di Wellness Booking: glifo "calendario con spunta" bianco (per i documenti
 // Icon Composer .icon) e gli appiconset 1024px (light/dark/tinted) per ogni colore app.
-// Uso: swift scripts/make_icons.swift
+// Uso: swift scripts/make_icons.swift [radice]   (ONLY=AppIcon-nero per rifare solo quell'icona)
 import Foundation
 import CoreGraphics
 import ImageIO
@@ -16,7 +16,14 @@ let colors: [(String, (CGFloat, CGFloat, CGFloat))] = [
     ("AppIcon-viola",     (0.49, 0.30, 0.88)),
     ("AppIcon-rosso",     (0.84, 0.27, 0.25)),
     ("AppIcon-grafite",   (0.35, 0.40, 0.45)),
+    ("AppIcon-nero",      (0.10, 0.10, 0.11)),   // nero con il glifo verde acqua
 ]
+/// Icone con il glifo colorato invece che bianco: (chiara, scura).
+let glyphColors: [String: ((CGFloat, CGFloat, CGFloat), (CGFloat, CGFloat, CGFloat))] = [
+    "AppIcon-nero": ((0.05, 0.64, 0.65), (0.10, 0.76, 0.77)),
+]
+let only = ProcessInfo.processInfo.environment["ONLY"]
+func cg(_ c: (CGFloat, CGFloat, CGFloat)) -> CGColor { CGColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: 1) }
 
 func context(_ size: Int) -> CGContext {
     let cs = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -87,14 +94,15 @@ do {
 }
 
 // 2) appiconset per ogni colore
-for (name, rgb) in colors {
+for (name, rgb) in colors where only == nil || only == name {
+    let glyphs = glyphColors[name]
     let dir = root.appendingPathComponent("WellnessBooking/Assets.xcassets/\(name).appiconset")
     // light
-    var ctx = context(S); gradient(ctx, size: CGFloat(S), rgb: rgb, dark: false); drawGlyph(ctx, size: CGFloat(S), color: white)
+    var ctx = context(S); gradient(ctx, size: CGFloat(S), rgb: rgb, dark: false); drawGlyph(ctx, size: CGFloat(S), color: glyphs.map { cg($0.0) } ?? white)
     save(ctx, to: dir.appendingPathComponent("icon_1024.png"))
     // dark
     ctx = context(S); gradient(ctx, size: CGFloat(S), rgb: rgb, dark: true)
-    drawGlyph(ctx, size: CGFloat(S), color: CGColor(srgbRed: min(1, rgb.0*1.3+0.25), green: min(1, rgb.1*1.3+0.25), blue: min(1, rgb.2*1.3+0.25), alpha: 1))
+    drawGlyph(ctx, size: CGFloat(S), color: glyphs.map { cg($0.1) } ?? CGColor(srgbRed: min(1, rgb.0*1.3+0.25), green: min(1, rgb.1*1.3+0.25), blue: min(1, rgb.2*1.3+0.25), alpha: 1))
     save(ctx, to: dir.appendingPathComponent("icon_1024_dark.png"))
     // tinted (scala di grigi su nero)
     ctx = context(S); ctx.setFillColor(CGColor(gray: 0.08, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: S, height: S))
@@ -116,7 +124,13 @@ for (name, rgb) in colors {
     let iconDir = root.appendingPathComponent("Icons/\(name).icon")
     try? FileManager.default.createDirectory(at: iconDir.appendingPathComponent("Assets"), withIntermediateDirectories: true)
     try? FileManager.default.removeItem(at: iconDir.appendingPathComponent("Assets/glyph.png"))
-    try! FileManager.default.copyItem(at: root.appendingPathComponent("Design/glyph.png"), to: iconDir.appendingPathComponent("Assets/glyph.png"))
+    if let g = glyphs {
+        // Glifo già colorato per Icon Composer (il vetro tiene il colore del livello).
+        let gctx = context(S); drawGlyph(gctx, size: CGFloat(S), color: cg(g.0))
+        save(gctx, to: iconDir.appendingPathComponent("Assets/glyph.png"))
+    } else {
+        try! FileManager.default.copyItem(at: root.appendingPathComponent("Design/glyph.png"), to: iconDir.appendingPathComponent("Assets/glyph.png"))
+    }
     let doc = """
     {
       "design-generation": 26,
@@ -136,7 +150,7 @@ for (name, rgb) in colors {
 }
 
 // Watch appiconset (solo default, 1024 senza alpha)
-do {
+if only == nil {
     let dir = root.appendingPathComponent("Watch/Assets.xcassets/AppIcon.appiconset")
     let ctx = context(S); gradient(ctx, size: CGFloat(S), rgb: colors[0].1, dark: false); drawGlyph(ctx, size: CGFloat(S), color: white)
     save(ctx, to: dir.appendingPathComponent("icon_1024.png"))

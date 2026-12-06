@@ -14,6 +14,7 @@ struct ClassesView: View {
     @State private var detail: ClassEvent?
 
     private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
+    private var appColor: AppIconColor { AppIconColor.color(for: engine.settings.accent) }
 
     private var filtered: [ClassEvent] {
         engine.classes.filter { e in
@@ -60,14 +61,13 @@ struct ClassesView: View {
         .listStyle(.plain)
         .searchable(text: $filter, prompt: "Cerca lezione, istruttore, sala")
         .navigationTitle("Lezioni")
-        .wtHeader(accent)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button { Task { await engine.refreshClasses() } } label: {
                     if engine.isRefreshing { ProgressView() } else { Image(systemName: "arrow.clockwise") }
                 }
                 .accessibilityLabel(Text("Aggiorna"))
-                .tint(.white)
+                .wtBarTint()
             }
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
@@ -84,9 +84,10 @@ struct ClassesView: View {
                         Button("Seleziona") { selecting = true }
                     }
                 }
-                .tint(.white)
+                .wtBarTint()
             }
         }
+        .wtHeader(appColor)
         .refreshable { await engine.refreshClasses() }
         .task {
             guard !didInit else { return }

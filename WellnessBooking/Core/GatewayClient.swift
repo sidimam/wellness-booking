@@ -9,6 +9,40 @@ struct GWUser: Codable, Equatable {
     var isAdmin: Bool
 }
 
+/// Livello di sicurezza del gateway (`GET /api/v1/security`). I testi dei controlli arrivano in italiano dal gateway,
+/// come gli altri messaggi del server.
+struct GWSecurity: Decodable, Equatable {
+    var punteggio: Int
+    /// "alto", "medio" o "basso".
+    var livello: String
+    var controlli: [Check]
+    var aree: [String: Int]?
+    var conteggi: [String: Int]?
+    var versione: String?
+    var elencoAree: [String]?
+
+    struct Check: Decodable, Equatable {
+        var area: String
+        var id: String
+        var titolo: String
+        /// "ok", "attenzione" o "rischio".
+        var stato: String
+        var peso: Int?
+        var dettaglio: String?
+        var rimedio: String?
+        /// Il rimedio è già pianificato in una versione successiva del gateway.
+        var inArrivo: Bool?
+        var uid: String { area + "/" + id }
+    }
+
+    /// Aree nell'ordine del gateway (Gateway, Container, App iPhone), poi le eventuali altre.
+    var areas: [String] {
+        var seen = elencoAree ?? []
+        for c in controlli where !seen.contains(c.area) { seen.append(c.area) }
+        return seen.filter { a in controlli.contains { $0.area == a } }
+    }
+}
+
 struct GWProfile: Codable, Identifiable, Equatable {
     var id: String
     var label: String
@@ -413,6 +447,8 @@ actor GatewayClient {
     func putSettings(_ s: GWSettings) async throws -> GWSettings { try await request("PUT", "/settings", body: s, as: GWSettings.self) }
     /// Torna alle impostazioni predefinite del gateway (elimina quelle personali).
     func resetSettings() async throws -> GWSettings { try await request("DELETE", "/settings", as: GWSettings.self) }
+    /// Livello di sicurezza (gateway ≥ 0.2.14, solo amministratori): lo stesso della card nelle Impostazioni della web UI.
+    func security() async throws -> GWSecurity { try await request("GET", "/security", as: GWSecurity.self) }
     // Chiusure del centro (gateway ≥ 0.2.16; i più vecchi rispondono 404)
     func closures() async throws -> GWClosures { try await request("GET", "/closures", as: GWClosures.self) }
     func addClosure(from: String, to: String?, startTime: String?, endTime: String?, note: String?) async throws -> GWClosure {

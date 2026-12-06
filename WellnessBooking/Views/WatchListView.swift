@@ -8,6 +8,7 @@ struct WatchListView: View {
     @State private var confirmRemove: (item: WatchItem, rule: Bool)?
 
     private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
+    private var appColor: AppIconColor { AppIconColor.color(for: engine.settings.accent) }
     private var active: [WatchItem] { engine.items.filter { !$0.state.isTerminal && $0.state != .closed } }
     private var closedItems: [WatchItem] { engine.items.filter { $0.state == .closed } }
     private func bookedByGateway(_ e: ClassEvent) -> Bool {
@@ -69,16 +70,16 @@ struct WatchListView: View {
         }
         .listStyle(.plain)
         .navigationTitle("Prenotazioni")
-        .wtHeader(accent)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
                     if engine.isServerMode && engine.profiles.count > 1 { ProfileMenu() }
                     Button { Task { await engine.refreshClasses() } } label: { Image(systemName: "arrow.clockwise") }
                 }
-                .tint(.white)
+                .wtBarTint()
             }
         }
+        .wtHeader(appColor)
         .refreshable { await engine.refreshClasses() }
         .alert("Disdire la prenotazione?", isPresented: .init(get: { confirmCancel != nil }, set: { if !$0 { confirmCancel = nil } })) {
             Button("Disdici su mywellness", role: .destructive) {

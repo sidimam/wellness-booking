@@ -9,6 +9,7 @@ struct CenterView: View {
     @State private var confirm: GWClosure?
 
     private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
+    private var appColor: AppIconColor { AppIconColor.color(for: engine.settings.accent) }
     private var clubName: String { (engine.isServerMode ? engine.selectedProfile?.facilityName : nil) ?? engine.settings.facilityName }
     /// Chiusure inserite e festività dei prossimi 60 giorni (o con lezioni ferme); le altre festività in fondo.
     private var near: [GWClosure] {
@@ -71,15 +72,15 @@ struct CenterView: View {
         }
         .listStyle(.plain)
         .navigationTitle("Centro")
-        .wtHeader(accent)
         .toolbar {
-            if engine.isServerMode && engine.profiles.count > 1 { ToolbarItem(placement: .topBarLeading) { ProfileMenu().tint(.white) } }
+            if engine.isServerMode && engine.profiles.count > 1 { ToolbarItem(placement: .topBarLeading) { ProfileMenu().wtBarTint() } }
             if engine.closuresCanEdit {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { showAdd = true } label: { Image(systemName: "plus") }.accessibilityLabel(Text("Aggiungi chiusura")).tint(.white)
+                    Button { showAdd = true } label: { Image(systemName: "plus") }.accessibilityLabel(Text("Aggiungi chiusura")).wtBarTint()
                 }
             }
         }
+        .wtHeader(appColor)
         .refreshable { await engine.loadClosures() }
         .task { await engine.loadClosures() }
         .sheet(isPresented: $showAdd) { AddClosureView().environmentObject(engine) }
