@@ -181,6 +181,7 @@ struct MoreView: View {
             }
         }
         .navigationTitle("Altro")
+        .wtHeader(AppIconColor.tint(for: engine.settings.accent))
         .onAppear {
             guard !loaded else { return }
             loaded = true

@@ -193,7 +193,25 @@ struct GWItem: Codable, Identifiable, Equatable {
     var availablePlaces: Int?
     var maxParticipants: Int?
     var createdBy: String?
+    var closureId: String? = nil   // chiusura del centro che tiene ferma la lezione (stato "closed", gateway ≥ 0.2.16)
 }
+
+/// Chiusura del centro (gateway ≥ 0.2.16): giorno o intervallo, fascia oraria facoltativa, motivo.
+struct GWClosure: Codable, Identifiable, Equatable {
+    var id: String
+    var from: String               // AAAA-MM-GG
+    var to: String? = nil
+    var startTime: String? = nil   // HH:MM
+    var endTime: String? = nil
+    var note: String? = nil
+    var source: String? = nil      // manual | holiday | technogym
+    var affected: Int? = nil       // lezioni seguite ferme per questa chiusura
+    var isHoliday: Bool { source == "holiday" }
+    var fromDate: Date? { DateParsing.day(from) }
+    var toDate: Date? { to.flatMap { $0.isEmpty ? nil : DateParsing.day($0) } }
+}
+struct GWHoliday: Codable, Identifiable, Equatable { var date: String; var name: String; var id: String { date } }
+struct GWClosures: Codable { var closures: [GWClosure]; var openHolidays: [GWHoliday]?; var canEdit: Bool }
 
 /// Lezione come restituita dal gateway: campi mywellness + start/end/opensOn/tracked.
 struct GWClass: Decodable {
@@ -395,6 +413,13 @@ actor GatewayClient {
     func putSettings(_ s: GWSettings) async throws -> GWSettings { try await request("PUT", "/settings", body: s, as: GWSettings.self) }
     /// Torna alle impostazioni predefinite del gateway (elimina quelle personali).
     func resetSettings() async throws -> GWSettings { try await request("DELETE", "/settings", as: GWSettings.self) }
+    // Chiusure del centro (gateway ≥ 0.2.16; i più vecchi rispondono 404)
+    func closures() async throws -> GWClosures { try await request("GET", "/closures", as: GWClosures.self) }
+    func addClosure(from: String, to: String?, startTime: String?, endTime: String?, note: String?) async throws -> GWClosure {
+        struct B: Encodable { let from: String; let to: String?; let startTime: String?; let endTime: String?; let note: String? }
+        return try await request("POST", "/closures", body: B(from: from, to: to, startTime: startTime, endTime: endTime, note: note), as: GWClosure.self)
+    }
+    func deleteClosure(_ id: String) async throws { _ = try await request("DELETE", "/closures/\(id)", as: Empty.self) }
     func log(limit: Int = 200) async throws -> [GWLogLine] { try await request("GET", "/log", query: ["limit": String(limit)], as: [GWLogLine].self) }
 }
 

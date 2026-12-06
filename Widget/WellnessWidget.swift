@@ -167,6 +167,7 @@ struct WellnessWidgetView: View {
         case "bursting": return "bolt.fill"
         case "failed": return "exclamationmark.triangle.fill"
         case "expired": return "xmark.circle"
+        case "closed": return "door.left.hand.closed"
         default: return "clock"
         }
     }
@@ -176,6 +177,7 @@ struct WellnessWidgetView: View {
         case "watching", "waitingList": return .orange
         case "bursting": return .blue
         case "failed", "expired": return .red
+        case "closed": return .purple
         default: return .secondary
         }
     }

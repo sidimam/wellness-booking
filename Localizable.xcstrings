@@ -32,6 +32,9 @@
         }
       }
     },
+    "%@ %@": {
+      "shouldTranslate": false
+    },
     "%@ %@ %@": {
       "shouldTranslate": false
     },
@@ -147,7 +150,13 @@
         }
       }
     },
+    "%@ · ": {
+      "shouldTranslate": false
+    },
     "%@ · %@": {
+      "shouldTranslate": false
+    },
+    "%@ · %@ %@": {
       "shouldTranslate": false
     },
     "%@ · %@ alle %@": {
@@ -324,6 +333,37 @@
         }
       }
     },
+    "%lld": {
+      "shouldTranslate": false
+    },
+    "%lld lezioni ferme": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Kurse pausiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld classes paused"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld clases en pausa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cours en pause"
+          }
+        }
+      }
+    },
     "%lld liberi": {
       "localizations": {
         "de": {
@@ -380,6 +420,34 @@
         }
       }
     },
+    "%lld prenotati": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gebucht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld booked"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld reservados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld réservés"
+          }
+        }
+      }
+    },
     "%lld/%lld": {
       "shouldTranslate": false
     },
@@ -407,6 +475,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld/%lld%@"
+          }
+        }
+      }
+    },
+    "1 lezione ferma": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Kurs pausiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 class paused"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 clase en pausa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 cours en pause"
           }
         }
       }
@@ -579,6 +675,34 @@
         }
       }
     },
+    "Aggiornato %@ %@ · tocca un socio per lo storico. Chi ha il profilo privato resta anonimo.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisiert %@ %@ · tippe auf ein Mitglied für den Verlauf. Wer ein privates Profil hat, bleibt anonym."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated %@ %@ · tap a member for their history. Members with a private profile stay anonymous."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizado %@ %@ · toca un socio para ver su historial. Quien tiene el perfil privado sigue anónimo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis à jour %@ %@ · touchez un membre pour son historique. Les profils privés restent anonymes."
+          }
+        }
+      }
+    },
     "Aggiungi": {
       "localizations": {
         "de": {
@@ -659,6 +783,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter %lld cours aux réservations automatiques"
+          }
+        }
+      }
+    },
+    "Aggiungi chiusura": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließung hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add closure"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir cierre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une fermeture"
           }
         }
       }
@@ -747,6 +899,90 @@
         }
       }
     },
+    "Al": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au"
+          }
+        }
+      }
+    },
+    "Alle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta las"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À"
+          }
+        }
+      }
+    },
+    "Altre festività nazionali (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere nationale Feiertage (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other national holidays (%lld)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros festivos nacionales (%lld)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres jours fériés nationaux (%lld)"
+          }
+        }
+      }
+    },
     "Altro": {
       "localizations": {
         "de": {
@@ -827,6 +1063,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avance : %lld ms"
+          }
+        }
+      }
+    },
+    "Aperta la scheda di %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil von %@ geöffnet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opened %@'s profile"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abierta la ficha de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiche de %@ ouverte"
           }
         }
       }
@@ -1223,6 +1487,62 @@
         }
       }
     },
+    "Avvisi del centro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club-Hinweise"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club notices"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos del centro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avis du club"
+          }
+        }
+      }
+    },
+    "Avviso del centro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club-Hinweis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club notice"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso del centro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avis du club"
+          }
+        }
+      }
+    },
     "Blu": {
       "localizations": {
         "de": {
@@ -1399,6 +1719,62 @@
         }
       }
     },
+    "Centro chiuso": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club geschlossen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club closed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro cerrado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club fermé"
+          }
+        }
+      }
+    },
+    "Centro chiuso · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club geschlossen · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club closed · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro cerrado · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club fermé · %@"
+          }
+        }
+      }
+    },
     "Cerca": {
       "localizations": {
         "de": {
@@ -1511,6 +1887,34 @@
         }
       }
     },
+    "Chiusure del centro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließtage des Clubs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club closures"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierres del centro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermetures du club"
+          }
+        }
+      }
+    },
     "Classe piena": {
       "localizations": {
         "de": {
@@ -1567,6 +1971,34 @@
         }
       }
     },
+    "Club chiuso": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club geschlossen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club closed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro cerrado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club fermé"
+          }
+        }
+      }
+    },
     "Collega al gateway": {
       "localizations": {
         "de": {
@@ -1619,6 +2051,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connectez le conteneur wellness-gateway de votre NAS : il réserve pour vous, toujours allumé, même iPhone éteint. Sans serveur l'app travaille seule mais seulement au premier plan."
+          }
+        }
+      }
+    },
+    "Collega il gateway di casa (Altro → Server) per vedere le chiusure del centro e le festività.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde das Heim-Gateway (Mehr → Server), um Schließtage des Clubs und Feiertage zu sehen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect the home gateway (More → Server) to see club closures and holidays."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta el gateway de casa (Más → Servidor) para ver los cierres del centro y los festivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez la passerelle maison (Plus → Serveur) pour voir les fermetures du club et les jours fériés."
           }
         }
       }
@@ -1703,6 +2163,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couleur de l'app"
+          }
+        }
+      }
+    },
+    "Con": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec"
           }
         }
       }
@@ -2016,6 +2504,90 @@
         }
       }
     },
+    "Dal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du"
+          }
+        }
+      }
+    },
+    "Dalle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde las"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De"
+          }
+        }
+      }
+    },
+    "Demo partecipanti": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilnehmer-Demo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Participants demo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo de participantes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démo des participants"
+          }
+        }
+      }
+    },
     "Disattivate": {
       "localizations": {
         "de": {
@@ -2152,6 +2724,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuler la réservation ?"
+          }
+        }
+      }
+    },
+    "Durata": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dauer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée"
+          }
+        }
+      }
+    },
+    "Elimina": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
           }
         }
       }
@@ -2464,6 +3092,62 @@
         }
       }
     },
+    "Festività in cui il centro è aperto": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feiertage, an denen der Club geöffnet ist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holidays when the club is open"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festivos en los que el centro abre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours fériés où le club est ouvert"
+          }
+        }
+      }
+    },
+    "Festività nazionale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nationaler Feiertag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "National holiday"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festivo nacional"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jour férié national"
+          }
+        }
+      }
+    },
     "Filtro lezioni predefinito": {
       "localizations": {
         "de": {
@@ -2488,6 +3172,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filtre de cours par défaut"
+          }
+        }
+      }
+    },
+    "Fine": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
           }
         }
       }
@@ -2717,6 +3429,34 @@
         }
       }
     },
+    "Il centro è aperto: il gateway prenota": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Club ist geöffnet: das Gateway bucht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The club is open: the gateway books"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El centro está abierto: el gateway reserva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le club est ouvert : la passerelle réserve"
+          }
+        }
+      }
+    },
     "Il colore cambia anche l'icona. La lingua si applica subito ai testi e completamente al riavvio dell'app. iCloud sincronizza impostazioni e lezioni selezionate tra i tuoi dispositivi (non la password).": {
       "localizations": {
         "de": {
@@ -2801,6 +3541,34 @@
         }
       }
     },
+    "Il gateway smette di seguire questa lezione.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Gateway verfolgt diesen Kurs nicht mehr."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gateway stops tracking this class."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El gateway deja de seguir esta clase."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La passerelle cesse de suivre ce cours."
+          }
+        }
+      }
+    },
     "Il gateway ti toglie dalla lista d'attesa su mywellness e smette di seguire la lezione. \"Rimuovi\" invece lascia la lista d'attesa com'è e toglie solo il monitoraggio.": {
       "localizations": {
         "de": {
@@ -2825,6 +3593,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le gateway vous retire de la liste d'attente mywellness et cesse de suivre le cours. « Supprimer » laisse la liste d'attente telle quelle et retire seulement le suivi."
+          }
+        }
+      }
+    },
+    "Il gateway tornerà a prenotare in questa festività.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Gateway bucht an diesem Feiertag wieder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gateway will book again on this holiday."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El gateway volverá a reservar en este festivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La passerelle réservera de nouveau ce jour férié."
           }
         }
       }
@@ -3166,6 +3962,34 @@
         }
       }
     },
+    "In questi giorni il centro è chiuso: il gateway non prova a prenotare. Se la chiusura viene tolta, la lezione torna in attesa da sola.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An diesen Tagen ist der Club geschlossen: das Gateway versucht nicht zu buchen. Wird die Schließung entfernt, wartet der Kurs wieder von selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The club is closed on these days: the gateway doesn't try to book. If the closure is removed, the class goes back to waiting on its own."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estos días el centro está cerrado: el gateway no intenta reservar. Si se quita el cierre, la clase vuelve sola a la espera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le club est fermé ces jours-là : la passerelle n'essaie pas de réserver. Si la fermeture est supprimée, le cours repasse seul en attente."
+          }
+        }
+      }
+    },
     "Indirizzo del server non valido": {
       "localizations": {
         "de": {
@@ -3194,6 +4018,34 @@
         }
       }
     },
+    "Informazioni": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informationen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Information"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Información"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informations"
+          }
+        }
+      }
+    },
     "Informazioni app": {
       "localizations": {
         "de": {
@@ -3218,6 +4070,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "À propos"
+          }
+        }
+      }
+    },
+    "Inserita a mano": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manuell eingetragen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added manually"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido a mano"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutée manuellement"
           }
         }
       }
@@ -3475,6 +4355,90 @@
         }
       }
     },
+    "Le chiusure le cambia l'amministratore del gateway.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließungen verwaltet der Gateway-Administrator."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closures are managed by the gateway administrator."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los cierres los gestiona el administrador del gateway."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fermetures sont gérées par l'administrateur de la passerelle."
+          }
+        }
+      }
+    },
+    "Le festività nazionali sono chiuse in automatico: scorri a sinistra per segnarne una aperta. Con + aggiungi un'altra chiusura.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nationale Feiertage sind automatisch geschlossen: nach links wischen, um einen als geöffnet zu markieren. Mit + fügst du eine weitere Schließung hinzu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "National holidays are closed automatically: swipe left to mark one as open. Use + to add another closure."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los festivos nacionales se cierran automáticamente: desliza a la izquierda para marcar uno como abierto. Con + añades otro cierre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les jours fériés nationaux sont fermés automatiquement : balayez vers la gauche pour en marquer un comme ouvert. Avec + ajoutez une autre fermeture."
+          }
+        }
+      }
+    },
+    "Le lezioni ferme tornano in prenotazione.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausierte Kurse werden wieder gebucht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused classes go back to booking."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las clases en pausa vuelven a reservarse."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les cours en pause reviennent en réservation."
+          }
+        }
+      }
+    },
     "Le notifiche prioritarie (Time Sensitive) arrivano anche con Focus o Non disturbare attivi e compaiono su Apple Watch.": {
       "localizations": {
         "de": {
@@ -3671,6 +4635,34 @@
         }
       }
     },
+    "Massimo %lld partecipanti": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximal %lld Teilnehmende"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum %lld participants"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máximo %lld participantes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld participants maximum"
+          }
+        }
+      }
+    },
     "Massimo prenotazioni attive: %lld": {
       "localizations": {
         "de": {
@@ -3779,6 +4771,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher le mot de passe"
+          }
+        }
+      }
+    },
+    "Motivo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grund"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reason"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motif"
           }
         }
       }
@@ -3951,6 +4971,62 @@
         }
       }
     },
+    "Nei giorni di chiusura il gateway non prova a prenotare: le lezioni seguite restano ferme come «Centro chiuso» e ripartono da sole se la chiusura viene tolta.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An Schließtagen versucht das Gateway nicht zu buchen: verfolgte Kurse bleiben als „Club geschlossen“ pausiert und laufen von selbst weiter, wenn die Schließung entfernt wird."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On closure days the gateway doesn't try to book: tracked classes stay paused as “Club closed” and resume on their own if the closure is removed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En los días de cierre el gateway no intenta reservar: las clases seguidas quedan en pausa como «Centro cerrado» y se reanudan solas si se quita el cierre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les jours de fermeture, la passerelle n'essaie pas de réserver : les cours suivis restent en pause comme « Club fermé » et reprennent seuls si la fermeture est supprimée."
+          }
+        }
+      }
+    },
+    "Nei giorni di chiusura il gateway non prova a prenotare; le lezioni già prenotate restano.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An Schließtagen versucht das Gateway nicht zu buchen; bereits gebuchte Kurse bleiben bestehen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On closure days the gateway doesn't try to book; classes already booked stay booked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En los días de cierre el gateway no intenta reservar; las clases ya reservadas se mantienen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les jours de fermeture, la passerelle n'essaie pas de réserver ; les cours déjà réservés restent."
+          }
+        }
+      }
+    },
     "Nessun profilo mywellness sul gateway": {
       "localizations": {
         "de": {
@@ -4031,6 +5107,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune activité"
+          }
+        }
+      }
+    },
+    "Nessuna chiusura in programma.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Schließungen geplant."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No closures scheduled."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay cierres previstos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune fermeture prévue."
           }
         }
       }
@@ -4427,6 +5531,34 @@
         }
       }
     },
+    "Non selezionata": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht ausgewählt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not selected"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No seleccionada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sélectionné"
+          }
+        }
+      }
+    },
     "Notifica di prova": {
       "localizations": {
         "de": {
@@ -4567,6 +5699,34 @@
         }
       }
     },
+    "Ogni %@ alle %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden %@ um %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %@ at %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada %@ a las %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque %@ à %@"
+          }
+        }
+      }
+    },
     "Ogni profilo è un account Technogym mywellness. Le password restano cifrate sul NAS; il gateway fa il login e rinnova la sessione da solo. I profili \"famiglia\" sono visibili a tutti gli utenti del gateway.": {
       "localizations": {
         "de": {
@@ -4591,6 +5751,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chaque profil est un compte Technogym mywellness. Les mots de passe restent chiffrés sur le NAS ; le gateway se connecte et renouvelle la session seul. Les profils « famille » sont visibles par tous les utilisateurs du gateway."
+          }
+        }
+      }
+    },
+    "Ogni settimana": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Woche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every week"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque semaine"
           }
         }
       }
@@ -4904,6 +6092,34 @@
         }
       }
     },
+    "Piena (%lld/%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voll (%lld/%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full (%lld/%lld)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llena (%lld/%lld)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complet (%lld/%lld)"
+          }
+        }
+      }
+    },
     "Piena · lista d'attesa": {
       "localizations": {
         "de": {
@@ -4928,6 +6144,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Complet · liste d'attente"
+          }
+        }
+      }
+    },
+    "Più giorni": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehrere Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Several days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varios días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusieurs jours"
           }
         }
       }
@@ -4984,6 +6228,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Place libre !"
+          }
+        }
+      }
+    },
+    "Prenota": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réserver"
           }
         }
       }
@@ -5264,6 +6536,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réservation en cours"
+          }
+        }
+      }
+    },
+    "Prenotazione non disponibile": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buchung nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Booking not available"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserva no disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réservation indisponible"
           }
         }
       }
@@ -5909,6 +7209,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recharge le planning du club et vérifie les cours suivis."
+          }
+        }
+      }
+    },
+    "Richiudi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wieder schließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close again"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a cerrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refermer"
           }
         }
       }
@@ -6613,6 +7941,62 @@
         }
       }
     },
+    "Segna aperto": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als geöffnet markieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark open"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcar abierto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer ouvert"
+          }
+        }
+      }
+    },
+    "Segnare il centro aperto?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Club als geöffnet markieren?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark the club as open?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Marcar el centro como abierto?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer le club comme ouvert ?"
+          }
+        }
+      }
+    },
     "Segui l'orario del centro": {
       "localizations": {
         "de": {
@@ -6693,6 +8077,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vous êtes en liste d'attente"
+          }
+        }
+      }
+    },
+    "Seleziona": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner"
+          }
+        }
+      }
+    },
+    "Selezionata": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionné"
+          }
+        }
+      }
+    },
+    "Serve il gateway 0.2.16 o successivo.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfordert Gateway 0.2.16 oder neuer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requires gateway 0.2.16 or later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se necesita el gateway 0.2.16 o posterior."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nécessite la passerelle 0.2.16 ou ultérieure."
           }
         }
       }
@@ -6893,6 +8361,34 @@
         }
       }
     },
+    "Solo questa lezione": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur diesen Kurs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This class only"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo esta clase"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce cours seulement"
+          }
+        }
+      }
+    },
     "Solo queste date": {
       "localizations": {
         "de": {
@@ -6917,6 +8413,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seulement ces dates"
+          }
+        }
+      }
+    },
+    "Solo una fascia oraria": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur ein Zeitfenster"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a time window"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo una franja horaria"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement une plage horaire"
           }
         }
       }
@@ -7174,6 +8698,34 @@
         }
       }
     },
+    "Tocca una lezione per i dettagli e lo scheduler, PRENOTA per la prenotazione automatica, Seleziona per aggiungerne più di una.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf einen Kurs für Details und Zeitplaner, BUCHEN für die automatische Buchung, Auswählen, um mehrere hinzuzufügen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a class for details and the scheduler, BOOK for automatic booking, Select to add more than one."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una clase para ver los detalles y el planificador, RESERVAR para la reserva automática, Seleccionar para añadir varias."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez un cours pour les détails et le planificateur, RÉSERVER pour la réservation automatique, Sélectionner pour en ajouter plusieurs."
+          }
+        }
+      }
+    },
     "Tocca una lezione per vedere lo scheduler e attivare la prenotazione automatica; tocca il cerchio per selezionarne più di una.": {
       "localizations": {
         "de": {
@@ -7198,6 +8750,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Touchez un cours pour voir le planificateur et activer la réservation automatique ; touchez le cercle pour en sélectionner plusieurs."
+          }
+        }
+      }
+    },
+    "Togli": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Togliere la chiusura?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließung entfernen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the closure?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quitar el cierre?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer la fermeture ?"
           }
         }
       }
@@ -7366,6 +8974,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitter la liste d'attente ?"
+          }
+        }
+      }
+    },
+    "Vai in Lezioni e tocca PRENOTA sulle classi che ti interessano.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehe zu Kurse und tippe bei den gewünschten Kursen auf BUCHEN."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Classes and tap BOOK on the classes you want."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ve a Clases y toca RESERVAR en las clases que te interesan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allez dans Cours et touchez RÉSERVER sur les cours qui vous intéressent."
           }
         }
       }
@@ -7681,6 +9317,34 @@
         }
       }
     },
+    "es. Club chiuso per manutenzione": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "z. B. Club wegen Wartung geschlossen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Club closed for maintenance"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "p. ej. Centro cerrado por mantenimiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Club fermé pour maintenance"
+          }
+        }
+      }
+    },
     "https://booking.manieridimambro.it": {
       "shouldTranslate": false
     },
@@ -7709,6 +9373,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS n'exécute pas l'app en arrière-plan à heure fixe : gardez l'app ouverte à l'heure d'ouverture."
+          }
+        }
+      }
+    },
+    "il gateway non prova a prenotare": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "das Gateway versucht nicht zu buchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the gateway doesn't try to book"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "el gateway no intenta reservar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la passerelle n'essaie pas de réserver"
           }
         }
       }
@@ -7793,6 +9485,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "tout de suite (déjà ouvert)"
+          }
+        }
+      }
+    },
+    "tutto il giorno": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ganztägig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "all day"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "todo el día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toute la journée"
           }
         }
       }
@@ -11548,6 +13268,12 @@
           }
         }
       }
+    },
+    "…": {
+      "shouldTranslate": false
+    },
+    "🏆 #%lld": {
+      "shouldTranslate": false
     }
   },
   "version": "1.0"

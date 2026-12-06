@@ -89,6 +89,7 @@ extension BookingEngine {
         await gateway.logout()
         ["gw.token", "gw.user"].forEach(Keychain.delete)
         serverUser = nil; profiles = []; bookings = []; serverStatus = nil; serverSettings = nil
+        closures = []; openHolidays = []; closuresCanEdit = false; closuresAvailable = false
         serverPollTask?.cancel(); serverPollTask = nil
         items = []
         addLog("Scollegata dal gateway")
@@ -160,6 +161,7 @@ extension BookingEngine {
             } else { classes = []; bookings = [] }
             serverStatus = try? await gateway.status()
             if serverSettings == nil || force { serverSettings = try? await gateway.settings() }
+            await loadClosures()
             lastRefresh = Date(); lastError = nil
         } catch {
             if (error as? GatewayClient.Failure)?.status == 401 {
@@ -167,6 +169,37 @@ extension BookingEngine {
                 if (try? await gateway.me()) == nil { Keychain.delete("gw.token"); serverUser = nil; addLog("Sessione del gateway scaduta", .warn) }
             } else if !quiet { lastError = error.localizedDescription }
         }
+    }
+
+    // MARK: - Chiusure del centro (gateway ≥ 0.2.16)
+
+    func loadClosures() async {
+        guard isServerMode else { return }
+        if let r = try? await gateway.closures() {
+            closures = r.closures; openHolidays = r.openHolidays ?? []; closuresCanEdit = r.canEdit; closuresAvailable = true
+        } else { closuresAvailable = false }
+    }
+
+    /// Nuova chiusura (amministratori). Restituisce l'errore del gateway, nil se è andata.
+    func addClosure(from: Date, to: Date?, startTime: String?, endTime: String?, note: String) async -> String? {
+        do {
+            _ = try await gateway.addClosure(from: DateParsing.apiDayString(from), to: to.map(DateParsing.apiDayString),
+                                             startTime: startTime, endTime: endTime, note: note.trimmingCharacters(in: .whitespaces))
+            await loadClosures(); await refreshServer(force: false)
+            return nil
+        } catch { return error.localizedDescription }
+    }
+
+    /// Toglie una chiusura; su una festività la segna aperta (il gateway torna a prenotare quel giorno).
+    func deleteClosure(_ c: GWClosure) async {
+        do { try await gateway.deleteClosure(c.id); await loadClosures(); await refreshServer(force: false) }
+        catch { lastError = error.localizedDescription }
+    }
+
+    /// Richiude una festività segnata aperta.
+    func recloseHoliday(_ h: GWHoliday) async {
+        do { _ = try await gateway.addClosure(from: h.date, to: nil, startTime: nil, endTime: nil, note: nil); await loadClosures(); await refreshServer(force: false) }
+        catch { lastError = error.localizedDescription }
     }
 
     func selectProfile(_ id: String) {

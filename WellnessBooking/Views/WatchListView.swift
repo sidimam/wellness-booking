@@ -7,7 +7,9 @@ struct WatchListView: View {
     @State private var confirmLeave: WatchItem?
     @State private var confirmRemove: (item: WatchItem, rule: Bool)?
 
-    private var active: [WatchItem] { engine.items.filter { !$0.state.isTerminal } }
+    private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
+    private var active: [WatchItem] { engine.items.filter { !$0.state.isTerminal && $0.state != .closed } }
+    private var closedItems: [WatchItem] { engine.items.filter { $0.state == .closed } }
     private func bookedByGateway(_ e: ClassEvent) -> Bool {
         let pid = engine.selectedProfile?.id
         return engine.items.contains { $0.classId == e.id && $0.partitionDate == e.partitionDate && $0.profileId == pid }
@@ -20,25 +22,27 @@ struct WatchListView: View {
             if engine.isServerMode {
                 Section {
                     if engine.bookings.isEmpty {
-                        Text("Nessuna prenotazione attiva").foregroundStyle(.secondary)
+                        Text("Nessuna prenotazione attiva").foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).wtCard().wtRow()
                     }
                     ForEach(engine.bookings) { e in
-                        HStack(spacing: 12) {
-                            ClassThumb(url: e.pictureUrl, size: 44)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(e.name).font(.body.weight(.semibold))
-                                Text("\(e.start.itLongDay) · \(e.start.itTime)–\(e.end.itTime)").font(.subheadline)
+                        HStack(alignment: .top, spacing: 12) {
+                            ClassImage(url: e.pictureUrl, start: e.start, size: 72)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(e.name.uppercased()).font(.subheadline.weight(.heavy)).lineLimit(2)
+                                Text("\(e.start.itLongDay) · \(e.start.itTime)–\(e.end.itTime)").font(.caption.weight(.semibold))
                                 Text(bookedByGateway(e) ? "Prenotata dal gateway" : "Prenotata da mywellness (app o web)")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
-                            Spacer()
+                            Spacer(minLength: 0)
                             Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
                         }
+                        .wtCard(padding: 10)
+                        .wtRow()
                         .swipeActions(edge: .trailing) {
                             Button(role: .destructive) { confirmCancel = (e.name, e.id, e.partitionDate) } label: { Label("Disdici", systemImage: "xmark.circle") }
                         }
                     }
-                } header: { Text("Prenotate su mywellness · \(engine.selectedProfile?.label ?? "")") } footer: {
+                    // Note come righe e non come footer: nell'elenco semplice il footer ha uno sfondo bianco a tutta larghezza.
                     VStack(alignment: .leading, spacing: 2) {
                         if let p = engine.selectedProfile {
                             Text("Prenotazioni attive \(p.activeBookings)/\(p.maxBookings)" + (p.limits ?? []).map { " · " + $0.summary }.joined())
@@ -46,23 +50,33 @@ struct WatchListView: View {
                         }
                         Text("Tutte le prenotazioni attive del profilo, fatte dal gateway o dall'app/sito Technogym. Scorri a sinistra per disdire.")
                     }
-                }
+                    .noteRow()
+                } header: { sectionTitle("Prenotate su mywellness · \(engine.selectedProfile?.label ?? "")") }
             }
             if active.isEmpty && done.isEmpty {
                 Section { ContentUnavailableView("Nessuna lezione selezionata", systemImage: "calendar.badge.plus",
-                                                 description: Text("Vai in Lezioni, seleziona le classi che ti interessano e tocca Aggiungi.")) }
+                                                 description: Text("Vai in Lezioni e tocca PRENOTA sulle classi che ti interessano.")).wtRow() }
             }
-            if !active.isEmpty { Section("In corso") { ForEach(active) { item in row(item) } } }
-            if !done.isEmpty { Section("Concluse") { ForEach(done) { item in row(item) } } }
+            if !active.isEmpty { Section { ForEach(active) { item in row(item) } } header: { sectionTitle("In corso") } }
+            if !closedItems.isEmpty {
+                Section {
+                    ForEach(closedItems) { item in row(item) }
+                    Text("In questi giorni il centro è chiuso: il gateway non prova a prenotare. Se la chiusura viene tolta, la lezione torna in attesa da sola.")
+                        .noteRow()
+                } header: { sectionTitle("Centro chiuso") }
+            }
+            if !done.isEmpty { Section { ForEach(done) { item in row(item) } } header: { sectionTitle("Concluse") } }
         }
-        .listStyle(.insetGrouped)
+        .listStyle(.plain)
         .navigationTitle("Prenotazioni")
+        .wtHeader(accent)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
                     if engine.isServerMode && engine.profiles.count > 1 { ProfileMenu() }
                     Button { Task { await engine.refreshClasses() } } label: { Image(systemName: "arrow.clockwise") }
                 }
+                .tint(.white)
             }
         }
         .refreshable { await engine.refreshClasses() }
@@ -96,11 +110,12 @@ struct WatchListView: View {
     @ViewBuilder private var header: some View {
         if engine.isServerMode {
             if engine.serverOnline == false || engine.lastError != nil || engine.selectedProfile == nil {
-                Section {
+                VStack(alignment: .leading, spacing: 6) {
                     if engine.serverOnline == false { Label("Gateway non raggiungibile", systemImage: "wifi.exclamationmark").foregroundStyle(.red) }
                     if let e = engine.lastError { Label(e, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.orange) }
                     if engine.selectedProfile == nil { Text("Nessun profilo mywellness: collega il tuo account in Altro → Profili mywellness.").font(.footnote).foregroundStyle(.orange) }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading).wtCard().wtRow()
             }
         } else {
             Section {
@@ -117,17 +132,23 @@ struct WatchListView: View {
                         .buttonStyle(.borderedProminent)
                         .tint(engine.isRunning ? .red : .accentColor)
                 }
-            } footer: {
+                .wtCard().wtRow()
                 Text(engine.settings.keepScreenAwake
                      ? "Con il motore attivo lo schermo resta acceso: tieni l'iPhone in carica e l'app in primo piano all'orario di apertura."
                      : "In background iOS risveglia l'app solo quando decide lui: per la massima precisione all'apertura tieni l'app in primo piano, altrimenti riceverai un promemoria 3 minuti prima. Collega il gateway di casa (Altro → Server) per prenotare 24 ore su 24.")
+                    .noteRow()
             }
         }
+    }
+
+    private func sectionTitle(_ t: LocalizedStringKey) -> some View {
+        Text(t).font(.title3.weight(.bold)).foregroundStyle(.primary).textCase(nil)
     }
 
     @ViewBuilder
     private func row(_ item: WatchItem) -> some View {
         WatchItemRow(item: item, settings: engine.settings, showProfile: engine.isServerMode && engine.profiles.count > 1)
+            .wtRow()
             .swipeActions(edge: .trailing) {
                 // Rimuovere = anche disdire su mywellness (prenotazione o lista d'attesa), lato gateway.
                 Button(role: .destructive) {
@@ -153,29 +174,16 @@ struct WatchItemRow: View {
     let settings: AppSettings
     var showProfile = false
 
-    private var color: Color {
-        switch item.state {
-        case .booked: return .green
-        case .watching, .waitingList: return .orange
-        case .bursting: return .blue
-        case .failed, .expired, .cancelled: return .red
-        case .pending: return .secondary
-        }
-    }
-
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            ClassThumb(url: item.pictureUrl, size: 48)
+            ClassImage(url: item.pictureUrl, start: item.start, size: 72, dimmed: item.state == .closed || item.state == .expired || item.state == .cancelled)
             VStack(alignment: .leading, spacing: 3) {
-                HStack {
-                    Image(systemName: item.state.symbol).foregroundStyle(color)
-                    Text(item.name).font(.body.weight(.semibold))
-                    if item.recurring { Image(systemName: "repeat").font(.caption).foregroundStyle(.secondary) }
-                    Spacer()
-                    Text(item.state.label).font(.caption.weight(.medium)).foregroundStyle(color)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(item.name.uppercased()).font(.subheadline.weight(.heavy)).lineLimit(2)
+                    if item.recurring { Image(systemName: "repeat").font(.caption).foregroundStyle(.secondary).accessibilityLabel(Text("Ogni settimana")) }
                 }
-                Text("\(item.start.itLongDay) · \(item.start.itTime)–\(item.end.itTime)").font(.subheadline)
-                if showProfile, let p = item.profileLabel { Text(p).font(.caption).foregroundStyle(Color.accentColor) }
+                Text("\(item.start.itLongDay) · \(item.start.itTime)–\(item.end.itTime)").font(.caption.weight(.semibold))
+                if showProfile, let p = item.profileLabel { Text(p).font(.caption).foregroundStyle(.tint) }
                 if item.state == .pending, let f = item.fireAt(settings: settings) {
                     Text("Prenoto \(f.itShortDay) alle \(f.itTime)" + item.laterAttempts.map { " " + String(localized: "e alle") + " \($0.itTime)" }.joined()).font(.caption).foregroundStyle(.secondary)
                 }
@@ -185,13 +193,16 @@ struct WatchItemRow: View {
                 if case .failed(let m) = item.state {
                     Text(m).font(.caption).foregroundStyle(.red)
                 } else if !item.lastMessage.isEmpty {
-                    Text(item.lastMessage).font(.caption).foregroundStyle(.secondary)
+                    Text(item.lastMessage).font(.caption).foregroundStyle(item.state == .closed ? Color.purple : Color.secondary)
                 }
                 if let c = item.lastCheck, item.state == .watching || item.state == .waitingList || item.state == .bursting {
                     Text("Ultimo controllo \(c.itTime) · tentativi \(item.attempts)").font(.caption2).foregroundStyle(.tertiary)
                 }
+                StateChip(state: item.state).padding(.top, 2)
             }
+            Spacer(minLength: 0)
         }
-        .padding(.vertical, 2)
+        .wtCard(padding: 10)
+        .accessibilityElement(children: .combine)
     }
 }

@@ -11,7 +11,9 @@ struct ContentView: View {
                 .tabItem { Label("Lezioni", systemImage: "calendar") }.tag(0)
             NavigationStack { WatchListView() }
                 .tabItem { Label("Prenotazioni", systemImage: "checkmark.circle") }
-                .badge(engine.items.filter { !$0.state.isTerminal }.count).tag(1)
+                .badge(engine.items.filter { !$0.state.isTerminal && $0.state != .closed }.count).tag(1)
+            NavigationStack { CenterView() }
+                .tabItem { Label("Centro", systemImage: "building.2") }.tag(3)
             NavigationStack { MoreView() }
                 .tabItem { Label("Altro", systemImage: "ellipsis.circle") }.tag(2)
         }

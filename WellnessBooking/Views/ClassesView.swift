@@ -1,20 +1,24 @@
 import SwiftUI
 
-/// Scopre tutte le lezioni del centro e permette la selezione multipla.
+/// Tutte le lezioni del centro come schede (stile app Technogym): PRENOTA su una lezione, oppure Seleziona per
+/// aggiungerne più di una insieme.
 struct ClassesView: View {
     @EnvironmentObject var engine: BookingEngine
     @State private var filter: String = ""
     @State private var onlyBookable = false
+    @State private var selecting = false
     @State private var selected: Set<String> = []
     @State private var showAddSheet = false
-    @State private var recurring = false
+    @State private var single: ClassEvent?
     @State private var didInit = false
     @State private var detail: ClassEvent?
+
+    private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
 
     private var filtered: [ClassEvent] {
         engine.classes.filter { e in
             guard e.start >= DateParsing.calendar.startOfDay(for: Date()) else { return false }   // le lezioni di oggi restano fino a mezzanotte
-            if onlyBookable && (e.bookingInfo?.bookingAvailable == false) { return false }
+            if onlyBookable && (e.bookingInfo?.bookingAvailable == false || e.closure != nil) { return false }
             let f = filter.trimmingCharacters(in: .whitespaces)
             return f.isEmpty || e.name.localizedCaseInsensitiveContains(f)
                 || (e.assignedTo ?? "").localizedCaseInsensitiveContains(f)
@@ -31,38 +35,39 @@ struct ClassesView: View {
     var body: some View {
         List {
             if let err = engine.lastError, engine.classes.isEmpty {
-                Section { Label(err, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
-            }
-            Section {
-                EmptyView()
-            } footer: {
-                if let lr = engine.lastRefresh {
-                    Text("\(engine.isServerMode ? (engine.selectedProfile.map { "\($0.label) · \($0.facilityName)" } ?? "Gateway") : engine.settings.facilityName) · \(filtered.count) lezioni nei prossimi \(engine.settings.daysAhead) giorni · aggiornato \(lr.itTime)\(onlyBookable ? " · solo prenotabili online" : "")")
-                } else { Text("Scorri verso il basso per aggiornare il calendario.") }
-                Text("Tocca una lezione per vedere lo scheduler e attivare la prenotazione automatica; tocca il cerchio per selezionarne più di una.")
+                Label(err, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).wtCard().wtRow()
             }
             ForEach(grouped, id: \.0) { day, events in
-                Section(day.itLongDay) {
-                    ForEach(events) { e in
-                        ClassRow(event: e, selected: selected.contains(e.key), tracked: engine.isSelected(e)) {
-                            guard !engine.isSelected(e), e.end > Date() else { return }
-                            if selected.contains(e.key) { selected.remove(e.key) } else { selected.insert(e.key) }
-                            Haptics.tap(enabled: engine.settings.hapticsEnabled)
-                        }
-                        .contentShape(Rectangle())
-                        .onTapGesture { detail = e }
+                Section {
+                    if let c = events.first(where: { $0.closure != nil && $0.end > Date() })?.closure, events.allSatisfy({ $0.closure != nil }) {
+                        ClosureBanner(note: c.note).wtRow()
                     }
+                    ForEach(events) { e in
+                        ClassCard(event: e, tracked: engine.trackedItem(for: e), selecting: selecting, selected: selected.contains(e.key),
+                                  onBook: { single = e })
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                if selecting { toggle(e) } else { detail = e }
+                            }
+                            .wtRow()
+                    }
+                } header: {
+                    Text(day.itLongDay).font(.title3.weight(.bold)).foregroundStyle(.primary).textCase(nil)
                 }
             }
+            footer.wtRow()
         }
-        .listStyle(.insetGrouped)
+        .listStyle(.plain)
         .searchable(text: $filter, prompt: "Cerca lezione, istruttore, sala")
         .navigationTitle("Lezioni")
+        .wtHeader(accent)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button { Task { await engine.refreshClasses() } } label: {
                     if engine.isRefreshing { ProgressView() } else { Image(systemName: "arrow.clockwise") }
                 }
+                .accessibilityLabel(Text("Aggiorna"))
+                .tint(.white)
             }
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
@@ -72,9 +77,14 @@ struct ClassesView: View {
                     }
                     .accessibilityLabel(Text("Solo prenotabili online"))
                     .help(Text("Solo prenotabili online"))
-                    Button { showAddSheet = true } label: { Text("Aggiungi \(selected.count)").bold() }
-                        .disabled(selected.isEmpty)
+                    if selecting {
+                        Button { showAddSheet = true } label: { Text("Aggiungi \(selected.count)").bold() }.disabled(selected.isEmpty)
+                        Button("Fine") { selecting = false; selected.removeAll() }
+                    } else {
+                        Button("Seleziona") { selecting = true }
+                    }
                 }
+                .tint(.white)
             }
         }
         .refreshable { await engine.refreshClasses() }
@@ -86,66 +96,124 @@ struct ClassesView: View {
         }
         .sheet(item: $detail) { e in ClassDetailView(event: e).environmentObject(engine) }
         .confirmationDialog(selected.count == 1 ? "Aggiungi la lezione alle prenotazioni automatiche" : "Aggiungi \(selected.count) lezioni alle prenotazioni automatiche", isPresented: $showAddSheet, titleVisibility: .visible) {
-            Button("Solo queste date") { add(recurring: false) }
-            Button("Ogni settimana (stesso giorno e ora)") { add(recurring: true) }
+            Button("Solo queste date") { add(engine.classes.filter { selected.contains($0.key) }, recurring: false) }
+            Button("Ogni settimana (stesso giorno e ora)") { add(engine.classes.filter { selected.contains($0.key) }, recurring: true) }
+            Button("Annulla", role: .cancel) {}
+        } message: {
+            Text("L'app prenoterà all'apertura delle prenotazioni e, se la classe è piena, attiverà l'osservazione per prendere al volo i posti che si liberano.")
+        }
+        .confirmationDialog(single.map { "\($0.name) · \($0.start.itShortDay) \($0.start.itTime)" } ?? "", isPresented: .init(get: { single != nil }, set: { if !$0 { single = nil } }), titleVisibility: .visible) {
+            if let e = single {
+                Button("Solo questa lezione") { add([e], recurring: false) }
+                Button("Ogni \(e.start.weekdayLong) alle \(e.start.itTime)") { add([e], recurring: true) }
+            }
             Button("Annulla", role: .cancel) {}
         } message: {
             Text("L'app prenoterà all'apertura delle prenotazioni e, se la classe è piena, attiverà l'osservazione per prendere al volo i posti che si liberano.")
         }
     }
 
-    private func add(recurring: Bool) {
-        let events = engine.classes.filter { selected.contains($0.key) }
+    @ViewBuilder private var footer: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let lr = engine.lastRefresh {
+                Text("\(engine.isServerMode ? (engine.selectedProfile.map { "\($0.label) · \($0.facilityName)" } ?? "Gateway") : engine.settings.facilityName) · \(filtered.count) lezioni nei prossimi \(engine.settings.daysAhead) giorni · aggiornato \(lr.itTime)\(onlyBookable ? " · solo prenotabili online" : "")")
+            } else { Text("Scorri verso il basso per aggiornare il calendario.") }
+            Text("Tocca una lezione per i dettagli e lo scheduler, PRENOTA per la prenotazione automatica, Seleziona per aggiungerne più di una.")
+        }
+        .font(.footnote).foregroundStyle(.secondary).padding(.vertical, 8)
+    }
+
+    private func toggle(_ e: ClassEvent) {
+        guard !engine.isSelected(e), e.end > Date(), e.closure == nil else { return }
+        if selected.contains(e.key) { selected.remove(e.key) } else { selected.insert(e.key) }
+        Haptics.tap(enabled: engine.settings.hapticsEnabled)
+    }
+
+    private func add(_ events: [ClassEvent], recurring: Bool) {
         engine.add(events, recurring: recurring)
-        selected.removeAll()
+        selected.removeAll(); selecting = false; single = nil
         if !engine.isRunning { engine.start() }
+        Haptics.success(enabled: engine.settings.hapticsEnabled)
     }
 }
 
-struct ClassRow: View {
+/// Avviso viola in testa a un giorno in cui il centro è chiuso.
+struct ClosureBanner: View {
+    let note: String?
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "door.left.hand.closed").font(.title3)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Centro chiuso").font(.subheadline.weight(.bold))
+                Text(note.map { "\($0) · " } ?? "").font(.caption) + Text("il gateway non prova a prenotare").font(.caption)
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(.purple)
+        .padding(12)
+        .background(Color.purple.opacity(0.14), in: RoundedRectangle(cornerRadius: WTStyle.corner, style: .continuous))
+    }
+}
+
+/// Scheda di una lezione: immagine con l'orario, nome, stato, istruttore · sala, durata e PRENOTA.
+struct ClassCard: View {
     let event: ClassEvent
-    let selected: Bool
-    let tracked: Bool
-    var onToggle: () -> Void = {}
+    let tracked: WatchItem?
+    var selecting = false
+    var selected = false
+    var onBook: () -> Void = {}
 
     private var ended: Bool { event.end < Date() }
-    private var statusText: (String, Color) {
+    private var minutes: Int { max(0, Int(event.end.timeIntervalSince(event.start) / 60)) }
+    private var status: (String, Color) {
         if ended { return (String(localized: "Conclusa"), .secondary) }
+        if let c = event.closure { return (c.note.map { String(localized: "Centro chiuso · \($0)") } ?? String(localized: "Centro chiuso"), .purple) }
         if event.isParticipant == true { return (String(localized: "Prenotata"), .green) }
         if event.isInWaitingList == true { return (String(localized: "In lista d'attesa"), .orange) }
-        if event.bookingInfo?.bookingAvailable == false { return (String(localized: "Non prenotabile online"), .secondary) }
+        if event.bookingInfo?.bookingAvailable == false { return (String(localized: "Prenotazione non disponibile"), .secondary) }
         if let o = event.opensOn, o > Date() { return (String(localized: "Apre \(o.itShortDay) alle \(o.itTime)"), .blue) }
         if event.isFull { return ((event.bookingInfo?.bookingHasWaitingList ?? false) ? String(localized: "Piena · lista d'attesa") : String(localized: "Piena"), .red) }
         return (event.placesText, .green)
     }
+    private var infoLine: String { [event.assignedTo?.capitalized, event.room].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ") }
+    private var bookable: Bool { !ended && event.closure == nil && event.isParticipant != true && tracked == nil }
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            ClassThumb(url: event.pictureUrl, size: 48)
-            Button(action: onToggle) {
-                Image(systemName: ended ? "person.2" : (tracked ? "checkmark.circle.fill" : (selected ? "checkmark.circle.fill" : "circle")))
-                    .font(.title2)
-                    .foregroundStyle(tracked || ended ? Color.secondary : Color.accentColor)
-                    .frame(width: 36, height: 36)
-            }
-            .buttonStyle(.plain)
-            .disabled(ended)
-            .accessibilityHidden(ended)
-            VStack(alignment: .leading, spacing: 3) {
-                HStack {
-                    Text("\(event.start.itTime) – \(event.end.itTime)").font(.subheadline.weight(.semibold)).monospacedDigit()
-                    Spacer()
-                    Text(statusText.0).font(.caption).foregroundStyle(statusText.1)
-                }
-                Text(event.name).font(.body.weight(.medium))
+        HStack(alignment: .top, spacing: 12) {
+            ClassImage(url: event.pictureUrl, start: event.start, dimmed: ended || event.closure != nil)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(event.name.uppercased()).font(.subheadline.weight(.heavy)).lineLimit(2)
+                Text(status.0).font(.caption.weight(.semibold)).foregroundStyle(status.1).lineLimit(2)
+                if !infoLine.isEmpty { Text(infoLine).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
                 HStack(spacing: 6) {
-                    if let t = event.assignedTo, !t.isEmpty { Label(t.capitalized, systemImage: "person").labelStyle(.titleAndIcon) }
-                    if let r = event.room, !r.isEmpty { Label(r, systemImage: "door.left.hand.open") }
+                    if minutes > 0 { InfoChip(text: "\(minutes) min") }
+                    Spacer(minLength: 4)
+                    action
                 }
-                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                .padding(.top, 2)
             }
         }
-        .padding(.vertical, 2)
-        .opacity(ended ? 0.55 : (tracked ? 0.6 : 1))
+        .wtCard(padding: 10)
+        .overlay {
+            if selected { RoundedRectangle(cornerRadius: WTStyle.corner, style: .continuous).strokeBorder(.tint, lineWidth: 2) }
+        }
+        .opacity(ended ? 0.6 : 1)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+
+    @ViewBuilder private var action: some View {
+        if let t = tracked {
+            StateChip(state: t.state)
+        } else if selecting {
+            if bookable {
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(.tint)
+                    .accessibilityLabel(selected ? Text("Selezionata") : Text("Non selezionata"))
+            }
+        } else if bookable {
+            Button("Prenota", action: onBook).buttonStyle(CapsuleButtonStyle())
+        } else if event.isParticipant == true {
+            Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
+        }
     }
 }

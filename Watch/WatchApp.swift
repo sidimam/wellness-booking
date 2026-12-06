@@ -119,6 +119,7 @@ struct WatchRootView: View {
         case "Lista d'attesa", "Osservazione: piena": return .orange
         case "Prenotazione in corso": return .blue
         case "Errore", "Scaduta": return .red
+        case "Centro chiuso": return .purple
         default: return .secondary
         }
     }

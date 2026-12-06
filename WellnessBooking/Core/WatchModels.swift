@@ -78,6 +78,7 @@ enum WatchState: Codable, Equatable {
     case failed(String)
     case expired
     case cancelled        // disdetta (dal gateway, dall'app o da mywellness)
+    case closed           // centro chiuso quel giorno: il gateway non prova a prenotare (0.2.16)
 
     var label: String {
         switch self {
@@ -89,6 +90,7 @@ enum WatchState: Codable, Equatable {
         case .failed: return String(localized: "Errore")
         case .expired: return String(localized: "Scaduta")
         case .cancelled: return String(localized: "Disdetta")
+        case .closed: return String(localized: "Centro chiuso")
         }
     }
     var isTerminal: Bool {
@@ -104,6 +106,7 @@ enum WatchState: Codable, Equatable {
         case .failed: return "exclamationmark.triangle.fill"
         case .expired: return "xmark.circle"
         case .cancelled: return "minus.circle"
+        case .closed: return "door.left.hand.closed"
         }
     }
 }
@@ -154,6 +157,7 @@ struct WatchItem: Codable, Identifiable, Equatable {
         case "booked": state = .booked
         case "expired": state = .expired
         case "cancelled": state = .cancelled
+        case "closed": state = .closed
         default: state = .failed(g.lastMessage)
         }
     }

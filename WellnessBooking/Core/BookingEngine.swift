@@ -27,6 +27,10 @@ final class BookingEngine: ObservableObject {
     @Published var bookings: [ClassEvent] = []          // prenotazioni attive del profilo (gateway + mywellness)
     @Published var serverStatus: GWStatus?
     @Published var serverSettings: GWSettings?
+    @Published var closures: [GWClosure] = []          // chiusure del centro dal gateway (≥ 0.2.16), festività comprese
+    @Published var openHolidays: [GWHoliday] = []      // festività in cui il centro è aperto
+    @Published var closuresCanEdit = false
+    @Published var closuresAvailable = false           // false con un gateway più vecchio (404)
     @Published var serverLog: [GWLogLine] = []
     @Published var serverOnline: Bool? = nil           // nil = non ancora verificato
     @Published var serverLastSeen: Date?
@@ -181,7 +185,16 @@ final class BookingEngine: ObservableObject {
 
     // MARK: - Selezione
 
-    func isSelected(_ e: ClassEvent) -> Bool { items.contains { $0.id == e.key } }
+    /// Lezione seguita per questa occorrenza. In modalità gateway l'id è "profilo|lezione|data", quindi si confrontano
+    /// lezione, data e profilo selezionato (prima si confrontava solo l'id locale e le seguite non risultavano).
+    func trackedItem(for e: ClassEvent) -> WatchItem? {
+        if isServerMode {
+            let pid = selectedProfile?.id
+            return items.first { $0.classId == e.id && $0.partitionDate == e.partitionDate && (pid == nil || $0.profileId == pid) }
+        }
+        return items.first { $0.id == e.key }
+    }
+    func isSelected(_ e: ClassEvent) -> Bool { trackedItem(for: e) != nil }
 
     func add(_ events: [ClassEvent], recurring: Bool) {
         if isServerMode { Task { await serverAdd(events, recurring: recurring) }; return }
@@ -447,6 +460,7 @@ final class BookingEngine: ObservableObject {
         switch st {
         case .pending: return "pending"; case .bursting: return "bursting"; case .watching: return "watching"
         case .waitingList: return "waitingList"; case .booked: return "booked"; case .failed: return "failed"; case .expired: return "expired"; case .cancelled: return "cancelled"
+        case .closed: return "closed"
         }
     }
 

@@ -36,6 +36,8 @@ struct ClassEvent: Codable, Identifiable, Hashable {
     var bookingInfo: BookingInfo?
     var facilityId: String?
     var pictureUrl: String?
+    /// Chiusura del centro che copre la lezione (gateway ≥ 0.2.16): il gateway non prova a prenotarla.
+    var closure: ClosureTag?
 
     /// Chiave univoca dell'occorrenza (stesso id per tutte le ricorrenze, cambia la data).
     var key: String { "\(id)|\(partitionDate)" }
@@ -48,6 +50,12 @@ struct ClassEvent: Codable, Identifiable, Hashable {
         if let a = availablePlaces { return String(localized: "\(a) liberi") }
         return ""
     }
+}
+
+/// Riferimento a una chiusura del centro (festività nazionale, chiusura inserita, avviso del centro).
+struct ClosureTag: Codable, Hashable {
+    var id: String
+    var note: String?
 }
 
 struct APIError: Codable, Hashable {
@@ -169,6 +177,8 @@ enum DateParsing {
         offset.date(from: s) ?? localDateTime(s)
     }
     static func apiDayString(_ d: Date) -> String { apiDay.string(from: d) }
+    /// "2026-12-08" → mezzanotte di quel giorno (ora del centro)
+    static func day(_ s: String) -> Date? { apiDay.date(from: String(s.prefix(10))) }
     static func partitionDate(_ d: Date) -> Int {
         var cal = Calendar(identifier: .gregorian); cal.timeZone = rome
         let c = cal.dateComponents([.year, .month, .day], from: d)
@@ -188,6 +198,11 @@ extension Date {
         f.setLocalizedDateFormatFromTemplate(template); return f
     }
     var itShortDay: String { fmt("EEEdMMM").string(from: self) }
+    /// "8" e "DIC" per il riquadro data degli avvisi del centro
+    var dayNumber: String { fmt("d").string(from: self) }
+    var monthShort: String { fmt("MMM").string(from: self).uppercased().replacingOccurrences(of: ".", with: "") }
+    /// Nome del giorno come lo scrive la lingua (minuscolo in italiano, maiuscolo in inglese e tedesco).
+    var weekdayLong: String { fmt("EEEE").string(from: self) }
     var itLongDay: String { fmt("EEEEdMMMM").string(from: self).capitalized }
     var itTime: String {
         let f = DateFormatter(); f.locale = AppLanguage.current.locale; f.timeZone = DateParsing.rome

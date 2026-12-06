@@ -1,0 +1,174 @@
+import SwiftUI
+import UIKit
+
+// Aspetto in stile app Technogym / Wellness Town (build 28): intestazione con sfumatura del colore dell'app e titoli
+// grandi, schede arrotondate con immagine, chip dell'orario e della durata, pulsante PRENOTA a capsula.
+
+enum WTStyle {
+    static let corner: CGFloat = 16
+    /// Colore più scuro per la sfumatura dell'intestazione (iOS 17: niente Color.mix).
+    static func darker(_ c: Color, by f: CGFloat = 0.32) -> Color {
+        var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        UIColor(c).getHue(&h, saturation: &s, brightness: &b, alpha: &a)
+        return Color(hue: h, saturation: min(1, s * 1.05), brightness: max(0, b * (1 - f)), opacity: a)
+    }
+    static func gradient(_ c: Color) -> LinearGradient {
+        LinearGradient(colors: [c, darker(c)], startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+}
+
+extension WatchState {
+    /// Colore dello stato, uguale in elenco, scheda e widget.
+    var tint: Color {
+        switch self {
+        case .booked: return .green
+        case .watching, .waitingList: return .orange
+        case .bursting: return .blue
+        case .failed, .expired, .cancelled: return .red
+        case .closed: return .purple
+        case .pending: return .secondary
+        }
+    }
+}
+
+extension View {
+    /// Intestazione colorata con titolo grande bianco, come nell'app del centro. La sfumatura sta dietro alla pagina
+    /// (con toolbarBackground visibile iOS 26+ nasconde il titolo grande) e sfuma nello sfondo raggruppato.
+    func wtHeader(_ accent: Color) -> some View {
+        self
+            .scrollContentBackground(.hidden)
+            .background {
+                VStack(spacing: 0) {
+                    WTStyle.gradient(accent).frame(height: 168)
+                    LinearGradient(colors: [WTStyle.darker(accent), Color(.systemGroupedBackground)], startPoint: .top, endPoint: .bottom).frame(height: 16)
+                    Color(.systemGroupedBackground)
+                }
+                .ignoresSafeArea()
+            }
+            .background(LargeTitleWhite())
+    }
+    /// Scheda arrotondata sullo sfondo raggruppato.
+    func wtCard(padding: CGFloat = 12) -> some View {
+        self.padding(padding)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: WTStyle.corner, style: .continuous))
+    }
+    /// Riga di un elenco senza separatori né sfondo, per mostrare le schede.
+    func wtRow() -> some View {
+        self.listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+    }
+}
+
+/// Chip bianco con l'orario sopra l'immagine della lezione.
+struct TimeChip: View {
+    let date: Date
+    var body: some View {
+        Text(date.itTime).font(.caption.weight(.bold)).monospacedDigit()
+            .padding(.horizontal, 7).padding(.vertical, 3)
+            .background(.white, in: Capsule()).foregroundStyle(.black)
+    }
+}
+
+/// Chip grigio con un'icona e un testo (durata, posti…).
+struct InfoChip: View {
+    let text: String
+    var systemImage: String = "clock"
+    var body: some View {
+        // HStack e non Label: dentro una riga di List il Label riserva una colonna larga all'icona.
+        HStack(spacing: 4) { Image(systemName: systemImage); Text(text) }
+            .font(.caption2.weight(.semibold)).lineLimit(1)
+            .padding(.horizontal, 8).padding(.vertical, 4)
+            .background(Color.secondary.opacity(0.16), in: Capsule())
+    }
+}
+
+/// Chip colorato con lo stato della lezione seguita.
+struct StateChip: View {
+    let state: WatchState
+    var body: some View {
+        HStack(spacing: 4) { Image(systemName: state.symbol); Text(state.label) }
+            .font(.caption2.weight(.bold)).lineLimit(1)
+            .padding(.horizontal, 8).padding(.vertical, 4)
+            .foregroundStyle(state.tint)
+            .background(state.tint.opacity(0.16), in: Capsule())
+    }
+}
+
+/// Pulsante a capsula pieno (PRENOTA).
+struct CapsuleButtonStyle: ButtonStyle {
+    var prominent = true
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.caption.weight(.heavy)).textCase(.uppercase)
+            .padding(.horizontal, 14).padding(.vertical, 7)
+            .foregroundStyle(prominent ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
+            .background(prominent ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.secondary.opacity(0.16)), in: Capsule())
+            .opacity(configuration.isPressed ? 0.7 : 1)
+    }
+}
+
+/// Riquadro data degli avvisi del centro: "8" grande e "DIC" sotto.
+struct DateTile: View {
+    let date: Date
+    var tint: Color = .purple
+    var body: some View {
+        VStack(spacing: 0) {
+            Text(date.monthShort).font(.caption2.weight(.heavy)).foregroundStyle(.white)
+                .frame(maxWidth: .infinity).padding(.vertical, 2).background(tint)
+            Text(date.dayNumber).font(.title2.weight(.bold)).monospacedDigit()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(width: 48, height: 52)
+        .background(Color(.tertiarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Immagine grande della lezione con l'orario sopra (schede di Lezioni e Prenotazioni).
+struct ClassImage: View {
+    let url: String?
+    let start: Date
+    var size: CGFloat = 92
+    var dimmed = false
+    var body: some View {
+        ClassThumb(url: url, size: size)
+            .overlay(alignment: .bottomLeading) { TimeChip(date: start).padding(6) }
+            .saturation(dimmed ? 0 : 1)
+            .opacity(dimmed ? 0.6 : 1)
+    }
+}
+
+/// Titoli bianchi (grande e piccolo) solo nella pila di navigazione di questa scheda (ogni scheda del TabView ha la
+/// sua): la sfumatura resta ferma dietro alla barra anche quando la pagina scorre.
+private struct LargeTitleWhite: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Probe { Probe() }
+    func updateUIViewController(_ vc: Probe, context: Context) { vc.apply() }
+    final class Probe: UIViewController {
+        private var visible = false
+        override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); visible = true; apply() }
+        /// Le pagine aperte sopra (Registro, Server…) non hanno la sfumatura: titoli di nuovo del colore di sistema.
+        override func viewWillDisappear(_ animated: Bool) { super.viewWillDisappear(animated); visible = false; set(.label) }
+        override func didMove(toParent parent: UIViewController?) { super.didMove(toParent: parent); apply() }
+        func apply() { if visible || navigationController?.topViewController == parent { set(.white) } }
+        private func set(_ color: UIColor) {
+            guard let bar = navigationController?.navigationBar else { return }
+            bar.largeTitleTextAttributes = [.foregroundColor: color]
+            bar.titleTextAttributes = [.foregroundColor: color]
+            for a in [bar.standardAppearance, bar.scrollEdgeAppearance, bar.compactAppearance].compactMap({ $0 }) {
+                a.largeTitleTextAttributes[.foregroundColor] = color
+                a.titleTextAttributes[.foregroundColor] = color
+            }
+        }
+    }
+}
+
+extension View {
+    /// Nota a piè di sezione come riga trasparente (il footer dell'elenco semplice ha uno sfondo bianco).
+    func noteRow() -> some View {
+        self.font(.footnote).foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 4).padding(.bottom, 4)
+            .wtRow()
+    }
+}

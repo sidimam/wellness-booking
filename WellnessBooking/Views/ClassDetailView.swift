@@ -1,13 +1,18 @@
 import SwiftUI
 
-/// Scheda lezione: dettagli, scheduler (quando l'app prenoterà) e sottoscrizione automatica.
+/// Scheda lezione in stile app Technogym: immagine grande con data e titolo, iscritti, istruttore, informazioni,
+/// scheduler e barra in basso con il numero massimo di partecipanti e PRENOTA.
 struct ClassDetailView: View {
     @EnvironmentObject var engine: BookingEngine
     @Environment(\.dismiss) private var dismiss
     let event: ClassEvent
+    @State private var askBook = false
+    @State private var confirmRemove = false
 
-    private var tracked: WatchItem? { engine.items.first { $0.id == event.key } }
+    private var tracked: WatchItem? { engine.trackedItem(for: event) }
     private var probe: WatchItem { WatchItem(event: event, recurring: false) }
+    private var ended: Bool { event.end <= Date() }
+    private var minutes: Int { max(0, Int(event.end.timeIntervalSince(event.start) / 60)) }
     /// In modalità gateway l'ora viene dalle regole del gateway (con data di validità), altrimenti da quelle locali.
     private var serverPlan: (date: Date, rule: GWOpenRule)? { engine.isServerMode ? engine.serverSettings?.fireAt(for: event) : nil }
     private var fireAt: Date? {
@@ -20,90 +25,202 @@ struct ClassDetailView: View {
         if let t = tracked, !t.serverFireTimes.isEmpty { return t.laterAttempts }
         return Array((engine.serverSettings?.fireTimes(for: event)?.dates ?? []).dropFirst())
     }
-    private var weekday: String {
-        let f = DateFormatter(); f.locale = AppLanguage.current.locale; f.dateFormat = "EEEE"; return f.string(from: event.start)
+    private var bookingStatus: (String, Color) {
+        if ended { return (String(localized: "Conclusa"), .secondary) }
+        if event.closure != nil { return (String(localized: "Centro chiuso"), .purple) }
+        if let t = tracked { return (t.state.label, t.state.tint) }
+        if event.isParticipant == true { return (String(localized: "Prenotata"), .green) }
+        if event.isInWaitingList == true { return (String(localized: "In lista d'attesa"), .orange) }
+        if event.bookingInfo?.bookingAvailable == false { return (String(localized: "Prenotazione non disponibile"), .secondary) }
+        if let o = event.opensOn, o > Date() { return (String(localized: "Apre \(o.itShortDay) alle \(o.itTime)"), .blue) }
+        if event.isFull { return (String(localized: "Piena"), .red) }
+        return (event.placesText, .green)
     }
 
     var body: some View {
         NavigationStack {
-            Form {
-                if let u = event.pictureUrl, let url = URL(string: u) {
-                    Section {
-                        AsyncImage(url: url) { img in img.resizable().scaledToFill() } placeholder: { Color.secondary.opacity(0.15) }
-                            .frame(height: 160).clipped().listRowInsets(EdgeInsets())
+            ScrollView {
+                VStack(spacing: 0) {
+                    hero
+                    VStack(alignment: .leading, spacing: 14) {
+                        banners
+                        if engine.isServerMode { ParticipantsCard(event: event) }
+                        if let t = event.assignedTo, !t.isEmpty { instructor(t) }
+                        info
+                        if !ended && event.closure == nil { scheduler }
+                        if let t = tracked { trackedCard(t) }
                     }
+                    .padding(16)
                 }
-                Section {
-                    LabeledContent("Lezione", value: event.name)
-                    LabeledContent("Quando", value: "\(event.start.itLongDay) · \(event.start.itTime)–\(event.end.itTime)")
-                    if let t = event.assignedTo, !t.isEmpty { LabeledContent("Istruttore", value: t.capitalized) }
-                    if let r = event.room, !r.isEmpty { LabeledContent("Sala", value: r) }
-                    LabeledContent("Posti") {
-                        Text(event.isFull ? "Piena (\(event.numberOfParticipants ?? 0)/\(event.maxParticipants ?? 0))" : event.placesText)
-                            .foregroundStyle(event.isFull ? .red : .green)
-                    }
-                    if event.isParticipant == true { Label("Sei già prenotata/o", systemImage: "checkmark.seal.fill").foregroundStyle(.green) }
-                    if event.isInWaitingList == true { Label("Sei in lista d'attesa", systemImage: "person.2.wave.2").foregroundStyle(.orange) }
-                }
-
-                if engine.isServerMode { ParticipantsSection(event: event) }
-
-                if event.end > Date() {
-                Section {
-                    if let o = event.opensOn {
-                        LabeledContent("Apertura comunicata dal centro", value: "\(o.itShortDay) \(o.itTime)")
-                    }
-                    if let f = fireAt {
-                        LabeledContent("L'app prenoterà") {
-                            Text(f > Date() ? "\(f.itShortDay) alle \(f.itTime)" + laterAttempts.map { " " + String(localized: "e alle") + " \($0.itTime)" }.joined() : "subito (apertura già avvenuta)")
-                                .foregroundStyle(Color.accentColor).bold()
-                        }
-                    }
-                    LabeledContent("Regola") {
-                        if let r = serverPlan?.rule {
-                            Text("\(r.pattern) · \(r.daysBefore) gg · \(String(format: "%02d:%02d", r.hour, r.minute))" + (r.alsoHM.map { " + " + String(format: "%02d:%02d", $0.h, $0.m) } ?? "") + ((r.maxPerWeek ?? 0) > 0 ? " · max \(r.maxPerWeek!)/" + String(localized: "sett.") : ""))
-                        } else {
-                            let r = engine.settings.rule(for: event.name)
-                            Text("\(r.isDefault ? "*" : r.pattern) · \(r.daysBefore) gg · \(String(format: "%02d:%02d", r.hour, r.minute))")
-                        }
-                    }
-                    if !engine.isServerMode {
-                        Toggle(isOn: .init(get: { !engine.settings.useCustomOpenTime }, set: { engine.settings.useCustomOpenTime = !$0 })) {
-                            Text("Segui l'orario del centro")
-                        }
-                    } else if let p = engine.selectedProfile {
-                        LabeledContent("Profilo", value: p.label)
-                    }
-                    if event.isFull || event.isParticipant != true {
-                        Label(event.isFull ? "Classe piena: entro in lista d'attesa e l'osservazione prenota appena si libera un posto."
-                                           : "Se all'apertura la classe si riempie, l'osservazione resta attiva sui posti che si liberano.",
-                              systemImage: "eye").font(.footnote).foregroundStyle(.secondary)
-                    }
-                } header: { Text("Scheduler") } footer: {
-                    Text(engine.isServerMode ? "Prenota il gateway di casa, sempre acceso: regole e anticipo in Altro → Scheduler." : "Ora e anticipo in millisecondi si regolano in Altro → Scheduler.")
-                }
-
-                Section {
-                    if let t = tracked {
-                        HStack {
-                            Image(systemName: t.state.symbol)
-                            Text(t.state.label).bold()
-                            if t.recurring { Image(systemName: "repeat") }
-                            Spacer()
-                        }
-                        if !t.lastMessage.isEmpty { Text(t.lastMessage).font(.footnote).foregroundStyle(.secondary) }
-                        Button(role: .destructive) { engine.remove(t); dismiss() } label: { Label("Rimuovi dalla prenotazione automatica", systemImage: "trash") }
-                    } else {
-                        Button { subscribe(recurring: false) } label: { Label("Prenota automaticamente questa lezione", systemImage: "calendar.badge.checkmark") }
-                        Button { subscribe(recurring: true) } label: { Label("Prenota ogni \(weekday) alle \(event.start.itTime)", systemImage: "repeat") }
-                    }
-                } header: { Text("Prenotazione automatica") }
-                }   // lezione conclusa: solo dettagli e partecipanti
             }
-            .navigationTitle(event.name)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Chiudi") { dismiss() } } }
+            .background(Color(.systemGroupedBackground))
+            .ignoresSafeArea(edges: .top)
+            .safeAreaInset(edge: .bottom) { if !ended { bottomBar } }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { dismiss() } label: { Image(systemName: "xmark").font(.subheadline.weight(.bold)) }
+                        .accessibilityLabel(Text("Chiudi"))
+                        .tint(.white)
+                }
+            }
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .confirmationDialog("\(event.name) · \(event.start.itShortDay) \(event.start.itTime)", isPresented: $askBook, titleVisibility: .visible) {
+                Button("Solo questa lezione") { subscribe(recurring: false) }
+                Button("Ogni \(event.start.weekdayLong) alle \(event.start.itTime)") { subscribe(recurring: true) }
+                Button("Annulla", role: .cancel) {}
+            } message: {
+                Text("L'app prenoterà all'apertura delle prenotazioni e, se la classe è piena, attiverà l'osservazione per prendere al volo i posti che si liberano.")
+            }
+            .alert("Rimuovere la lezione?", isPresented: $confirmRemove) {
+                Button("Rimuovi", role: .destructive) { if let t = tracked { engine.remove(t); dismiss() } }
+                Button("Annulla", role: .cancel) {}
+            } message: {
+                Text(tracked?.state == .booked ? "La prenotazione viene disdetta anche su mywellness." : (tracked?.state == .waitingList ? "La lezione esce anche dalla lista d'attesa su mywellness." : "Il gateway smette di seguire questa lezione."))
+            }
         }
+    }
+
+    // MARK: - Parti della scheda
+
+    private var hero: some View {
+        ZStack(alignment: .bottomLeading) {
+            Group {
+                if let u = event.pictureUrl, let url = URL(string: u) {
+                    AsyncImage(url: url) { img in img.resizable().scaledToFill() } placeholder: { WTStyle.gradient(AppIconColor.tint(for: engine.settings.accent)) }
+                } else {
+                    WTStyle.gradient(AppIconColor.tint(for: engine.settings.accent))
+                }
+            }
+            .frame(height: 300).frame(maxWidth: .infinity).clipped()
+            LinearGradient(colors: [.clear, .black.opacity(0.8)], startPoint: .center, endPoint: .bottom)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("\(event.start.itLongDay) · \(event.start.itTime)–\(event.end.itTime)").font(.subheadline.weight(.semibold)).opacity(0.9)
+                Text(event.name.uppercased()).font(.largeTitle.weight(.heavy)).lineLimit(3).minimumScaleFactor(0.6)
+            }
+            .foregroundStyle(.white)
+            .padding(16)
+        }
+        .frame(height: 300)
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var banners: some View {
+        if let c = event.closure, !ended { ClosureBanner(note: c.note) }
+        if event.isParticipant == true { Label("Sei già prenotata/o", systemImage: "checkmark.seal.fill").font(.subheadline.weight(.semibold)).foregroundStyle(.green).frame(maxWidth: .infinity, alignment: .leading).wtCard() }
+        if event.isInWaitingList == true { Label("Sei in lista d'attesa", systemImage: "person.2.wave.2").font(.subheadline.weight(.semibold)).foregroundStyle(.orange).frame(maxWidth: .infinity, alignment: .leading).wtCard() }
+    }
+
+    private func instructor(_ name: String) -> some View {
+        HStack(spacing: 12) {
+            ZStack {
+                Circle().fill(.tint.opacity(0.18))
+                Image(systemName: "figure.strengthtraining.functional").font(.title3).foregroundStyle(.tint)
+            }
+            .frame(width: 48, height: 48)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Con").font(.caption).foregroundStyle(.secondary)
+                Text(name.uppercased()).font(.headline.weight(.heavy))
+            }
+            Spacer()
+        }
+        .wtCard()
+        .accessibilityElement(children: .combine)
+    }
+
+    private var info: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Informazioni").font(.title3.weight(.bold))
+            VStack(spacing: 10) {
+                if let r = event.room, !r.isEmpty { infoRow("Sala", r, "door.left.hand.open") }
+                if minutes > 0 { infoRow("Durata", "\(minutes) min", "clock") }
+                infoRow("Posti", event.isFull ? String(localized: "Piena (\(event.numberOfParticipants ?? 0)/\(event.maxParticipants ?? 0))") : event.placesText, "person.2",
+                        color: event.isFull ? .red : .green)
+                if let o = event.opensOn { infoRow("Apertura comunicata dal centro", "\(o.itShortDay) \(o.itTime)", "calendar.badge.clock") }
+            }
+            .wtCard()
+        }
+    }
+
+    private func infoRow(_ title: LocalizedStringKey, _ value: String, _ icon: String, color: Color = .primary) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon).foregroundStyle(.secondary).frame(width: 22)
+            Text(title).foregroundStyle(.secondary)
+            Spacer()
+            Text(value).foregroundStyle(color).multilineTextAlignment(.trailing)
+        }
+        .font(.subheadline)
+    }
+
+    private var scheduler: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Scheduler").font(.title3.weight(.bold))
+            VStack(alignment: .leading, spacing: 10) {
+                if let f = fireAt {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("L'app prenoterà").foregroundStyle(.secondary)
+                        Spacer()
+                        Text(f > Date() ? "\(f.itShortDay) alle \(f.itTime)" + laterAttempts.map { " " + String(localized: "e alle") + " \($0.itTime)" }.joined() : String(localized: "subito (apertura già avvenuta)"))
+                            .foregroundStyle(.tint).bold().multilineTextAlignment(.trailing)
+                    }
+                }
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Regola").foregroundStyle(.secondary)
+                    Spacer()
+                    if let r = serverPlan?.rule {
+                        Text("\(r.pattern) · \(r.daysBefore) gg · \(String(format: "%02d:%02d", r.hour, r.minute))" + (r.alsoHM.map { " + " + String(format: "%02d:%02d", $0.h, $0.m) } ?? "") + ((r.maxPerWeek ?? 0) > 0 ? " · max \(r.maxPerWeek!)/" + String(localized: "sett.") : ""))
+                    } else {
+                        let r = engine.settings.rule(for: event.name)
+                        Text("\(r.isDefault ? "*" : r.pattern) · \(r.daysBefore) gg · \(String(format: "%02d:%02d", r.hour, r.minute))")
+                    }
+                }
+                if !engine.isServerMode {
+                    Toggle(isOn: .init(get: { !engine.settings.useCustomOpenTime }, set: { engine.settings.useCustomOpenTime = !$0 })) {
+                        Text("Segui l'orario del centro")
+                    }
+                } else if let p = engine.selectedProfile {
+                    HStack { Text("Profilo").foregroundStyle(.secondary); Spacer(); Text(p.label) }
+                }
+                if event.isFull || event.isParticipant != true {
+                    Label(event.isFull ? "Classe piena: entro in lista d'attesa e l'osservazione prenota appena si libera un posto."
+                                       : "Se all'apertura la classe si riempie, l'osservazione resta attiva sui posti che si liberano.",
+                          systemImage: "eye").font(.footnote).foregroundStyle(.secondary)
+                }
+                Text(engine.isServerMode ? "Prenota il gateway di casa, sempre acceso: regole e anticipo in Altro → Scheduler." : "Ora e anticipo in millisecondi si regolano in Altro → Scheduler.")
+                    .font(.caption).foregroundStyle(.tertiary)
+            }
+            .font(.subheadline)
+            .wtCard()
+        }
+    }
+
+    private func trackedCard(_ t: WatchItem) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                StateChip(state: t.state)
+                if t.recurring { Label("Ogni settimana", systemImage: "repeat").font(.caption).foregroundStyle(.secondary) }
+                Spacer()
+            }
+            if !t.lastMessage.isEmpty { Text(t.lastMessage).font(.footnote).foregroundStyle(.secondary) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .wtCard()
+    }
+
+    private var bottomBar: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                if let m = event.maxParticipants, m > 0 { Text("Massimo \(m) partecipanti").font(.caption).foregroundStyle(.secondary) }
+                Text(bookingStatus.0).font(.subheadline.weight(.bold)).foregroundStyle(bookingStatus.1).lineLimit(1)
+            }
+            Spacer()
+            if tracked != nil {
+                Button("Rimuovi", role: .destructive) { confirmRemove = true }.buttonStyle(CapsuleButtonStyle(prominent: false))
+            } else if event.closure == nil && event.isParticipant != true {
+                Button("Prenota") { askBook = true }.buttonStyle(CapsuleButtonStyle())
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 12)
+        .background(.bar)
     }
 
     private func subscribe(recurring: Bool) {
@@ -111,5 +228,58 @@ struct ClassDetailView: View {
         if !engine.isRunning { engine.start() }
         Haptics.success(enabled: engine.settings.hapticsEnabled)
         dismiss()
+    }
+}
+
+/// Iscritti della lezione: "N prenotati" con le foto in griglia (tocca per lo storico del socio).
+struct ParticipantsCard: View {
+    @EnvironmentObject var engine: BookingEngine
+    let event: ClassEvent
+    @State private var result: GWParticipants?
+    @State private var error: String?
+    @State private var loading = false
+    @State private var selected: GWMember?
+    private let columns = [GridItem(.adaptive(minimum: 72), spacing: 10)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Partecipanti").font(.title3.weight(.bold))
+                Spacer()
+                if let r = result { Text("\(r.participants.count) prenotati").font(.subheadline).foregroundStyle(.secondary) }
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                if loading && result == nil { HStack { ProgressView(); Text("Lettura degli iscritti da mywellness…").foregroundStyle(.secondary) } }
+                if let e = error { Text(e).font(.footnote).foregroundStyle(.red) }
+                if let r = result {
+                    if r.participants.isEmpty { Text("Nessun iscritto visibile.").foregroundStyle(.secondary) }
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
+                        ForEach(r.participants) { m in
+                            Button { selected = m } label: {
+                                VStack(spacing: 4) {
+                                    MemberAvatar(member: m, size: 52)
+                                    Text(m.displayName).font(.caption2).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(.primary)
+                                }
+                                .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    if let o = r.observedAt, let d = ISO8601DateFormatter.lenient(o) {
+                        Text("Aggiornato \(d.itShortDay) \(d.itTime) · tocca un socio per lo storico. Chi ha il profilo privato resta anonimo.")
+                            .font(.caption).foregroundStyle(.tertiary)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .wtCard()
+        }
+        .task { await load() }
+        .sheet(item: $selected) { m in NavigationStack { MemberDetailView(memberId: m.id) }.environmentObject(engine) }
+    }
+    private func load() async {
+        loading = true; defer { loading = false }
+        do { result = try await engine.participants(for: event); error = result?.liveError.flatMap { $0.isEmpty ? nil : $0 } }
+        catch { self.error = error.localizedDescription }
     }
 }
