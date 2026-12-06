@@ -4,7 +4,15 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 28, 6 dicembre 2026)
+## Novità 1.3 (build 29, 6 dicembre 2026)
+
+- **Intestazione che scorre con la pagina** (iOS 18+): la fascia colorata sale insieme al titolo grande e, a titolo chiuso,
+  resta una barra compatta dello stesso colore sotto cui scorrono le schede.
+- **Colore «Nero»**: intestazione scura con titoli e pulsanti verde acqua, e icona nera con il calendario verde acqua.
+- **Sicurezza del gateway** (amministratori, gateway 0.2.14 o successivo): in Altro il livello e il punteggio del gateway,
+  con la pagina dei controlli per area, il dettaglio e cosa fare. È la stessa card «Livello di sicurezza» della web UI.
+
+Dalla build 28:
 
 - **Aspetto come l'app del centro**: intestazione con la sfumatura del colore dell'app e titoli grandi bianchi, lezioni come
   schede con immagine, orario, durata e pulsante **PRENOTA**; scheda della lezione con immagine grande, partecipanti,
