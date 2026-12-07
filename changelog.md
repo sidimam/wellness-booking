@@ -5,6 +5,11 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-07
+- **Persone: la spiegazione della classifica vuota sta dietro l'icona (i)** (non ancora su TestFlight). Simone, sulla web UI: «mettilo dietro la (i) icona», poi per l'app «Sì, anche nell'app». È la stessa scelta della web UI del gateway (commit locale `148a042`).
+  - Con la classifica vuota la riga dice solo «Classifica vuota.», «Ultima lettura non riuscita.» o «Nessuna classifica salvata ancora.». A destra c'è il pulsante (i), che apre un riquadro sopra la pagina (popover anche su iPhone, con `presentationCompactAdaptation(.popover)`) con il testo completo della voce qui sotto. Con la classifica piena non cambia niente.
+  - 4 testi nuovi tradotti in en/es/fr/de, uguali a quelli della web UI.
+  File: `WellnessBooking/Views/PeopleView.swift`, `Localizable.xcstrings`.
+  Prova (simulatore iPhone 18 Pro, iOS 27.2, build Debug contro la copia di `scripts/mockui.py` sulla porta 8601): classifica vuota e lettura non riuscita. In entrambi i casi la riga breve è giusta e (i) apre il riquadro con il dettaglio; il riquadro si chiude toccando fuori.
 - **Persone: tolta la scelta settimana/mese della classifica MOVEs** (non ancora su TestFlight: resta 1.3.0 (29)). Simone, sulla web UI del gateway: «togli il selettore classifica settimana/mese tanto non serve», poi «Sì, anche nell'app».
   - Resta solo la **classifica settimanale** (`trend=week`), come nella web UI: titolo «Classifica settimanale MOVEs · centro», senza il «·» finale quando il nome del centro manca. Il selettore dei periodi passati compare solo se il gateway ne ha salvati.
   - **Classifica vuota spiegata**: dal gateway 0.2.20 `/people/leaderboard` ha `lastRead`, l'esito dell'ultima lettura oraria (`GWLeaderboardRead`). L'app ora dice «Alle 8:00 mywellness ha risposto con una classifica vuota per questo centro…» oppure «Ultima lettura alle 8:00 non riuscita: …». Senza `lastRead` (gateway più vecchio o appena avviato) resta «Nessuna classifica salvata ancora: il gateway la legge ogni ora.». È lo stesso caso del commit `753edbf` del gateway: per Wellness Town il servizio pubblico delle classifiche risponde vuoto dalla 0.2.1.

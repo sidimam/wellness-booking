@@ -260,6 +260,7 @@ struct PeopleView: View {
     private let trend = "week"
     @State private var period: String?
     @State private var board: GWLeaderboard?
+    @State private var showBoardInfo = false
     @State private var members: [GWMember] = []
     @State private var query = ""
     @State private var error: String?
@@ -272,7 +273,22 @@ struct PeopleView: View {
                     Picker("Classifica", selection: Binding(get: { period ?? b.period }, set: { period = $0 })) { ForEach(b.periods, id: \.self) { Text($0).tag($0) } }
                 }
                 if let b = board {
-                    if b.entries.isEmpty { Text(emptyBoardText(b.lastRead)).font(.footnote).foregroundStyle(.secondary) }
+                    if b.entries.isEmpty {
+                        // riga breve; cosa è successo all'ultima lettura sta dietro (i) (Simone, 7/12/2026: «mettilo dietro la (i) icona»)
+                        HStack {
+                            Text(emptyBoardShort(b.lastRead)).font(.footnote).foregroundStyle(.secondary)
+                            Spacer()
+                            Button { showBoardInfo = true } label: { Image(systemName: "info.circle").imageScale(.large) }
+                                .buttonStyle(.borderless)
+                                .accessibilityLabel("Dettagli sull'ultima lettura")
+                                .popover(isPresented: $showBoardInfo, arrowEdge: .top) {
+                                    Text(emptyBoardText(b.lastRead)).font(.footnote)
+                                        .frame(width: 280, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                                        .padding()
+                                        .presentationCompactAdaptation(.popover)
+                                }
+                        }
+                    }
                     if b.entries.count >= 1 { podium(Array(b.entries.prefix(3))) }
                     ForEach(b.entries.dropFirst(3)) { e in
                         HStack(spacing: 12) {
@@ -323,6 +339,12 @@ struct PeopleView: View {
             }
         }
         .padding(.vertical, 6)
+    }
+    /// Riga breve della classifica vuota, come la card della web UI; il dettaglio è `emptyBoardText` dietro (i).
+    private func emptyBoardShort(_ lr: GWLeaderboardRead?) -> String {
+        guard let lr else { return String(localized: "Nessuna classifica salvata ancora.") }
+        if let e = lr.error, !e.isEmpty { return String(localized: "Ultima lettura non riuscita.") }
+        return lr.entries == 0 ? String(localized: "Classifica vuota.") : String(localized: "Nessuna classifica salvata ancora.")
     }
     /// Classifica vuota: cosa è successo all'ultima lettura oraria del gateway, come nella web UI. Senza `lastRead`
     /// (gateway prima della 0.2.20, o appena avviato) resta il testo di prima.

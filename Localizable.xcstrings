@@ -2055,6 +2055,34 @@
         }
       }
     },
+    "Classifica vuota.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leere Rangliste."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty leaderboard."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasificación vacía."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classement vide."
+          }
+        }
+      }
+    },
     "Club chiuso": {
       "localizations": {
         "de": {
@@ -2668,6 +2696,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Démo des participants"
+          }
+        }
+      }
+    },
+    "Dettagli sull'ultima lettura": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details zum letzten Abruf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details of the last read"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalles de la última lectura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détails de la dernière lecture"
           }
         }
       }
@@ -5247,6 +5303,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune fermeture prévue."
+          }
+        }
+      }
+    },
+    "Nessuna classifica salvata ancora.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Rangliste gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No leaderboard saved yet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay clasificación guardada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun classement enregistré pour l'instant."
           }
         }
       }
@@ -8974,6 +9058,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "La dernière lecture à %1$@ a échoué : %2$@"
+          }
+        }
+      }
+    },
+    "Ultima lettura non riuscita.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Abruf fehlgeschlagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last read failed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La última lectura falló."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dernière lecture a échoué."
           }
         }
       }
