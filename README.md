@@ -4,13 +4,12 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 30, 7 dicembre 2026)
+## Novità 1.3 (build 31, 7 dicembre 2026)
 
-- **Persone**: solo la classifica MOVEs **settimanale**, senza il selettore settimana/mese; resta la scelta delle settimane
-  passate quando il gateway ne ha salvate.
-- **Classifica vuota dietro la (i)**: una riga breve («Classifica vuota.», «Ultima lettura non riuscita.», «Nessuna classifica
-  salvata ancora.») e l'icona (i) con l'esito dell'ultima lettura oraria del gateway (0.2.20 o successivo): l'ora, l'errore
-  oppure la risposta vuota di mywellness per questo centro.
+- **Persone senza classifica**: la classifica MOVEs non c'è più, né nell'app né nella web UI del gateway (0.2.23), perché
+  mywellness la dava sempre vuota per Wellness Town. Restano i compagni di corso con la ricerca e la scheda del socio con lo
+  storico delle presenze. La build 30 mostrava ancora la classifica settimanale con la (i): il gateway continua a mandarle i
+  dati, quindi funziona anche se non si aggiorna.
 
 Dalla build 29:
 
