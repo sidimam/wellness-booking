@@ -955,6 +955,34 @@
         }
       }
     },
+    "Alle %@ mywellness ha risposto con una classifica vuota per questo centro: il suo servizio pubblico non pubblica i MOVEs di questo centro. Il gateway riprova ogni ora.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um %@ hat mywellness für dieses Studio eine leere Rangliste geliefert: der öffentliche Dienst veröffentlicht die MOVEs dieses Studios nicht. Das Gateway versucht es stündlich erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At %@ mywellness returned an empty leaderboard for this club: its public service does not publish this club's MOVEs. The gateway tries again every hour."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A las %@ mywellness devolvió una clasificación vacía para este centro: su servicio público no publica los MOVEs de este centro. El gateway lo reintenta cada hora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À %@, mywellness a renvoyé un classement vide pour ce club : son service public ne publie pas les MOVEs de ce club. La passerelle réessaie toutes les heures."
+          }
+        }
+      }
+    },
     "Altre festività nazionali (%lld)": {
       "localizations": {
         "de": {
@@ -1967,6 +1995,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cours complet : j'entre en liste d'attente et l'observation réserve dès qu'une place se libère."
+          }
+        }
+      }
+    },
+    "Classifica settimanale MOVEs": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wöchentliche MOVEs-Rangliste"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly MOVEs leaderboard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasificación semanal de MOVEs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classement hebdomadaire des MOVEs"
+          }
+        }
+      }
+    },
+    "Classifica settimanale MOVEs · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wöchentliche MOVEs-Rangliste · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly MOVEs leaderboard · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasificación semanal de MOVEs · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classement hebdomadaire des MOVEs · %@"
           }
         }
       }
@@ -4463,6 +4547,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les notifications prioritaires (Time Sensitive) passent malgré Concentration ou Ne pas déranger et s'affichent sur l'Apple Watch."
+          }
+        }
+      }
+    },
+    "Le persone già viste in una lezione sono toccabili.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits in einem Kurs gesehene Personen lassen sich antippen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People already seen in a class can be tapped."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las personas ya vistas en una clase se pueden tocar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les personnes déjà vues dans un cours sont touchables."
           }
         }
       }
@@ -8838,6 +8950,34 @@
         }
       }
     },
+    "Ultima lettura alle %@ non riuscita: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Abruf um %1$@ fehlgeschlagen: %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last read at %1$@ failed: %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La última lectura a las %1$@ falló: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dernière lecture à %1$@ a échoué : %2$@"
+          }
+        }
+      }
+    },
     "URL centro (es. wellnesstown)": {
       "localizations": {
         "de": {
@@ -11981,90 +12121,6 @@
         }
       }
     },
-    "Periodo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Period"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Periodo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Période"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeitraum"
-          }
-        }
-      }
-    },
-    "Settimana": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Week"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Semana"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Semaine"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Woche"
-          }
-        }
-      }
-    },
-    "Mese": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Month"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mes"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mois"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monat"
-          }
-        }
-      }
-    },
     "Classifica": {
       "localizations": {
         "en": {
@@ -12145,62 +12201,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld MOVEs"
-          }
-        }
-      }
-    },
-    "Classifica MOVEs · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MOVEs leaderboard · %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clasificación MOVEs · %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Classement MOVEs · %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MOVEs-Rangliste · %@"
-          }
-        }
-      }
-    },
-    "La stessa classifica dell'app Technogym (Sfide). Le persone già viste in una lezione sono toccabili.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The same leaderboard as the Technogym app (Challenges). People already seen in a class can be tapped."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La misma clasificación de la app Technogym (Retos). Las personas ya vistas en una clase se pueden tocar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le même classement que l'app Technogym (Défis). Les personnes déjà vues dans un cours sont cliquables."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieselbe Rangliste wie in der Technogym-App (Challenges). Bereits in einem Kurs gesehene Personen sind antippbar."
           }
         }
       }

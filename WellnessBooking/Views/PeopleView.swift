@@ -253,10 +253,11 @@ struct ClassPeopleView: View {
 /// Riferimento a un socio per la navigazione (GWMember non è Hashable per i dati tecnici).
 struct MemberRef: Hashable, Identifiable { let id: String }
 
-/// Persone del centro: classifica MOVEs (settimana/mese, periodi passati) e compagni di corso.
+/// Persone del centro: classifica MOVEs settimanale (con i periodi passati, se salvati) e compagni di corso.
+/// Niente scelta settimana/mese dal 7/12/2026 (Simone: «non serve»): mywellness dà vuota la classifica di Wellness Town.
 struct PeopleView: View {
     @EnvironmentObject var engine: BookingEngine
-    @State private var trend = "week"
+    private let trend = "week"
     @State private var period: String?
     @State private var board: GWLeaderboard?
     @State private var members: [GWMember] = []
@@ -267,12 +268,11 @@ struct PeopleView: View {
     var body: some View {
         List {
             Section {
-                Picker("Periodo", selection: $trend) { Text("Settimana").tag("week"); Text("Mese").tag("month") }.pickerStyle(.segmented)
                 if let b = board, !b.periods.isEmpty {
                     Picker("Classifica", selection: Binding(get: { period ?? b.period }, set: { period = $0 })) { ForEach(b.periods, id: \.self) { Text($0).tag($0) } }
                 }
                 if let b = board {
-                    if b.entries.isEmpty { Text("Nessuna classifica salvata ancora: il gateway la legge ogni ora.").font(.footnote).foregroundStyle(.secondary) }
+                    if b.entries.isEmpty { Text(emptyBoardText(b.lastRead)).font(.footnote).foregroundStyle(.secondary) }
                     if b.entries.count >= 1 { podium(Array(b.entries.prefix(3))) }
                     ForEach(b.entries.dropFirst(3)) { e in
                         HStack(spacing: 12) {
@@ -286,8 +286,10 @@ struct PeopleView: View {
                         .onTapGesture { if let id = e.memberId, !id.isEmpty { selected = GWMember(id: id, nickName: e.nickName, pictureUrl: e.pictureUrl, private: false, firstSeen: "", lastSeen: "", seenCount: 0) } }
                     }
                 }
-            } header: { Text("Classifica MOVEs · \(engine.selectedProfile?.facilityName ?? "")") } footer: {
-                Text("La stessa classifica dell'app Technogym (Sfide). Le persone già viste in una lezione sono toccabili.")
+            } header: {
+                if let f = engine.selectedProfile?.facilityName, !f.isEmpty { Text("Classifica settimanale MOVEs · \(f)") } else { Text("Classifica settimanale MOVEs") }
+            } footer: {
+                Text("Le persone già viste in una lezione sono toccabili.")
             }
             Section {
                 ForEach(members) { m in MemberRow(member: m) { selected = m } }
@@ -301,7 +303,6 @@ struct PeopleView: View {
         .navigationTitle("Persone")
         .navigationBarTitleDisplayMode(.inline)
         .task { await loadAll() }
-        .onChange(of: trend) { _, _ in period = nil; Task { await loadBoard() } }
         .onChange(of: period) { _, _ in Task { await loadBoard() } }
         .onChange(of: query) { _, _ in Task { await loadMembers() } }
         .refreshable { await loadAll() }
@@ -322,6 +323,15 @@ struct PeopleView: View {
             }
         }
         .padding(.vertical, 6)
+    }
+    /// Classifica vuota: cosa è successo all'ultima lettura oraria del gateway, come nella web UI. Senza `lastRead`
+    /// (gateway prima della 0.2.20, o appena avviato) resta il testo di prima.
+    private func emptyBoardText(_ lr: GWLeaderboardRead?) -> String {
+        guard let lr, let d = ISO8601DateFormatter.lenient(lr.at) else { return String(localized: "Nessuna classifica salvata ancora: il gateway la legge ogni ora.") }
+        let at = d.formatted(date: .omitted, time: .shortened)
+        if let e = lr.error, !e.isEmpty { return String(localized: "Ultima lettura alle \(at) non riuscita: \(e)") }
+        if lr.entries == 0 { return String(localized: "Alle \(at) mywellness ha risposto con una classifica vuota per questo centro: il suo servizio pubblico non pubblica i MOVEs di questo centro. Il gateway riprova ogni ora.") }
+        return String(localized: "Nessuna classifica salvata ancora: il gateway la legge ogni ora.")
     }
     private func loadAll() async { await loadBoard(); await loadMembers() }
     private func loadBoard() async {

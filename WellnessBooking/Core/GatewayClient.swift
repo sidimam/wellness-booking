@@ -496,7 +496,9 @@ struct GWLeaderboardRow: Decodable, Identifiable, Equatable {
     var facilityId: String; var trend: String; var period: String; var position: Int; var nickName: String; var pictureUrl: String?; var moves: Int; var observedAt: String; var memberId: String?
     var id: String { "\(trend)|\(period)|\(position)" }
 }
-struct GWLeaderboard: Decodable { var facilityId: String; var trend: String; var period: String; var periods: [String]; var entries: [GWLeaderboardRow] }
+struct GWLeaderboard: Decodable { var facilityId: String; var trend: String; var period: String; var periods: [String]; var entries: [GWLeaderboardRow]; var lastRead: GWLeaderboardRead? }
+/// Esito dell'ultima lettura oraria della classifica (gateway ≥ 0.2.20; assente o null se non ancora letta o gateway più vecchio).
+struct GWLeaderboardRead: Decodable, Equatable { var at: String; var entries: Int; var error: String? }
 struct GWMemberDetail: Decodable { var member: GWMember; var attendance: [GWAttendance]; var leaderboard: [GWLeaderboardRow] }
 struct GWPeopleStats: Decodable { var members: Int; var classes: Int; var attendance: Int; var lastUpdate: String? }
 
