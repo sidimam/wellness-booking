@@ -955,34 +955,6 @@
         }
       }
     },
-    "Alle %@ mywellness ha risposto con una classifica vuota per questo centro: il suo servizio pubblico non pubblica i MOVEs di questo centro. Il gateway riprova ogni ora.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um %@ hat mywellness für dieses Studio eine leere Rangliste geliefert: der öffentliche Dienst veröffentlicht die MOVEs dieses Studios nicht. Das Gateway versucht es stündlich erneut."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "At %@ mywellness returned an empty leaderboard for this club: its public service does not publish this club's MOVEs. The gateway tries again every hour."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A las %@ mywellness devolvió una clasificación vacía para este centro: su servicio público no publica los MOVEs de este centro. El gateway lo reintenta cada hora."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À %@, mywellness a renvoyé un classement vide pour ce club : son service public ne publie pas les MOVEs de ce club. La passerelle réessaie toutes les heures."
-          }
-        }
-      }
-    },
     "Altre festività nazionali (%lld)": {
       "localizations": {
         "de": {
@@ -1999,90 +1971,6 @@
         }
       }
     },
-    "Classifica settimanale MOVEs": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wöchentliche MOVEs-Rangliste"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weekly MOVEs leaderboard"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clasificación semanal de MOVEs"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Classement hebdomadaire des MOVEs"
-          }
-        }
-      }
-    },
-    "Classifica settimanale MOVEs · %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wöchentliche MOVEs-Rangliste · %@"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weekly MOVEs leaderboard · %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clasificación semanal de MOVEs · %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Classement hebdomadaire des MOVEs · %@"
-          }
-        }
-      }
-    },
-    "Classifica vuota.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leere Rangliste."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empty leaderboard."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clasificación vacía."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Classement vide."
-          }
-        }
-      }
-    },
     "Club chiuso": {
       "localizations": {
         "de": {
@@ -2696,34 +2584,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Démo des participants"
-          }
-        }
-      }
-    },
-    "Dettagli sull'ultima lettura": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Details zum letzten Abruf"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Details of the last read"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detalles de la última lectura"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Détails de la dernière lecture"
           }
         }
       }
@@ -4607,34 +4467,6 @@
         }
       }
     },
-    "Le persone già viste in una lezione sono toccabili.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bereits in einem Kurs gesehene Personen lassen sich antippen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "People already seen in a class can be tapped."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las personas ya vistas en una clase se pueden tocar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les personnes déjà vues dans un cours sont touchables."
-          }
-        }
-      }
-    },
     "Le stesse credenziali della web app mywellness: tocca il campo e usa l'icona chiave della tastiera per prenderle dalle Password di iCloud. Sono salvate nel Keychain di questo iPhone.": {
       "localizations": {
         "de": {
@@ -5303,34 +5135,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune fermeture prévue."
-          }
-        }
-      }
-    },
-    "Nessuna classifica salvata ancora.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch keine Rangliste gespeichert."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No leaderboard saved yet."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aún no hay clasificación guardada."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun classement enregistré pour l'instant."
           }
         }
       }
@@ -9034,62 +8838,6 @@
         }
       }
     },
-    "Ultima lettura alle %@ non riuscita: %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letzter Abruf um %1$@ fehlgeschlagen: %2$@"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last read at %1$@ failed: %2$@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La última lectura a las %1$@ falló: %2$@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La dernière lecture à %1$@ a échoué : %2$@"
-          }
-        }
-      }
-    },
-    "Ultima lettura non riuscita.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letzter Abruf fehlgeschlagen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last read failed."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La última lectura falló."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La dernière lecture a échoué."
-          }
-        }
-      }
-    },
     "URL centro (es. wellnesstown)": {
       "localizations": {
         "de": {
@@ -12093,90 +11841,6 @@
         }
       }
     },
-    "Classifica MOVEs": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MOVEs leaderboard"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clasificación MOVEs"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Classement MOVEs"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MOVEs-Rangliste"
-          }
-        }
-      }
-    },
-    "settimana": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "week"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "semana"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "semaine"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Woche"
-          }
-        }
-      }
-    },
-    "mese": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "month"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "mes"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "mois"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monat"
-          }
-        }
-      }
-    },
     "Presenze registrate (%lld)": {
       "localizations": {
         "en": {
@@ -12229,90 +11893,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mitglied"
-          }
-        }
-      }
-    },
-    "Classifica": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leaderboard"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clasificación"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Classement"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rangliste"
-          }
-        }
-      }
-    },
-    "Nessuna classifica salvata ancora: il gateway la legge ogni ora.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No leaderboard saved yet: the gateway reads it hourly."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aún no hay clasificación guardada: el gateway la lee cada hora."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun classement enregistré pour l'instant : la passerelle le lit chaque heure."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch keine Rangliste gespeichert: das Gateway liest sie stündlich."
-          }
-        }
-      }
-    },
-    "%lld MOVEs": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld MOVEs"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld MOVEs"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld MOVEs"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld MOVEs"
           }
         }
       }
@@ -13382,9 +12962,6 @@
       }
     },
     "…": {
-      "shouldTranslate": false
-    },
-    "🏆 #%lld": {
       "shouldTranslate": false
     },
     "Nero": {

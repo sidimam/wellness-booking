@@ -65,7 +65,7 @@ struct PhotoZoomView: View {
 }
 
 /// Riga di un socio: foto (toccabile per ingrandirla), nome e cognome con il nickname sotto,
-/// quante volte visto, lezioni, posizioni in classifica. Un tocco sul testo apre la scheda (`onOpen`).
+/// quante volte visto e lezioni. Un tocco sul testo apre la scheda (`onOpen`).
 struct MemberRow: View {
     let member: GWMember
     var showJoined = false
@@ -81,10 +81,7 @@ struct MemberRow: View {
     private var details: some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
-                    Text(member.displayName).font(.headline).foregroundStyle(member.private ? .secondary : .primary).multilineTextAlignment(.leading)
-                    if let w = member.bestWeekPosition { Text("🏆 #\(w)").font(.caption2).padding(.horizontal, 6).padding(.vertical, 1).background(Color.yellow.opacity(0.25)).clipShape(Capsule()) }
-                }
+                Text(member.displayName).font(.headline).foregroundStyle(member.private ? .secondary : .primary).multilineTextAlignment(.leading)
                 if let n = member.secondaryNick { Text(n).font(.subheadline).foregroundStyle(.secondary).lineLimit(1) }
                 if let c = member.classes, !c.isEmpty { Text(c.prefix(3).joined(separator: " · ")).font(.caption).foregroundStyle(.secondary).lineLimit(1) }
                 HStack(spacing: 8) {
@@ -146,7 +143,7 @@ struct ParticipantsSection: View {
     }
 }
 
-/// Scheda di un socio: storico presenze e posizioni in classifica.
+/// Scheda di un socio: storico presenze.
 struct MemberDetailView: View {
     @EnvironmentObject var engine: BookingEngine
     let memberId: String
@@ -169,11 +166,6 @@ struct MemberDetailView: View {
                     }.frame(maxWidth: .infinity).listRowBackground(Color.clear)
                 }
                 if let c = d.member.classes, !c.isEmpty { Section("Lezioni frequentate") { ForEach(c, id: \.self) { Text($0) } } }
-                if !d.leaderboard.isEmpty {
-                    Section("Classifica MOVEs") {
-                        ForEach(d.leaderboard) { l in LabeledContent("\(l.trend == "week" ? String(localized: "settimana") : String(localized: "mese")) \(l.period)", value: "#\(l.position) · \(l.moves) MOVEs") }
-                    }
-                }
                 let now = Date()
                 let next = d.attendance.filter { $0.start >= now }.sorted { $0.start < $1.start }
                 let past = d.attendance.filter { $0.start < now }
@@ -253,14 +245,11 @@ struct ClassPeopleView: View {
 /// Riferimento a un socio per la navigazione (GWMember non è Hashable per i dati tecnici).
 struct MemberRef: Hashable, Identifiable { let id: String }
 
-/// Persone del centro: classifica MOVEs settimanale (con i periodi passati, se salvati) e compagni di corso.
-/// Niente scelta settimana/mese dal 7/12/2026 (Simone: «non serve»): mywellness dà vuota la classifica di Wellness Town.
+/// Persone del centro: i compagni di corso visti nelle lezioni, con la ricerca.
+/// La classifica MOVEs non c'è più dal 7/12/2026 (Simone: «non lo voglio più vedere né in web né in app»): mywellness la
+/// dava sempre vuota per Wellness Town. Il gateway continua a servire `/people/leaderboard` per le build precedenti.
 struct PeopleView: View {
     @EnvironmentObject var engine: BookingEngine
-    private let trend = "week"
-    @State private var period: String?
-    @State private var board: GWLeaderboard?
-    @State private var showBoardInfo = false
     @State private var members: [GWMember] = []
     @State private var query = ""
     @State private var error: String?
@@ -268,45 +257,6 @@ struct PeopleView: View {
 
     var body: some View {
         List {
-            Section {
-                if let b = board, !b.periods.isEmpty {
-                    Picker("Classifica", selection: Binding(get: { period ?? b.period }, set: { period = $0 })) { ForEach(b.periods, id: \.self) { Text($0).tag($0) } }
-                }
-                if let b = board {
-                    if b.entries.isEmpty {
-                        // riga breve; cosa è successo all'ultima lettura sta dietro (i) (Simone, 7/12/2026: «mettilo dietro la (i) icona»)
-                        HStack {
-                            Text(emptyBoardShort(b.lastRead)).font(.footnote).foregroundStyle(.secondary)
-                            Spacer()
-                            Button { showBoardInfo = true } label: { Image(systemName: "info.circle").imageScale(.large) }
-                                .buttonStyle(.borderless)
-                                .accessibilityLabel("Dettagli sull'ultima lettura")
-                                .popover(isPresented: $showBoardInfo, arrowEdge: .top) {
-                                    Text(emptyBoardText(b.lastRead)).font(.footnote)
-                                        .frame(width: 280, alignment: .leading).fixedSize(horizontal: false, vertical: true)
-                                        .padding()
-                                        .presentationCompactAdaptation(.popover)
-                                }
-                        }
-                    }
-                    if b.entries.count >= 1 { podium(Array(b.entries.prefix(3))) }
-                    ForEach(b.entries.dropFirst(3)) { e in
-                        HStack(spacing: 12) {
-                            Text("\(e.position)").font(.body.monospacedDigit()).foregroundStyle(.secondary).frame(width: 28, alignment: .trailing)
-                            MemberAvatar(member: GWMember(id: e.memberId ?? "", nickName: e.nickName, pictureUrl: e.pictureUrl, private: false, firstSeen: "", lastSeen: "", seenCount: 0), size: 32)
-                            Text(e.nickName)
-                            Spacer()
-                            Text("\(e.moves) MOVEs").font(.body.weight(.semibold).monospacedDigit())
-                        }
-                        .contentShape(Rectangle())
-                        .onTapGesture { if let id = e.memberId, !id.isEmpty { selected = GWMember(id: id, nickName: e.nickName, pictureUrl: e.pictureUrl, private: false, firstSeen: "", lastSeen: "", seenCount: 0) } }
-                    }
-                }
-            } header: {
-                if let f = engine.selectedProfile?.facilityName, !f.isEmpty { Text("Classifica settimanale MOVEs · \(f)") } else { Text("Classifica settimanale MOVEs") }
-            } footer: {
-                Text("Le persone già viste in una lezione sono toccabili.")
-            }
             Section {
                 ForEach(members) { m in MemberRow(member: m) { selected = m } }
                 if members.isEmpty { Text("Nessun socio ancora registrato: apri una lezione e la sezione Partecipanti, oppure aspetta la lettura automatica.").font(.footnote).foregroundStyle(.secondary) }
@@ -318,46 +268,10 @@ struct PeopleView: View {
         .searchable(text: $query, prompt: "Cerca nome o nickname")
         .navigationTitle("Persone")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await loadAll() }
-        .onChange(of: period) { _, _ in Task { await loadBoard() } }
+        .task { await loadMembers() }
         .onChange(of: query) { _, _ in Task { await loadMembers() } }
-        .refreshable { await loadAll() }
+        .refreshable { await loadMembers() }
         .sheet(item: $selected) { m in NavigationStack { MemberDetailView(memberId: m.id) } }
-    }
-    @ViewBuilder private func podium(_ top: [GWLeaderboardRow]) -> some View {
-        HStack(alignment: .bottom, spacing: 18) {
-            ForEach(top) { e in
-                VStack(spacing: 4) {
-                    Text("\(e.position)").font(.caption).foregroundStyle(.secondary)
-                    MemberAvatar(member: GWMember(id: e.memberId ?? "", nickName: e.nickName, pictureUrl: e.pictureUrl, private: false, firstSeen: "", lastSeen: "", seenCount: 0), size: e.position == 1 ? 84 : 64)
-                    Text(e.nickName).font(.footnote.weight(.semibold)).lineLimit(1)
-                    Text("\(e.moves)").font(.title3.weight(.bold).monospacedDigit())
-                }
-                .frame(maxWidth: .infinity)
-                .contentShape(Rectangle())
-                .onTapGesture { if let id = e.memberId, !id.isEmpty { selected = GWMember(id: id, nickName: e.nickName, pictureUrl: e.pictureUrl, private: false, firstSeen: "", lastSeen: "", seenCount: 0) } }
-            }
-        }
-        .padding(.vertical, 6)
-    }
-    /// Riga breve della classifica vuota, come la card della web UI; il dettaglio è `emptyBoardText` dietro (i).
-    private func emptyBoardShort(_ lr: GWLeaderboardRead?) -> String {
-        guard let lr else { return String(localized: "Nessuna classifica salvata ancora.") }
-        if let e = lr.error, !e.isEmpty { return String(localized: "Ultima lettura non riuscita.") }
-        return lr.entries == 0 ? String(localized: "Classifica vuota.") : String(localized: "Nessuna classifica salvata ancora.")
-    }
-    /// Classifica vuota: cosa è successo all'ultima lettura oraria del gateway, come nella web UI. Senza `lastRead`
-    /// (gateway prima della 0.2.20, o appena avviato) resta il testo di prima.
-    private func emptyBoardText(_ lr: GWLeaderboardRead?) -> String {
-        guard let lr, let d = ISO8601DateFormatter.lenient(lr.at) else { return String(localized: "Nessuna classifica salvata ancora: il gateway la legge ogni ora.") }
-        let at = d.formatted(date: .omitted, time: .shortened)
-        if let e = lr.error, !e.isEmpty { return String(localized: "Ultima lettura alle \(at) non riuscita: \(e)") }
-        if lr.entries == 0 { return String(localized: "Alle \(at) mywellness ha risposto con una classifica vuota per questo centro: il suo servizio pubblico non pubblica i MOVEs di questo centro. Il gateway riprova ogni ora.") }
-        return String(localized: "Nessuna classifica salvata ancora: il gateway la legge ogni ora.")
-    }
-    private func loadAll() async { await loadBoard(); await loadMembers() }
-    private func loadBoard() async {
-        do { board = try await engine.leaderboard(trend: trend, period: period); error = nil } catch { self.error = error.localizedDescription }
     }
     private func loadMembers() async {
         do { members = try await engine.members(query: query); error = nil } catch { self.error = error.localizedDescription }
@@ -368,7 +282,7 @@ struct PeopleView: View {
 /// Elenco partecipanti di prova per i test visivi (`-demoParticipants`, solo Debug). Dati inventati, foto della famiglia.
 struct DemoParticipantsView: View {
     private let members: [GWMember] = [
-        GWMember(id: "d1", nickName: "daniela.manieri", firstName: "Daniela", lastName: "Manieri", pictureUrl: "https://publicmedia.mywellness.com/users/photo/x0101x/35d415cc-4283-469d-8b31-9b6a40ac21ac_large.jpg", private: false, firstSeen: "2026-10-01T08:00:00Z", lastSeen: "2026-10-29T08:00:00Z", seenCount: 12, classes: ["Group Reformer", "PILATES"], joinedOn: "2026-10-26T07:01:00Z", bestWeekPosition: 3),
+        GWMember(id: "d1", nickName: "daniela.manieri", firstName: "Daniela", lastName: "Manieri", pictureUrl: "https://publicmedia.mywellness.com/users/photo/x0101x/35d415cc-4283-469d-8b31-9b6a40ac21ac_large.jpg", private: false, firstSeen: "2026-10-01T08:00:00Z", lastSeen: "2026-10-29T08:00:00Z", seenCount: 12, classes: ["Group Reformer", "PILATES"], joinedOn: "2026-10-26T07:01:00Z"),
         GWMember(id: "d2", nickName: "mario_r", firstName: "Mario Giovanni", lastName: "Rossi Bianchi", pictureUrl: nil, private: false, firstSeen: "2026-10-01T08:00:00Z", lastSeen: "2026-10-29T08:00:00Z", seenCount: 1, classes: ["HYDROBIKE"]),
         GWMember(id: "d3", nickName: "Giusi", pictureUrl: nil, private: false, firstSeen: "2026-10-01T08:00:00Z", lastSeen: "2026-10-29T08:00:00Z", seenCount: 4, classes: ["INDOOR WALK"]),
         GWMember(id: "d4", nickName: "*******", pictureUrl: nil, private: true, firstSeen: "2026-10-01T08:00:00Z", lastSeen: "2026-10-29T08:00:00Z", seenCount: 2),

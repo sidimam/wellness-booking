@@ -460,7 +460,7 @@ actor GatewayClient {
 }
 
 
-// MARK: Persone (soci visti nelle lezioni e classifica MOVEs; dati pubblici raccolti dal gateway in people.db)
+// MARK: Persone (soci visti nelle lezioni; dati pubblici raccolti dal gateway in people.db)
 struct GWMember: Codable, Identifiable, Equatable {
     var id: String
     var nickName: String
@@ -476,8 +476,6 @@ struct GWMember: Codable, Identifiable, Equatable {
     var station: String?
     var equipment: String?
     var extra: [String: JSONValue]?
-    var bestWeekPosition: Int?
-    var bestMonthPosition: Int?
     /// Nome e cognome del profilo pubblico, se il gateway li ha letti.
     var fullName: String? {
         let n = [firstName, lastName].compactMap { $0?.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.joined(separator: " ")
@@ -492,14 +490,8 @@ struct GWAttendance: Decodable, Identifiable, Hashable {
     var classId: String; var partitionDate: Int; var name: String; var start: Date; var room: String?; var trainer: String?; var joinedOn: String?; var station: String?
     var id: String { "\(classId)|\(partitionDate)" }
 }
-struct GWLeaderboardRow: Decodable, Identifiable, Equatable {
-    var facilityId: String; var trend: String; var period: String; var position: Int; var nickName: String; var pictureUrl: String?; var moves: Int; var observedAt: String; var memberId: String?
-    var id: String { "\(trend)|\(period)|\(position)" }
-}
-struct GWLeaderboard: Decodable { var facilityId: String; var trend: String; var period: String; var periods: [String]; var entries: [GWLeaderboardRow]; var lastRead: GWLeaderboardRead? }
-/// Esito dell'ultima lettura oraria della classifica (gateway ≥ 0.2.20; assente o null se non ancora letta o gateway più vecchio).
-struct GWLeaderboardRead: Decodable, Equatable { var at: String; var entries: Int; var error: String? }
-struct GWMemberDetail: Decodable { var member: GWMember; var attendance: [GWAttendance]; var leaderboard: [GWLeaderboardRow] }
+/// Il gateway manda anche `leaderboard` (posizioni in classifica): dal 7/12/2026 l'app non la mostra e non la decodifica.
+struct GWMemberDetail: Decodable { var member: GWMember; var attendance: [GWAttendance] }
 struct GWPeopleStats: Decodable { var members: Int; var classes: Int; var attendance: Int; var lastUpdate: String? }
 
 extension GatewayClient {
@@ -513,11 +505,5 @@ extension GatewayClient {
         return try await request("GET", "/people/members", query: q, as: [GWMember].self)
     }
     func member(_ id: String) async throws -> GWMemberDetail { try await request("GET", "/people/members/\(id)", as: GWMemberDetail.self) }
-    func leaderboard(facility: String?, trend: String, period: String?) async throws -> GWLeaderboard {
-        var q = ["trend": trend]
-        if let f = facility { q["facility"] = f }
-        if let p = period, !p.isEmpty { q["period"] = p }
-        return try await request("GET", "/people/leaderboard", query: q, as: GWLeaderboard.self)
-    }
     func peopleStats() async throws -> GWPeopleStats { try await request("GET", "/people/stats", as: GWPeopleStats.self) }
 }
