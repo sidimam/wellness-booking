@@ -4,7 +4,14 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 31, 7 dicembre 2026)
+## Novità 1.3 (build 32, 7 dicembre 2026)
+
+- **Campanella dello stato del registro** in alto nelle quattro schede, come nella web UI del gateway (0.2.24): blu se non
+  ci sono avvisi né errori, arancione con avvisi, rossa con errori, con il numero delle righe arrivate dopo l'ultima volta
+  che hai aperto il Registro (al più 24 ore). Toccarla apre il Registro; aprirlo la riporta al blu. Con il server di casa
+  conta il registro del gateway, senza server quello dell'app.
+
+Dalla build 31:
 
 - **Persone senza classifica**: la classifica MOVEs non c'è più, né nell'app né nella web UI del gateway (0.2.23), perché
   mywellness la dava sempre vuota per Wellness Town. Restano i compagni di corso con la ricerca e la scheda del socio con lo
