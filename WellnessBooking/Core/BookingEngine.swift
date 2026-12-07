@@ -32,6 +32,7 @@ final class BookingEngine: ObservableObject {
     @Published var closuresCanEdit = false
     @Published var closuresAvailable = false           // false con un gateway più vecchio (404)
     @Published var serverLog: [GWLogLine] = []
+    @Published var logSummary: GWLogSummary?   // campanella dello stato del registro (gateway ≥ 0.2.24)
     @Published var serverOnline: Bool? = nil           // nil = non ancora verificato
     @Published var serverLastSeen: Date?
     var isServerMode: Bool { serverUser != nil }

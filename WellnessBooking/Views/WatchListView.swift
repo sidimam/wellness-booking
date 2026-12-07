@@ -71,6 +71,7 @@ struct WatchListView: View {
         .listStyle(.plain)
         .navigationTitle("Prenotazioni")
         .toolbar {
+            if engine.bell != nil { ToolbarItem(placement: .topBarLeading) { StatusBell() } }
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
                     if engine.isServerMode && engine.profiles.count > 1 { ProfileMenu() }

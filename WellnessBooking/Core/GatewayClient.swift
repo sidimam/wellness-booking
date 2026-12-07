@@ -267,6 +267,16 @@ struct GWLogLine: Codable, Identifiable {
     var text: String
 }
 
+/// Stato della campanella accanto al Registro (gateway ≥ 0.2.24, `GET /log/summary`): il livello peggiore delle righe
+/// del registro dopo `since` (l'ultima apertura del Registro su questo dispositivo), al più 24 ore. `level` = info, warn o
+/// error; `latest` = l'avviso o l'errore più recente.
+struct GWLogSummary: Codable {
+    var level: String
+    var warnings: Int
+    var errors: Int
+    var latest: GWLogLine?
+}
+
 struct GWStatus: Codable {
     var version: String
     var startedAt: Date
@@ -457,6 +467,12 @@ actor GatewayClient {
     }
     func deleteClosure(_ id: String) async throws { _ = try await request("DELETE", "/closures/\(id)", as: Empty.self) }
     func log(limit: Int = 200) async throws -> [GWLogLine] { try await request("GET", "/log", query: ["limit": String(limit)], as: [GWLogLine].self) }
+    /// Riepilogo per la campanella (gateway ≥ 0.2.24; i più vecchi rispondono 404 e la campanella non compare).
+    func logSummary(since: Date?) async throws -> GWLogSummary {
+        var q: [String: String] = [:]
+        if let since { q["since"] = ISO8601DateFormatter().string(from: since) }
+        return try await request("GET", "/log/summary", query: q, as: GWLogSummary.self)
+    }
 }
 
 

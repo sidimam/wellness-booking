@@ -69,6 +69,7 @@ struct ClassesView: View {
                 .accessibilityLabel(Text("Aggiorna"))
                 .wtBarTint()
             }
+            if engine.bell != nil { ToolbarItem(placement: .topBarLeading) { StatusBell() } }
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
                     if engine.isServerMode && engine.profiles.count > 1 { ProfileMenu() }

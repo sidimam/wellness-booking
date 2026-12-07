@@ -74,6 +74,7 @@ struct CenterView: View {
         .navigationTitle("Centro")
         .toolbar {
             if engine.isServerMode && engine.profiles.count > 1 { ToolbarItem(placement: .topBarLeading) { ProfileMenu().wtBarTint() } }
+            if engine.bell != nil { ToolbarItem(placement: .topBarLeading) { StatusBell() } }
             if engine.closuresCanEdit {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showAdd = true } label: { Image(systemName: "plus") }.accessibilityLabel(Text("Aggiungi chiusura")).wtBarTint()

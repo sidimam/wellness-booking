@@ -198,6 +198,7 @@ struct MoreView: View {
             }
         }
         .navigationTitle("Altro")
+        .toolbar { if engine.bell != nil { ToolbarItem(placement: .topBarLeading) { StatusBell() } } }
         .wtHeader(AppIconColor.color(for: engine.settings.accent))
         .task(id: engine.isServerMode && engine.serverUser?.isAdmin == true) {
             guard engine.isServerMode && engine.serverUser?.isAdmin == true else { security = nil; securityError = nil; return }
@@ -267,7 +268,11 @@ struct OpenRuleRow: View {
 struct LogView: View {
     @EnvironmentObject var engine: BookingEngine
     var body: some View {
-        if engine.isServerMode { ServerLogView() } else { localLog }
+        Group {
+            if engine.isServerMode { ServerLogView() } else { localLog }
+        }
+        .onAppear { engine.markLogSeen() }      // la campanella torna blu (build 32)
+        .onDisappear { engine.markLogSeen() }
     }
     private var localLog: some View {
         List(engine.log) { l in

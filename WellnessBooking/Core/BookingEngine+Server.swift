@@ -162,6 +162,7 @@ extension BookingEngine {
             serverStatus = try? await gateway.status()
             if serverSettings == nil || force { serverSettings = try? await gateway.settings() }
             await loadClosures()
+            await refreshLogSummary()
             lastRefresh = Date(); lastError = nil
         } catch {
             if (error as? GatewayClient.Failure)?.status == 401 {
@@ -316,6 +317,42 @@ extension BookingEngine {
     }
     func members(query: String) async throws -> [GWMember] { try await gateway.members(facility: selectedProfile?.facilityId, query: query) }
     func member(_ id: String) async throws -> GWMemberDetail { try await gateway.member(id) }
+
+    // MARK: - Campanella dello stato del registro (gateway ≥ 0.2.24)
+
+    /// Ultima apertura del Registro su questo dispositivo: la campanella conta solo le righe successive (al più 24 ore).
+    var logSeenAt: Date? {
+        get { UserDefaults.standard.object(forKey: "logSeenAt") as? Date }
+        set { UserDefaults.standard.set(newValue, forKey: "logSeenAt") }
+    }
+
+    /// Stato della campanella: dal gateway con il server di casa (nil con un gateway più vecchio della 0.2.24), dal
+    /// registro dell'app senza.
+    var bell: BellState? {
+        if isServerMode {
+            guard let s = logSummary else { return nil }
+            let lv = BellState.Level(rawValue: s.level) ?? .info
+            return BellState(level: lv, count: lv == .error ? s.errors : lv == .warn ? s.warnings : 0, latest: s.latest?.text)
+        }
+        let since = max(logSeenAt ?? .distantPast, Date().addingTimeInterval(-24 * 3600))
+        let rows = log.filter { $0.date > since }
+        let errs = rows.filter { $0.level == .error }, warns = rows.filter { $0.level == .warn }
+        let lv: BellState.Level = !errs.isEmpty ? .error : !warns.isEmpty ? .warn : .info
+        return BellState(level: lv, count: lv == .error ? errs.count : lv == .warn ? warns.count : 0,
+                         latest: (errs + warns).max { $0.date < $1.date }?.text)
+    }
+
+    func refreshLogSummary() async {
+        guard isServerMode else { logSummary = nil; return }
+        logSummary = try? await gateway.logSummary(since: logSeenAt)
+    }
+
+    /// Registro aperto: da qui in poi la campanella torna blu finché non arriva un avviso o un errore nuovo.
+    func markLogSeen() {
+        logSeenAt = Date()
+        objectWillChange.send()
+        Task { await refreshLogSummary() }
+    }
 
     func loadServerLog() async {
         serverLog = (try? await gateway.log(limit: 300)) ?? []

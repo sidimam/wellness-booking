@@ -84,3 +84,58 @@ struct ProfileAvatar: View {
         }
     }
 }
+
+/// Stato della campanella accanto al Registro: livello peggiore, numero di righe di quel livello, testo dell'ultima.
+struct BellState: Equatable {
+    enum Level: String { case info, warn, error }
+    var level: Level
+    var count: Int
+    var latest: String?
+
+    var color: Color {
+        switch level { case .info: .blue; case .warn: .orange; case .error: .red }
+    }
+    var label: String {
+        switch level {
+        case .info: String(localized: "Nessun avviso né errore")
+        case .warn: String(localized: "Avvisi")
+        case .error: String(localized: "Errori")
+        }
+    }
+}
+
+/// Campanella dello stato del registro in alto nelle quattro schede (Simone, 7/12/2026: «in alto vicino a Registro
+/// aggiungi la campanella dello status (info,alert,error) e relativi colori in gateway e app»): blu = info, arancione =
+/// avvisi, rosso = errori, con il numero, come nella web UI. Apre il Registro (del gateway o dell'app); aprirlo la
+/// riporta al blu. Con un gateway più vecchio della 0.2.24 non compare.
+struct StatusBell: View {
+    @EnvironmentObject var engine: BookingEngine
+    @State private var showLog = false
+
+    var body: some View {
+        if let b = engine.bell {
+            Button { showLog = true } label: {
+                // Un solo Text con l'immagine dentro: nella barra di iOS 26 un HStack mostrava solo l'icona.
+                (b.count > 0 ? Text("\(Image(systemName: "bell.fill")) \(Text(verbatim: "\(b.count)"))")
+                             : Text(Image(systemName: "bell.fill")))
+                .monospacedDigit()
+                .fixedSize()
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 9)
+                .frame(minWidth: 30, minHeight: 28)
+                .background(b.color, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Stato del registro: \(b.label)"))
+            .help(Text("Stato del registro: \(b.label)"))
+            .sheet(isPresented: $showLog) {
+                NavigationStack {
+                    LogView()
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Fine") { showLog = false } } }
+                }
+                .environmentObject(engine)
+            }
+        }
+    }
+}
