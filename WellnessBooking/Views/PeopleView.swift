@@ -254,14 +254,34 @@ struct PeopleView: View {
     @State private var query = ""
     @State private var error: String?
     @State private var selected: GWMember?
+    @State private var showInfo = false
 
     var body: some View {
         List {
             Section {
                 ForEach(members) { m in MemberRow(member: m) { selected = m } }
                 if members.isEmpty { Text("Nessun socio ancora registrato: apri una lezione e la sezione Partecipanti, oppure aspetta la lettura automatica.").font(.footnote).foregroundStyle(.secondary) }
-            } header: { Text("Compagni di corso (\(members.count))") } footer: {
-                Text("Soci visti nelle lezioni che segui o hai prenotato, i più frequenti prima. Dati pubblici di mywellness: nickname, foto, nome e cognome del profilo pubblico; i profili privati restano anonimi.")
+            } header: {
+                // da dove vengono i dati sta dietro (i), come nella web UI (Simone, 7/12/2026: «dovrebbe essere dietro a (i) icona»)
+                HStack {
+                    Text("Compagni di corso (\(members.count))")
+                    Spacer()
+                    Button { showInfo = true } label: { Image(systemName: "info.circle").imageScale(.large) }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Da dove vengono questi dati")
+                        .popover(isPresented: $showInfo, arrowEdge: .top) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("Il gateway legge gli iscritti delle lezioni che segui o hai prenotato (ogni poche ore, e poco prima dell'inizio). Sono gli stessi dati pubblici che mostra l'app Technogym: nickname, foto, nome e cognome del profilo pubblico; chi ha il profilo privato resta anonimo (e se lo rende privato il nome viene cancellato). Tutto resta nel database del gateway (people.db).")
+                                Text("In cima chi hai incontrato più spesso.")
+                            }
+                            .font(.footnote)
+                            .foregroundStyle(Color.primary)   // nell'intestazione `.primary` resterebbe grigio (è relativo); e il maiuscolo
+                            .textCase(nil)
+                            .frame(width: 300, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                            .padding()
+                            .presentationCompactAdaptation(.popover)
+                        }
+                }
             }
             if let e = error { Section { Text(e).foregroundStyle(.red).font(.footnote) } }
         }

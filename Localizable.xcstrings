@@ -12317,30 +12317,86 @@
         }
       }
     },
-    "Soci visti nelle lezioni che segui o hai prenotato, i più frequenti prima. Dati pubblici di mywellness: nickname, foto, nome e cognome del profilo pubblico; i profili privati restano anonimi.": {
+    "Il gateway legge gli iscritti delle lezioni che segui o hai prenotato (ogni poche ore, e poco prima dell'inizio). Sono gli stessi dati pubblici che mostra l'app Technogym: nickname, foto, nome e cognome del profilo pubblico; chi ha il profilo privato resta anonimo (e se lo rende privato il nome viene cancellato). Tutto resta nel database del gateway (people.db).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Members seen in the classes you track or booked, most frequent first. Public mywellness data: nickname, picture, first and last name of the public profile; private profiles stay anonymous."
+            "value": "The gateway reads the participants of the classes you track or booked (every few hours and shortly before the start). These are the same public data the Technogym app shows: nickname, picture, first and last name of the public profile; private profiles stay anonymous (and the name is erased when a profile turns private). Everything stays in the gateway database (people.db)."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Socios vistos en las clases que sigues o has reservado, los más frecuentes primero. Datos públicos de mywellness: apodo, foto, nombre y apellidos del perfil público; los perfiles privados permanecen anónimos."
+            "value": "El gateway lee los inscritos de las clases que sigues o has reservado (cada pocas horas y poco antes del inicio). Son los mismos datos públicos que muestra la app Technogym: apodo, foto, nombre y apellidos del perfil público; los perfiles privados permanecen anónimos (y el nombre se borra si el perfil pasa a privado). Todo queda en la base de datos del gateway (people.db)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membres vus dans les cours que vous suivez ou avez réservés, les plus fréquents d'abord. Données publiques mywellness : pseudo, photo, nom et prénom du profil public ; les profils privés restent anonymes."
+            "value": "La passerelle lit les inscrits des cours que vous suivez ou avez réservés (toutes les quelques heures et peu avant le début). Ce sont les mêmes données publiques que montre l'app Technogym : pseudo, photo, nom et prénom du profil public ; les profils privés restent anonymes (et le nom est effacé si le profil devient privé). Tout reste dans la base de la passerelle (people.db)."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mitglieder aus den Kursen, die du verfolgst oder gebucht hast, die häufigsten zuerst. Öffentliche mywellness-Daten: Spitzname, Foto, Vor- und Nachname des öffentlichen Profils; private Profile bleiben anonym."
+            "value": "Das Gateway liest die Teilnehmer der Kurse, die du verfolgst oder gebucht hast (alle paar Stunden und kurz vor Beginn). Es sind dieselben öffentlichen Daten wie in der Technogym-App: Spitzname, Foto, Vor- und Nachname des öffentlichen Profils; private Profile bleiben anonym (und der Name wird gelöscht, wenn ein Profil privat wird). Alles bleibt in der Datenbank des Gateways (people.db)."
+          }
+        }
+      }
+    },
+    "In cima chi hai incontrato più spesso.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People you met most often come first."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriba, las personas que has encontrado más a menudo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En haut, les personnes croisées le plus souvent."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben stehen die, denen du am häufigsten begegnet bist."
+          }
+        }
+      }
+    },
+    "Da dove vengono questi dati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where this data comes from"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De dónde vienen estos datos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D'où viennent ces données"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woher diese Daten stammen"
           }
         }
       }
