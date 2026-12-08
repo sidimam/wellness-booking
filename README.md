@@ -4,7 +4,14 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 32, 7 dicembre 2026)
+## Novità 1.3 (build 33, 8 dicembre 2026)
+
+- **Persone: la spiegazione dei dati dietro l'icona (i)**, come nella web UI del gateway (0.2.24): sotto «Compagni di
+  corso» non c'è più il testo fisso. La (i) a destra del titolo apre un riquadro che spiega da dove vengono i dati
+  (iscritti delle lezioni che segui o hai prenotato, solo il profilo pubblico, tutto in `people.db` sul gateway) e che in
+  cima c'è chi hai incontrato più spesso.
+
+Dalla build 32:
 
 - **Campanella dello stato del registro** in alto nelle quattro schede, come nella web UI del gateway (0.2.24): blu se non
   ci sono avvisi né errori, arancione con avvisi, rossa con errori, con il numero delle righe arrivate dopo l'ultima volta
