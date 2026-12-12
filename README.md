@@ -4,7 +4,18 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 34, 12 dicembre 2026)
+## Novità 1.3 (build 35, 12 dicembre 2026)
+
+- **Filtri di Lezioni come nell'app del centro.** Ogni capsula apre il suo foglio con CANCELLA e APPLICA: «Orario di
+  inizio» con un cursore a due maniglie (Da 00:00 – A 23:50, a passi di 10 minuti), «Trainer» con la griglia delle foto
+  dei trainer del centro, «Stanza» con le caselle. Il giorno scelto è pieno del colore dell'app, oggi ha lo sfondo grigio.
+- **Accesso con Pocket ID** (gateway 0.2.25): da internet il gateway accetta solo Pocket ID (passkey) e il modulo mostra
+  «Accedi con Pocket ID»; in casa e con la VPN restano utente e password. Altro › Server di casa › Pocket ID collega o
+  scollega l'account.
+- Watch, widget, Siri e menu dell'icona, col server di casa, mostrano lo stato del gateway invece del motore dell'iPhone.
+
+Dalla build 34:
+
 
 - **Lezioni: scelta del giorno e filtri come nell'app del centro.** In cima, fissi mentre l'elenco scorre, il pulsante dei
   filtri (con il numero di quelli attivi) e tre menu: «Orario di inizio» (mattina, pomeriggio, sera), «Trainer» e «Stanza».
