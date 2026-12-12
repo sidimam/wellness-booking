@@ -99,7 +99,9 @@ extension BookingEngine {
         serverPollTask?.cancel()
         serverPollTask = Task { [weak self] in
             while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: 20_000_000_000)
+                // Un ciclo sostituito da startServerPolling() viene annullato mentre dorme: deve uscire, non fare
+                // un ultimo controllo annullato che segnerebbe il gateway come non raggiungibile.
+                do { try await Task.sleep(nanoseconds: 20_000_000_000) } catch { return }
                 guard let self, self.isServerMode else { return }
                 await self.refreshServer(force: false, quiet: true)
             }
@@ -122,6 +124,8 @@ extension BookingEngine {
                 if attempt == 0 { try? await Task.sleep(nanoseconds: 1_500_000_000) }
             }
         }
+        // Richiesta annullata (ciclo sostituito, vista chiusa): non dice niente sul gateway, lo stato resta com'era.
+        if Task.isCancelled { return false }
         serverOnline = false
         return false
     }

@@ -19,6 +19,10 @@ struct SharedSnapshot: Codable {
     var maxBookings: Int
     var updated: Date
     var entries: [Entry]
+    /// Col server di casa (build 35) il widget mostra il gateway invece del motore dell'iPhone, che resta spento.
+    var server: Bool? = nil
+    /// Gateway raggiungibile all'ultimo controllo; nil finché non è stato verificato.
+    var serverOnline: Bool? = nil
 
     static let appGroup = "group.com.sdimambro.wellness-booking"
     static let widgetKind = "WellnessBookingWidget"

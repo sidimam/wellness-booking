@@ -94,7 +94,7 @@ struct WellnessWidgetView: View {
             Text("Wellness Booking").font(.caption.bold())
             Spacer()
             if let s = snap {
-                Circle().fill(s.running ? Color.green : Color.secondary).frame(width: 8, height: 8)
+                Circle().fill(engineColor(s)).frame(width: 8, height: 8)
             }
         }
     }
@@ -152,11 +152,22 @@ struct WellnessWidgetView: View {
     private var footer: some View {
         HStack {
             if let s = snap {
-                Text(s.running ? "Motore attivo" : "Motore fermo").font(.caption2).foregroundStyle(s.running ? .green : .secondary)
+                if s.server == true {
+                    Text(s.serverOnline == true ? "Gateway di casa attivo" : s.serverOnline == false ? "Gateway non raggiungibile" : "Gateway di casa")
+                        .font(.caption2).foregroundStyle(engineColor(s))
+                } else {
+                    Text(s.running ? "Motore attivo" : "Motore fermo").font(.caption2).foregroundStyle(engineColor(s))
+                }
                 Spacer()
                 Text("Prenotazioni \(s.activeBookings)/\(s.maxBookings)").font(.caption2).foregroundStyle(.secondary)
             }
         }
+    }
+
+    /// Verde se qualcuno prenota: il gateway di casa raggiungibile o, senza server, il motore dell'iPhone acceso.
+    private func engineColor(_ s: SharedSnapshot) -> Color {
+        if s.server == true { return s.serverOnline == true ? .green : s.serverOnline == false ? .orange : .secondary }
+        return s.running ? .green : .secondary
     }
 
     private func symbol(_ kind: String) -> String {

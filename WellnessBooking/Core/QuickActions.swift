@@ -64,8 +64,9 @@ final class QuickActionSceneDelegate: NSObject, UIWindowSceneDelegate {
 }
 
 enum HomeScreenShortcuts {
-    @MainActor static func install(running: Bool) {
-        let actions: [QuickAction] = [running ? .stop : .start, .bookings, .classes]
+    /// Col server di casa niente Avvia/Ferma: prenota il gateway e il motore dell'iPhone resta spento.
+    @MainActor static func install(running: Bool, server: Bool) {
+        let actions: [QuickAction] = (server ? [] : [running ? .stop : .start]) + [.bookings, .classes]
         UIApplication.shared.shortcutItems = actions.map {
             UIApplicationShortcutItem(type: $0.rawValue, localizedTitle: $0.title, localizedSubtitle: nil,
                                       icon: UIApplicationShortcutIcon(systemImageName: $0.systemImage), userInfo: nil)

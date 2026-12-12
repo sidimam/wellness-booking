@@ -14167,6 +14167,62 @@
           }
         }
       }
+    },
+    "Gateway di casa": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heim-Gateway"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home gateway"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gateway de casa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gateway maison"
+          }
+        }
+      }
+    },
+    "Il gateway di casa prenota per te: il motore dell'iPhone resta spento.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Heim-Gateway bucht für dich: Der Motor des iPhone bleibt aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The home gateway books for you: the iPhone engine stays off."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El gateway de casa reserva por ti: el motor del iPhone sigue apagado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le gateway maison réserve pour vous : le moteur de l'iPhone reste éteint."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

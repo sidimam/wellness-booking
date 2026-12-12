@@ -9,9 +9,9 @@ final class BookingEngine: ObservableObject {
     static let shared = BookingEngine()
 
     @Published var settings: AppSettings { didSet { if settings != oldValue { Store.saveSettings(settings); applyKeepAwake() } } }
-    @Published var items: [WatchItem] { didSet { if items != oldValue { Store.saveItems(items); WatchBridge.shared.push(items: items, running: isRunning); publishSnapshot() } } }
+    @Published var items: [WatchItem] { didSet { if items != oldValue { Store.saveItems(items); WatchBridge.shared.push(self); publishSnapshot() } } }
     @Published var classes: [ClassEvent] = []
-    @Published var isRunning = false { didSet { applyKeepAwake(); WatchBridge.shared.push(items: items, running: isRunning); publishSnapshot() } }
+    @Published var isRunning = false { didSet { applyKeepAwake(); WatchBridge.shared.push(self); publishSnapshot() } }
     @Published var isLoggedIn = false
     @Published var userName: String?
     @Published var log: [LogLine] = []
@@ -20,7 +20,8 @@ final class BookingEngine: ObservableObject {
     @Published var lastError: String?
 
     // Modalità server (wellness-gateway)
-    @Published var serverUser: GWUser?
+    /// Collegarsi o scollegarsi dal gateway cambia cosa mostrano Watch e widget (gateway di casa o motore dell'iPhone).
+    @Published var serverUser: GWUser? { didSet { if (serverUser == nil) != (oldValue == nil) { WatchBridge.shared.push(self); publishSnapshot() } } }
     @Published var serverVersion: String = ""
     @Published var serverPush: Bool = false
     @Published var profiles: [GWProfile] = []
@@ -33,7 +34,7 @@ final class BookingEngine: ObservableObject {
     @Published var closuresAvailable = false           // false con un gateway più vecchio (404)
     @Published var serverLog: [GWLogLine] = []
     @Published var logSummary: GWLogSummary?   // campanella dello stato del registro (gateway ≥ 0.2.24)
-    @Published var serverOnline: Bool? = nil           // nil = non ancora verificato
+    @Published var serverOnline: Bool? = nil { didSet { if serverOnline != oldValue { WatchBridge.shared.push(self); publishSnapshot() } } }   // nil = non ancora verificato
     @Published var serverLastSeen: Date?
     var isServerMode: Bool { serverUser != nil }
     var selectedProfile: GWProfile? { profiles.first { $0.id == settings.selectedProfileID } ?? profiles.first }
@@ -483,7 +484,8 @@ final class BookingEngine: ObservableObject {
                                       .init(id: $0.id, name: $0.name, start: $0.start, end: $0.end, state: $0.state.label,
                                             kind: snapshotKind($0.state), fireAt: $0.fireAt(settings: settings),
                                             places: $0.availablePlaces, maxPlaces: $0.maxParticipants)
-                                  })
+                                  },
+                                  server: isServerMode ? true : nil, serverOnline: isServerMode ? serverOnline : nil)
         snap.save()
         WidgetCenter.shared.reloadAllTimelines()
     }

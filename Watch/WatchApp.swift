@@ -18,6 +18,9 @@ struct WatchSnapshot: Codable {
     var running: Bool
     var updated: Date
     var entries: [Entry]
+    /// Col server di casa prenota il gateway: niente Avvia/Ferma (assenti con un iPhone di una build precedente).
+    var server: Bool? = nil
+    var serverOnline: Bool? = nil
 }
 
 @MainActor
@@ -74,15 +77,19 @@ struct WatchRootView: View {
             List {
                 if let s = store.snapshot {
                     Section {
-                        HStack {
-                            Image(systemName: s.running ? "bolt.fill" : "pause.circle").foregroundStyle(s.running ? .green : .secondary)
-                            Text(s.running ? "Motore attivo" : "Motore fermo").font(.headline)
-                            Spacer()
-                            if store.busy { ProgressView() }
+                        if s.server == true {
+                            gatewayRow(online: s.serverOnline)
+                        } else {
+                            HStack {
+                                Image(systemName: s.running ? "bolt.fill" : "pause.circle").foregroundStyle(s.running ? .green : .secondary)
+                                Text(s.running ? "Motore attivo" : "Motore fermo").font(.headline)
+                                Spacer()
+                                if store.busy { ProgressView() }
+                            }
+                            Button(s.running ? "Ferma" : "Avvia") { store.send(s.running ? "stop" : "start") }
+                                .tint(s.running ? .red : .green)
+                                .disabled(!store.reachable)
                         }
-                        Button(s.running ? "Ferma" : "Avvia") { store.send(s.running ? "stop" : "start") }
-                            .tint(s.running ? .red : .green)
-                            .disabled(!store.reachable)
                     } footer: { Text("Aggiornato \(s.updated.formatted(date: .omitted, time: .shortened))") }
 
                     if s.entries.isEmpty {
@@ -110,6 +117,18 @@ struct WatchRootView: View {
                     Button { store.send("refresh") } label: { Image(systemName: "arrow.clockwise") }.disabled(!store.reachable)
                 }
             }
+        }
+    }
+
+    /// Col server di casa: stato del gateway, che prenota da solo (il motore dell'iPhone resta spento).
+    private func gatewayRow(online: Bool?) -> some View {
+        HStack {
+            Image(systemName: online == false ? "wifi.exclamationmark" : "server.rack")
+                .foregroundStyle(online == true ? .green : online == false ? .orange : .secondary)
+            Text(online == true ? "Gateway di casa attivo" : online == false ? "Gateway non raggiungibile" : "Gateway di casa")
+                .font(.headline)
+            Spacer()
+            if store.busy { ProgressView() }
         }
     }
 

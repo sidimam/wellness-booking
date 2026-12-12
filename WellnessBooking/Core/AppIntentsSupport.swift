@@ -8,6 +8,7 @@ struct StartEngineIntent: AppIntent {
     /// Da iPhone bloccato (Siri, Action Button, Comandi rapidi) chiede prima Face ID o il codice.
     static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
+        if BookingEngine.shared.isServerMode { return .result(dialog: "Il gateway di casa prenota per te: il motore dell'iPhone resta spento.") }
         BookingEngine.shared.start()
         return .result(dialog: "Motore avviato.")
     }
@@ -19,6 +20,7 @@ struct StopEngineIntent: AppIntent {
     /// Da iPhone bloccato (Siri, Action Button, Comandi rapidi) chiede prima Face ID o il codice.
     static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
+        if BookingEngine.shared.isServerMode { return .result(dialog: "Il gateway di casa prenota per te: il motore dell'iPhone resta spento.") }
         BookingEngine.shared.stop()
         return .result(dialog: "Motore fermato.")
     }

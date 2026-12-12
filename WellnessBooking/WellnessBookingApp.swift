@@ -42,16 +42,17 @@ struct WellnessBookingApp: App {
                 .tint(AppIconColor.tint(for: engine.settings.accent))
                 .preferredColorScheme(ThemeMode(rawValue: themeMode)?.scheme)
                 .modifier(AppLocaleModifier())
-                .onAppear { AppIconColor.apply(engine.settings.accent); HomeScreenShortcuts.install(running: engine.isRunning) }
+                .onAppear { AppIconColor.apply(engine.settings.accent); HomeScreenShortcuts.install(running: engine.isRunning, server: engine.isServerMode) }
                 .onChange(of: engine.settings.accent) { _, new in AppIconColor.apply(new) }
-                .onChange(of: engine.isRunning) { _, r in HomeScreenShortcuts.install(running: r) }
+                .onChange(of: engine.isRunning) { _, r in HomeScreenShortcuts.install(running: r, server: engine.isServerMode) }
+                .onChange(of: engine.isServerMode) { _, s in HomeScreenShortcuts.install(running: engine.isRunning, server: s) }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background:
                 Notifier.shared.scheduleReminders(for: engine.items, settings: engine.settings)
                 Self.scheduleBackgroundWork(deadline: engine.nextBackgroundDeadline)
-                HomeScreenShortcuts.install(running: engine.isRunning)
+                HomeScreenShortcuts.install(running: engine.isRunning, server: engine.isServerMode)
             case .active:
                 if engine.isServerMode { Task { await engine.resumeServer() } }
                 else if engine.isRunning { Task { await engine.refreshClasses() } }
