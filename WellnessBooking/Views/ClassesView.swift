@@ -1,11 +1,14 @@
 import SwiftUI
 
-/// Tutte le lezioni del centro come schede (stile app Technogym): PRENOTA su una lezione, oppure Seleziona per
-/// aggiungerne più di una insieme.
+/// Le lezioni del centro come schede (stile app Technogym), un giorno alla volta: in alto i filtri (Orario di inizio,
+/// Trainer, Stanza) e la striscia dei giorni, come nell'app del centro. PRENOTA su una lezione, oppure Seleziona per
+/// aggiungerne più di una insieme (anche di giorni diversi).
 struct ClassesView: View {
     @EnvironmentObject var engine: BookingEngine
     @State private var filter: String = ""
-    @State private var onlyBookable = false
+    @State private var filters = ClassFilters()
+    @State private var day: Date = DateParsing.calendar.startOfDay(for: Date())
+    @State private var showFilters = false
     @State private var selecting = false
     @State private var selected: Set<String> = []
     @State private var showAddSheet = false
@@ -15,22 +18,55 @@ struct ClassesView: View {
 
     private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
     private var appColor: AppIconColor { AppIconColor.color(for: engine.settings.accent) }
+    private var today: Date { DateParsing.calendar.startOfDay(for: Date()) }
 
-    private var filtered: [ClassEvent] {
-        engine.classes.filter { e in
-            guard e.start >= DateParsing.calendar.startOfDay(for: Date()) else { return false }   // le lezioni di oggi restano fino a mezzanotte
-            if onlyBookable && (e.bookingInfo?.bookingAvailable == false || e.closure != nil) { return false }
-            let f = filter.trimmingCharacters(in: .whitespaces)
+    /// Lezioni da oggi in poi (quelle di oggi restano fino a mezzanotte).
+    private var upcoming: [ClassEvent] { engine.classes.filter { $0.start >= today } }
+
+    /// Tutte le lezioni che passano filtri e ricerca, di qualunque giorno.
+    private var matching: [ClassEvent] {
+        let f = filter.trimmingCharacters(in: .whitespaces)
+        return upcoming.filter { e in
+            guard filters.matches(e) else { return false }
             return f.isEmpty || e.name.localizedCaseInsensitiveContains(f)
                 || (e.assignedTo ?? "").localizedCaseInsensitiveContains(f)
                 || (e.room ?? "").localizedCaseInsensitiveContains(f)
         }
     }
 
-    private var grouped: [(Date, [ClassEvent])] {
+    /// Lezioni del giorno scelto.
+    private var dayEvents: [ClassEvent] {
+        matching.filter { DateParsing.calendar.isDate($0.start, inSameDayAs: day) }.sorted { $0.start < $1.start }
+    }
+
+    /// Giorni della striscia: da oggi all'ultimo giorno del calendario, almeno una settimana.
+    private var days: [Date] {
         let cal = DateParsing.calendar
-        let dict = Dictionary(grouping: filtered) { cal.startOfDay(for: $0.start) }
-        return dict.keys.sorted().map { ($0, dict[$0]!.sorted { $0.start < $1.start }) }
+        let last = upcoming.map { cal.startOfDay(for: $0.start) }.max() ?? today
+        let end = max(last, cal.date(byAdding: .day, value: 6, to: today) ?? today)
+        var out: [Date] = []
+        var d = today
+        while d <= end, out.count < 60 { out.append(d); d = cal.date(byAdding: .day, value: 1, to: d) ?? end.addingTimeInterval(86_400) }
+        return out
+    }
+    private var counts: [Date: Int] {
+        Dictionary(grouping: matching) { DateParsing.calendar.startOfDay(for: $0.start) }.mapValues(\.count)
+    }
+    private var trackedDays: Set<Date> {
+        Set(upcoming.filter { $0.isParticipant == true || engine.trackedItem(for: $0) != nil }.map { DateParsing.calendar.startOfDay(for: $0.start) })
+    }
+    private var closedDays: Set<Date> {
+        let byDay = Dictionary(grouping: upcoming) { DateParsing.calendar.startOfDay(for: $0.start) }
+        return Set(byDay.filter { !$0.value.isEmpty && $0.value.allSatisfy { $0.closure != nil } }.keys)
+    }
+    /// Trainer e stanze del calendario, per i menu dei filtri.
+    private var trainers: [(String, String)] {
+        var seen: [String: String] = [:]
+        for e in upcoming { let k = ClassFilters.key(e.assignedTo); if !k.isEmpty, seen[k] == nil { seen[k] = e.assignedTo!.trimmingCharacters(in: .whitespaces).capitalized } }
+        return seen.map { ($0.key, $0.value) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }
+    }
+    private var rooms: [String] {
+        Set(upcoming.compactMap { $0.room?.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }).sorted { $0.localizedCompare($1) == .orderedAscending }
     }
 
     var body: some View {
@@ -38,25 +74,36 @@ struct ClassesView: View {
             if let err = engine.lastError, engine.classes.isEmpty {
                 Label(err, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).wtCard().wtRow()
             }
-            ForEach(grouped, id: \.0) { day, events in
-                Section {
-                    if let c = events.first(where: { $0.closure != nil && $0.end > Date() })?.closure, events.allSatisfy({ $0.closure != nil }) {
-                        ClosureBanner(note: c.note).wtRow()
-                    }
-                    ForEach(events) { e in
-                        ClassCard(event: e, tracked: engine.trackedItem(for: e), selecting: selecting, selected: selected.contains(e.key),
-                                  onBook: { single = e })
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                if selecting { toggle(e) } else { detail = e }
-                            }
-                            .wtRow()
-                    }
-                } header: {
-                    Text(day.itLongDay).font(.title3.weight(.bold)).foregroundStyle(.primary).textCase(nil)
+            Section {
+                Text(day.itLongDay).font(.title3.weight(.bold)).foregroundStyle(.primary).wtRow()
+                let events = dayEvents
+                if let c = events.first(where: { $0.closure != nil && $0.end > Date() })?.closure, events.allSatisfy({ $0.closure != nil }) {
+                    ClosureBanner(note: c.note).wtRow()
                 }
+                if events.isEmpty && !engine.classes.isEmpty {
+                    emptyDay.wtRow()
+                }
+                ForEach(events) { e in
+                    ClassCard(event: e, tracked: engine.trackedItem(for: e), selecting: selecting, selected: selected.contains(e.key),
+                              onBook: { single = e })
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            if selecting { toggle(e) } else { detail = e }
+                        }
+                        .wtRow()
+                }
+                footer.wtRow()
+            } header: {
+                VStack(spacing: 8) {
+                    ClassFilterBar(filters: $filters, trainers: trainers, rooms: rooms) { showFilters = true }
+                    DayStrip(days: days, selected: $day, counts: counts, trackedDays: trackedDays, closedDays: closedDays)
+                }
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background(Color(.systemGroupedBackground))
+                .listRowInsets(EdgeInsets())
+                .textCase(nil)
             }
-            footer.wtRow()
         }
         .listStyle(.plain)
         .searchable(text: $filter, prompt: "Cerca lezione, istruttore, sala")
@@ -73,11 +120,6 @@ struct ClassesView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 HStack {
                     if engine.isServerMode && engine.profiles.count > 1 { ProfileMenu() }
-                    Button { onlyBookable.toggle(); Haptics.tap(enabled: engine.settings.hapticsEnabled) } label: {
-                        Image(systemName: onlyBookable ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
-                    }
-                    .accessibilityLabel(Text("Solo prenotabili online"))
-                    .help(Text("Solo prenotabili online"))
                     if selecting {
                         Button { showAddSheet = true } label: { Text("Aggiungi \(selected.count)").bold() }.disabled(selected.isEmpty)
                         Button("Fine") { selecting = false; selected.removeAll() }
@@ -95,7 +137,12 @@ struct ClassesView: View {
             didInit = true
             filter = engine.settings.nameFilter
             if engine.classes.isEmpty { await engine.refreshClasses() }
+            jumpToFirstMatchIfEmpty()
         }
+        .onChange(of: filter) { _, _ in jumpToFirstMatchIfEmpty() }
+        .onChange(of: engine.lastRefresh) { _, _ in if day < today { day = today } }
+        .onChange(of: filters.onlyBookable) { _, _ in Haptics.tap(enabled: engine.settings.hapticsEnabled) }
+        .sheet(isPresented: $showFilters) { ClassFiltersSheet(filters: $filters, trainers: trainers, rooms: rooms) }
         .sheet(item: $detail) { e in ClassDetailView(event: e).environmentObject(engine) }
         .confirmationDialog(selected.count == 1 ? "Aggiungi la lezione alle prenotazioni automatiche" : "Aggiungi \(selected.count) lezioni alle prenotazioni automatiche", isPresented: $showAddSheet, titleVisibility: .visible) {
             Button("Solo queste date") { add(engine.classes.filter { selected.contains($0.key) }, recurring: false) }
@@ -115,14 +162,38 @@ struct ClassesView: View {
         }
     }
 
+    /// Giorno senza lezioni: con i filtri attivi propone di azzerarli.
+    @ViewBuilder private var emptyDay: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(filters.isActive || !filter.trimmingCharacters(in: .whitespaces).isEmpty
+                 ? LocalizedStringKey("Nessuna lezione in questo giorno con i filtri scelti.")
+                 : LocalizedStringKey("Nessuna lezione in questo giorno."))
+                .font(.subheadline).foregroundStyle(.secondary)
+            if filters.isActive {
+                Button("Azzera filtri") { filters = ClassFilters() }.buttonStyle(CapsuleButtonStyle(prominent: false))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .wtCard()
+    }
+
     @ViewBuilder private var footer: some View {
         VStack(alignment: .leading, spacing: 4) {
             if let lr = engine.lastRefresh {
-                Text("\(engine.isServerMode ? (engine.selectedProfile.map { "\($0.label) · \($0.facilityName)" } ?? "Gateway") : engine.settings.facilityName) · \(filtered.count) lezioni nei prossimi \(engine.settings.daysAhead) giorni · aggiornato \(lr.itTime)\(onlyBookable ? " · solo prenotabili online" : "")")
+                Text("\(engine.isServerMode ? (engine.selectedProfile.map { "\($0.label) · \($0.facilityName)" } ?? "Gateway") : engine.settings.facilityName) · \(matching.count) lezioni nei prossimi \(engine.settings.daysAhead) giorni · aggiornato \(lr.itTime)\(filters.onlyBookable ? " · solo prenotabili online" : "")")
             } else { Text("Scorri verso il basso per aggiornare il calendario.") }
             Text("Tocca una lezione per i dettagli e lo scheduler, PRENOTA per la prenotazione automatica, Seleziona per aggiungerne più di una.")
         }
         .font(.footnote).foregroundStyle(.secondary).padding(.vertical, 8)
+    }
+
+    /// Con una ricerca nuova, se il giorno scelto non ha risultati va al primo giorno che ne ha.
+    private func jumpToFirstMatchIfEmpty() {
+        if day < today { day = today }
+        guard (counts[day] ?? 0) == 0 else { return }
+        // Prima il giorno con risultati più vicino dopo quello scelto, poi il primo in assoluto.
+        let withMatches = counts.filter { $0.key >= today && $0.value > 0 }.keys
+        if let next = withMatches.filter({ $0 > day }).min() ?? withMatches.min() { day = next }
     }
 
     private func toggle(_ e: ClassEvent) {

@@ -203,6 +203,8 @@ extension Date {
     var monthShort: String { fmt("MMM").string(from: self).uppercased().replacingOccurrences(of: ".", with: "") }
     /// Nome del giorno come lo scrive la lingua (minuscolo in italiano, maiuscolo in inglese e tedesco).
     var weekdayLong: String { fmt("EEEE").string(from: self) }
+    /// "SAB", "DOM"… per la striscia dei giorni di Lezioni.
+    var weekdayShort: String { fmt("EEE").string(from: self).uppercased().replacingOccurrences(of: ".", with: "") }
     var itLongDay: String { fmt("EEEEdMMMM").string(from: self).capitalized }
     var itTime: String {
         let f = DateFormatter(); f.locale = AppLanguage.current.locale; f.timeZone = DateParsing.rome

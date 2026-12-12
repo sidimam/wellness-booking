@@ -80,7 +80,17 @@ final class BookingEngine: ObservableObject {
 
     // MARK: - Sessione
 
+    /// Prova nel simulatore col gateway finto (`-mockGateway`, solo Debug): l'app non deve mai parlare con mywellness.
+    static var isMockRun: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-mockGateway")
+        #else
+        false
+        #endif
+    }
+
     private func restoreSession() async {
+        guard !Self.isMockRun else { return }
         if let t = Keychain.get("token"), let u = Keychain.get("userId") {
             await api.restore(token: t, userId: u, name: Keychain.get("userName"))
             isLoggedIn = true
@@ -90,6 +100,7 @@ final class BookingEngine: ObservableObject {
 
     @discardableResult
     func login() async -> Bool {
+        guard !Self.isMockRun else { return false }
         guard hasCredentials else { lastError = "Inserisci email e password nelle Impostazioni."; return false }
         do {
             try await api.login(username: username, password: password)
@@ -132,7 +143,7 @@ final class BookingEngine: ObservableObject {
 
     func refreshClasses() async {
         if isServerMode { await refreshServer(force: true); return }
-        guard !isRefreshing else { return }
+        guard !isRefreshing, !Self.isMockRun else { return }
         isRefreshing = true; defer { isRefreshing = false }
         let from = Date()
         let to = DateParsing.calendar.date(byAdding: .day, value: settings.daysAhead, to: from) ?? from
