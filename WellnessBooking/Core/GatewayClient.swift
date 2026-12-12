@@ -7,6 +7,15 @@ struct GWUser: Codable, Equatable {
     var username: String
     var displayName: String
     var isAdmin: Bool
+    var oidcLinked: Bool? = nil   // Pocket ID collegato (gateway ≥ 0.2.25)
+}
+
+/// Trainer del centro con profilo pubblico (`GET /profiles/{id}/staff`, gateway ≥ 0.2.25): foto e nome per il filtro.
+struct GWStaff: Codable, Hashable, Identifiable {
+    var id: String
+    var firstName: String
+    var lastName: String
+    var pictureUrl: String?
 }
 
 /// Livello di sicurezza del gateway (`GET /api/v1/security`). I testi dei controlli arrivano in italiano dal gateway,
@@ -399,8 +408,27 @@ actor GatewayClient {
         token = r.token
         return r
     }
+    // MARK: Pocket ID (gateway ≥ 0.2.25): da internet si entra solo con Pocket ID, in casa con utente e password
+    /// Cosa mostrare nella pagina di accesso (`GET /setup`, senza autenticazione).
+    struct SetupInfo: Decodable { var version: String?; var oidc: Bool?; var passwordLogin: Bool?; var fromInternet: Bool? }
+    func setupInfo() async throws -> SetupInfo { try await request("GET", "/setup", auth: false, as: SetupInfo.self) }
+    /// Scambia il codice monouso del ritorno da Pocket ID col token del dispositivo (verificatore PKCE dell'app).
+    func oidcExchange(code: String, verifier: String, deviceName: String) async throws -> LoginResponse {
+        struct B: Encodable { let code, verifier, deviceName: String }
+        let r = try await request("POST", "/auth/oidc/exchange", body: B(code: code, verifier: verifier, deviceName: deviceName), auth: false, as: LoginResponse.self)
+        token = r.token
+        return r
+    }
+    /// Percorso monouso per collegare Pocket ID all'utente di questo dispositivo.
+    func oidcLinkPath() async throws -> String {
+        struct B: Encodable { let client = "app" }; struct R: Decodable { var path: String }
+        return try await request("POST", "/me/oidc/link", body: B(), as: R.self).path
+    }
+    func oidcUnlink() async throws { _ = try await request("DELETE", "/me/oidc", as: Empty.self) }
+    func staff(profile: String) async throws -> [GWStaff] { try await request("GET", "/profiles/\(profile)/staff", as: [GWStaff].self) }
+
     func logout() async { _ = try? await request("POST", "/auth/logout", as: Empty.self); token = nil }
-    struct Me: Decodable { var user: GWUser; var version: String; var push: Bool; var myProfileId: String? }
+    struct Me: Decodable { var user: GWUser; var version: String; var push: Bool; var myProfileId: String?; var oidc: Bool?; var oidcLinked: Bool? }
     func me() async throws -> Me { try await request("GET", "/me", as: Me.self) }
     func registerAPNS(token t: String) async throws { struct B: Encodable { let token: String }; _ = try await request("POST", "/devices/apns", body: B(token: t), as: Empty.self) }
     func testNotification() async throws -> Int { struct R: Decodable { var sent: Int }; return try await request("POST", "/devices/test-notification", as: R.self).sent }

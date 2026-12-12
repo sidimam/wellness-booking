@@ -61,6 +61,7 @@ struct MoreView: View {
                     NavigationLink { HeadersView() } label: {
                         LabeledContent { Text(engine.gatewayHeadersSummary).foregroundStyle(.secondary) } label: { Label("Header", systemImage: "list.bullet.rectangle") }
                     }
+                    if engine.serverOIDC { PocketIDRows() }
                     if let s = engine.serverStatus {
                         LabeledContent { Text(s.push ? "attivo" : "non configurato").foregroundStyle(s.push ? .green : .orange) } label: { Label("Push dal gateway", systemImage: "bell.and.waves.left.and.right") }
                     }

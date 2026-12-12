@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import SwiftUI
 
@@ -43,6 +44,7 @@ extension BookingEngine {
         do {
             let me = try await gateway.me()
             serverUser = me.user; serverVersion = me.version; serverPush = me.push
+            serverOIDC = me.oidc ?? false; serverOIDCLinked = me.oidcLinked ?? false
             await refreshServer(force: false)
             startServerPolling()
         } catch {
@@ -66,17 +68,7 @@ extension BookingEngine {
         await gateway.configure(baseURL: base, token: nil, extraHeaders: activeGatewayHeaders)
         do {
             let r = try await gateway.login(username: username, password: password, deviceName: UIDevice.current.name)
-            settings.serverURL = base.absoluteString
-            Keychain.set(r.token, for: "gw.token"); Keychain.set(username, for: "gw.username")
-            if let d = try? JSONEncoder().encode(r.user) { Keychain.set(String(decoding: d, as: UTF8.self), for: "gw.user") }
-            serverUser = r.user; serverVersion = r.version ?? ""; serverPush = r.push ?? false
-            settings.profileChosen = false; settings.selectedProfileID = ""
-            lastError = nil
-            if isRunning { stop() }
-            addLog("Collegata al gateway \(base.host ?? "") come \(r.user.displayName)", .success)
-            Notifier.shared.requestAuthorization()
-            await refreshServer(force: true)
-            startServerPolling()
+            await completeServerLogin(base: base, r, username: username, via: nil)
             return true
         } catch {
             lastError = error.localizedDescription
@@ -85,10 +77,117 @@ extension BookingEngine {
         }
     }
 
+    /// Dopo un accesso riuscito (password o Pocket ID): token nel Keychain, modalità server, primo aggiornamento.
+    private func completeServerLogin(base: URL, _ r: GatewayClient.LoginResponse, username: String, via: String?) async {
+        settings.serverURL = base.absoluteString
+        Keychain.set(r.token, for: "gw.token"); Keychain.set(username, for: "gw.username")
+        if let d = try? JSONEncoder().encode(r.user) { Keychain.set(String(decoding: d, as: UTF8.self), for: "gw.user") }
+        serverUser = r.user; serverVersion = r.version ?? ""; serverPush = r.push ?? false
+        settings.profileChosen = false; settings.selectedProfileID = ""
+        staff = []; staffProfileID = ""
+        lastError = nil
+        if isRunning { stop() }
+        addLog("Collegata al gateway \(base.host ?? "") come \(r.user.displayName)\(via.map { " (\($0))" } ?? "")", .success)
+        Notifier.shared.requestAuthorization()
+        if let me = try? await gateway.me() { serverOIDC = me.oidc ?? false; serverOIDCLinked = me.oidcLinked ?? false }
+        await refreshServer(force: true)
+        startServerPolling()
+    }
+
+    // MARK: - Pocket ID (gateway ≥ 0.2.25)
+    // Simone, 12/12/2026: «in lan accesso utente e password e booking.manieridimambro.it con pocket id». La pagina di
+    // Pocket ID si apre in una sessione web dell'app (ASWebAuthenticationSession) e torna su wellnessbooking://oidc.
+
+    /// Cosa offre il gateway a quell'indirizzo, con gli header scritti nel modulo (anche non ancora salvati). nil se non
+    /// risponde o è più vecchio della 0.2.25 (allora resta l'accesso con la password).
+    func probeGateway(url: String, headers: [String: String]) async -> GatewayClient.SetupInfo? {
+        guard let base = URL(string: url.trimmingCharacters(in: .whitespaces)), base.scheme?.hasPrefix("http") == true, base.host != nil else { return nil }
+        let probe = GatewayClient(baseURL: base, token: nil)
+        await probe.setExtraHeaders(headers)
+        return try? await probe.setupInfo()
+    }
+
+    /// Indirizzo di avvio dell'accesso con Pocket ID e verificatore PKCE da tenere fino al ritorno.
+    func pocketLoginStart(url: String) async -> (url: URL, verifier: String, base: URL)? {
+        guard let base = URL(string: url.trimmingCharacters(in: .whitespaces)), base.scheme != nil else {
+            lastError = String(localized: "Indirizzo del server non valido"); return nil
+        }
+        await gateway.configure(baseURL: base, token: nil, extraHeaders: activeGatewayHeaders)
+        var bytes = [UInt8](repeating: 0, count: 32)
+        _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+        let verifier = Data(bytes).base64URL
+        let challenge = Data(SHA256.hash(data: Data(verifier.utf8))).base64URL
+        var comps = URLComponents(url: base.appendingPathComponent("auth/oidc/start"), resolvingAgainstBaseURL: false)!
+        comps.queryItems = [URLQueryItem(name: "client", value: "app"), URLQueryItem(name: "challenge", value: challenge)]
+        return (comps.url!, verifier, base)
+    }
+
+    /// Ritorno da Pocket ID (wellnessbooking://oidc?code=… o ?error=…): scambio del codice e accesso.
+    @discardableResult
+    func pocketLoginFinish(base: URL, callback: URL, verifier: String) async -> Bool {
+        let q = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        if let e = q.first(where: { $0.name == "error" })?.value {
+            lastError = "Pocket ID: " + e
+            addLog("Accesso con Pocket ID non riuscito: \(e)", .error)
+            return false
+        }
+        guard let code = q.first(where: { $0.name == "code" })?.value else {
+            lastError = String(localized: "Pocket ID non ha restituito il codice di accesso"); return false
+        }
+        do {
+            let r = try await gateway.oidcExchange(code: code, verifier: verifier, deviceName: UIDevice.current.name)
+            await completeServerLogin(base: base, r, username: r.user.username, via: "Pocket ID")
+            return true
+        } catch {
+            lastError = error.localizedDescription
+            addLog("Accesso con Pocket ID non riuscito: \(error.localizedDescription)", .error)
+            return false
+        }
+    }
+
+    /// Indirizzo monouso per collegare Pocket ID all'utente di questo dispositivo.
+    func pocketLinkURL() async throws -> URL {
+        let path = try await gateway.oidcLinkPath()
+        guard let base = URL(string: settings.serverURL), let u = URL(string: path, relativeTo: base)?.absoluteURL else {
+            throw GatewayClient.Failure(message: String(localized: "Indirizzo del server non valido"), status: 0)
+        }
+        return u
+    }
+
+    /// Ritorno dal collegamento (wellnessbooking://oidc?linked=1 o ?error=…).
+    func pocketLinkFinish(callback: URL) async {
+        let q = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        if let e = q.first(where: { $0.name == "error" })?.value {
+            lastError = "Pocket ID: " + e
+            addLog("Collegamento di Pocket ID non riuscito: \(e)", .error)
+        } else if q.contains(where: { $0.name == "linked" }) {
+            lastError = nil
+            addLog("Pocket ID collegato: da internet ora entri con Pocket ID", .success)
+        }
+        if let me = try? await gateway.me() { serverUser = me.user; serverOIDC = me.oidc ?? false; serverOIDCLinked = me.oidcLinked ?? false }
+    }
+
+    func pocketUnlink() async {
+        do {
+            try await gateway.oidcUnlink()
+            serverOIDCLinked = false
+            addLog("Pocket ID scollegato", .warn)
+        } catch { lastError = error.localizedDescription }
+    }
+
+    /// Trainer del centro del profilo scelto, una volta per profilo (gateway ≥ 0.2.25; con uno più vecchio resta vuoto).
+    func loadStaffIfNeeded() async {
+        guard let p = selectedProfile, p.id != staffProfileID else { return }
+        if let list = try? await gateway.staff(profile: p.id) {
+            staff = list; staffProfileID = p.id
+        }
+    }
+
     func serverLogout() async {
         await gateway.logout()
         ["gw.token", "gw.user"].forEach(Keychain.delete)
         serverUser = nil; profiles = []; bookings = []; serverStatus = nil; serverSettings = nil
+        serverOIDC = false; serverOIDCLinked = false; staff = []; staffProfileID = ""
         closures = []; openHolidays = []; closuresCanEdit = false; closuresAvailable = false
         serverPollTask?.cancel(); serverPollTask = nil
         items = []
@@ -164,6 +263,7 @@ extension BookingEngine {
                 bookings = try await bks.map(\.event).sorted { $0.start < $1.start }
             } else { classes = []; bookings = [] }
             serverStatus = try? await gateway.status()
+            await loadStaffIfNeeded()
             if serverSettings == nil || force { serverSettings = try? await gateway.settings() }
             await loadClosures()
             await refreshLogSummary()
@@ -370,5 +470,12 @@ extension BookingEngine {
 
     func serverTestNotification() async -> Int {
         (try? await gateway.testNotification()) ?? 0
+    }
+}
+
+extension Data {
+    /// base64url senza «=» (PKCE).
+    var base64URL: String {
+        base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
     }
 }

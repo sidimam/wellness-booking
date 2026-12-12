@@ -36,6 +36,10 @@ final class BookingEngine: ObservableObject {
     @Published var logSummary: GWLogSummary?   // campanella dello stato del registro (gateway ≥ 0.2.24)
     @Published var serverOnline: Bool? = nil { didSet { if serverOnline != oldValue { WatchBridge.shared.push(self); publishSnapshot() } } }   // nil = non ancora verificato
     @Published var serverLastSeen: Date?
+    @Published var serverOIDC = false          // il gateway ha Pocket ID (≥ 0.2.25)
+    @Published var serverOIDCLinked = false    // l'utente ha collegato il suo account Pocket ID
+    @Published var staff: [GWStaff] = []       // trainer del centro del profilo scelto (foto per il filtro)
+    var staffProfileID = ""
     var isServerMode: Bool { serverUser != nil }
     var selectedProfile: GWProfile? { profiles.first { $0.id == settings.selectedProfileID } ?? profiles.first }
     let gateway: GatewayClient

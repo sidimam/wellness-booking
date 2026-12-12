@@ -1,8 +1,11 @@
+import AuthenticationServices
 import SwiftUI
 
-/// Sezione "Server" (gateway di casa) per la schermata Altro e il walkthrough.
+/// Sezione "Server" (gateway di casa) per la schermata Altro e il walkthrough. Con un gateway ≥ 0.2.25 che ha Pocket ID,
+/// all'indirizzo pubblico si entra solo con Pocket ID e i campi utente/password spariscono; in casa (o in VPN) restano.
 struct ServerLoginFields: View {
     @EnvironmentObject var engine: BookingEngine
+    @Environment(\.webAuthenticationSession) private var webAuth
     @Binding var url: String
     @Binding var username: String
     @Binding var password: String
@@ -10,6 +13,17 @@ struct ServerLoginFields: View {
     var onSuccess: () -> Void = {}
     @State private var headers: [CustomHeader] = []
     @State private var loaded = false
+    @State private var setup: GatewayClient.SetupInfo?
+    @State private var pocketError: String?
+
+    /// Da internet con Pocket ID attivo: niente password.
+    private var pocketOnly: Bool { setup?.oidc == true && setup?.passwordLogin == false }
+    private var headerValues: [String: String] {
+        var out: [String: String] = [:]
+        for h in headers where h.isSendable { out[h.trimmedName] = h.trimmedValue }
+        return out
+    }
+    private var probeKey: String { url + "|" + headerValues.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: "&") }
 
     var body: some View {
         TextField("https://booking.manieridimambro.it", text: $url)
@@ -17,24 +31,123 @@ struct ServerLoginFields: View {
             // Caricati dal primo campo, che è sempre visibile: nel walkthrough il modulo sta in un riquadro basso e le righe
             // in fondo (pulsante compreso) nascono solo scorrendo, quindi un onAppear lì non partiva e le righe restavano vuote.
             .onAppear { guard !loaded else { return }; loaded = true; headers = HeadersView.initial(engine) }
-        TextField("Nome utente del gateway", text: $username).textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.username)
-        PasswordField(title: "Password del gateway", text: $password)
+            // Cosa offre il gateway a quell'indirizzo (Pocket ID o password), con gli header del modulo.
+            .task(id: probeKey) {
+                try? await Task.sleep(nanoseconds: 600_000_000)
+                guard !Task.isCancelled else { return }
+                let info = await engine.probeGateway(url: url, headers: headerValues)
+                if !Task.isCancelled { setup = info }
+            }
+        if !pocketOnly {
+            TextField("Nome utente del gateway", text: $username).textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.username)
+            PasswordField(title: "Password del gateway", text: $password)
+        }
         HeaderRows(headers: $headers)
         if let p = headers.saveProblem { Label(p, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange) }
         Text("Se l'indirizzo è protetto da Cloudflare Access, scrivi in CF-Access-Client-Id e CF-Access-Client-Secret il Client Id e il Client Secret del service token (Zero Trust → Access → Service Auth). Con + aggiungi altri header. Partono su ogni richiesta solo quelli con un valore.")
             .font(.caption).foregroundStyle(.secondary)
-        Button {
-            busy = true
-            Task {
-                await engine.saveGatewayHeaders(headers)
-                if await engine.serverLogin(url: url, username: username, password: password) { onSuccess() }
-                busy = false
+        if pocketOnly {
+            Text("Da internet si entra con Pocket ID (passkey): utente e password valgono solo in casa o con la VPN. La prima volta collega Pocket ID dalla web UI in casa o da Altro › Pocket ID.")
+                .font(.caption).foregroundStyle(.secondary)
+            Button { pocketLogin() } label: {
+                HStack { Label("Accedi con Pocket ID", systemImage: "person.badge.key"); Spacer(); if busy { ProgressView() } }
             }
-        } label: {
-            HStack { Label("Collega al gateway", systemImage: "server.rack"); Spacer(); if busy { ProgressView() } }
+            .disabled(url.isEmpty || busy || headers.saveProblem != nil)
+            if let e = pocketError { Label(e, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote) }
+        } else {
+            Button {
+                busy = true
+                Task {
+                    await engine.saveGatewayHeaders(headers)
+                    if await engine.serverLogin(url: url, username: username, password: password) { onSuccess() }
+                    busy = false
+                }
+            } label: {
+                HStack { Label("Collega al gateway", systemImage: "server.rack"); Spacer(); if busy { ProgressView() } }
+            }
+            .disabled(url.isEmpty || username.isEmpty || password.isEmpty || busy || headers.saveProblem != nil)
         }
-        .disabled(url.isEmpty || username.isEmpty || password.isEmpty || busy || headers.saveProblem != nil)
     }
+
+    private func pocketLogin() {
+        busy = true; pocketError = nil
+        Task {
+            defer { busy = false }
+            await engine.saveGatewayHeaders(headers)
+            guard let start = await engine.pocketLoginStart(url: url) else { pocketError = engine.lastError; return }
+            do {
+                let back = try await webAuth.gatewayAuthenticate(start.url, headers: engine.activeGatewayHeaders)
+                if await engine.pocketLoginFinish(base: start.base, callback: back, verifier: start.verifier) { onSuccess() }
+                else { pocketError = engine.lastError }
+            } catch {
+                if !error.isWebAuthCancel { pocketError = error.localizedDescription }
+            }
+        }
+    }
+}
+
+/// Riga «Pocket ID» in Altro › Server di casa: stato del collegamento, Collega (passkey nella pagina di Pocket ID) e Scollega.
+struct PocketIDRows: View {
+    @EnvironmentObject var engine: BookingEngine
+    @Environment(\.webAuthenticationSession) private var webAuth
+    @State private var busy = false
+    @State private var confirmUnlink = false
+    @State private var error: String?
+
+    var body: some View {
+        LabeledContent {
+            Text(engine.serverOIDCLinked ? "Collegato" : "Non collegato").foregroundStyle(engine.serverOIDCLinked ? .green : .orange)
+        } label: { Label("Pocket ID", systemImage: "person.badge.key") }
+        if engine.serverOIDCLinked {
+            Button(role: .destructive) { confirmUnlink = true } label: { Label("Scollega Pocket ID", systemImage: "person.badge.minus") }
+                .confirmationDialog("Scollegare Pocket ID?", isPresented: $confirmUnlink, titleVisibility: .visible) {
+                    Button("Scollega Pocket ID", role: .destructive) { Task { await engine.pocketUnlink() } }
+                    Button("Annulla", role: .cancel) {}
+                } message: {
+                    Text("Da internet non potrai più entrare finché non lo ricolleghi; in casa e con la VPN resta la password. Questo iPhone resta collegato.")
+                }
+        } else {
+            Button { link() } label: {
+                HStack { Label("Collega Pocket ID", systemImage: "link"); Spacer(); if busy { ProgressView() } }
+            }
+            .disabled(busy)
+            Text("Da internet il gateway accetta solo Pocket ID (passkey): collegalo una volta, poi potrai rientrare anche da un iPhone nuovo.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        if let e = error { Label(e, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.footnote) }
+    }
+
+    private func link() {
+        busy = true; error = nil
+        Task {
+            defer { busy = false }
+            do {
+                let u = try await engine.pocketLinkURL()
+                let back = try await webAuth.gatewayAuthenticate(u, headers: engine.activeGatewayHeaders)
+                await engine.pocketLinkFinish(callback: back)
+                if !engine.serverOIDCLinked { error = engine.lastError }
+            } catch {
+                if !error.isWebAuthCancel { self.error = error.localizedDescription }
+            }
+        }
+    }
+}
+
+extension WebAuthenticationSession {
+    /// Apre una pagina del gateway in una sessione web dell'app (senza i cookie di Safari) e aspetta il ritorno su
+    /// wellnessbooking://. Da iOS 17.4 la prima richiesta porta gli header della pagina «Header» (service token di
+    /// Cloudflare Access); prima di 17.4 non si può, e un indirizzo protetto da Access mostra la sua pagina di accesso.
+    func gatewayAuthenticate(_ url: URL, headers: [String: String]) async throws -> URL {
+        if #available(iOS 17.4, *) {
+            return try await authenticate(using: url, callback: .customScheme("wellnessbooking"), preferredBrowserSession: .ephemeral, additionalHeaderFields: headers)
+        }
+        return try await authenticate(using: url, callbackURLScheme: "wellnessbooking", preferredBrowserSession: .ephemeral)
+    }
+}
+
+extension Error {
+    /// L'utente ha chiuso la pagina di Pocket ID: niente messaggio d'errore.
+    var isWebAuthCancel: Bool { (self as? ASWebAuthenticationSessionError)?.code == .canceledLogin }
 }
 
 /// Righe degli header (nome e valore) con «Aggiungi header» in fondo; scorri a sinistra per togliere una riga.

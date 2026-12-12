@@ -8,7 +8,7 @@ struct ClassesView: View {
     @State private var filter: String = ""
     @State private var filters = ClassFilters()
     @State private var day: Date = DateParsing.calendar.startOfDay(for: Date())
-    @State private var showFilters = false
+    @State private var filterSheet: FilterSheet?
     @State private var selecting = false
     @State private var selected: Set<String> = []
     @State private var showAddSheet = false
@@ -59,14 +59,31 @@ struct ClassesView: View {
         let byDay = Dictionary(grouping: upcoming) { DateParsing.calendar.startOfDay(for: $0.start) }
         return Set(byDay.filter { !$0.value.isEmpty && $0.value.allSatisfy { $0.closure != nil } }.keys)
     }
-    /// Trainer e stanze del calendario, per i menu dei filtri.
-    private var trainers: [(String, String)] {
-        var seen: [String: String] = [:]
-        for e in upcoming { let k = ClassFilters.key(e.assignedTo); if !k.isEmpty, seen[k] == nil { seen[k] = e.assignedTo!.trimmingCharacters(in: .whitespaces).capitalized } }
-        return seen.map { ($0.key, $0.value) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }
+    /// Trainer delle lezioni del calendario, con nome di battesimo e foto dall'elenco del centro (gateway ≥ 0.2.25);
+    /// senza elenco il nome scritto nella lezione e l'iniziale. Due trainer con lo stesso nome prendono l'iniziale del cognome.
+    private var trainers: [TrainerOption] {
+        let byID = Dictionary(engine.staff.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var seen: [String: (name: String, last: String, pic: String?)] = [:]
+        for e in upcoming {
+            let k = ClassFilters.trainerKey(e)
+            guard seen[k] == nil else { continue }
+            let written = (e.assignedTo ?? "").trimmingCharacters(in: .whitespaces)
+            if let id = e.staffId, let s = byID[id] {
+                let first = s.firstName.trimmingCharacters(in: .whitespaces)
+                seen[k] = (first.isEmpty ? written.capitalized : first, s.lastName.trimmingCharacters(in: .whitespaces), s.pictureUrl)
+            } else if !written.isEmpty {
+                seen[k] = (written.capitalized, "", nil)
+            }
+        }
+        let dup = Dictionary(grouping: seen.values.map { $0.name.lowercased() }, by: { $0 }).filter { $0.value.count > 1 }.keys
+        return seen.map { k, v in
+            TrainerOption(id: k, name: dup.contains(v.name.lowercased()) && !v.last.isEmpty ? "\(v.name) \(v.last.prefix(1))." : v.name,
+                          pictureUrl: (v.pic ?? "").isEmpty ? nil : v.pic)
+        }
+        .sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
     }
     private var rooms: [String] {
-        Set(upcoming.compactMap { $0.room?.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }).sorted { $0.localizedCompare($1) == .orderedAscending }
+        Set(upcoming.map(ClassFilters.roomName).filter { !$0.isEmpty }).sorted { $0.localizedCompare($1) == .orderedAscending }
     }
 
     var body: some View {
@@ -95,7 +112,7 @@ struct ClassesView: View {
                 footer.wtRow()
             } header: {
                 VStack(spacing: 8) {
-                    ClassFilterBar(filters: $filters, trainers: trainers, rooms: rooms) { showFilters = true }
+                    ClassFilterBar(filters: $filters, trainers: trainers, rooms: rooms) { filterSheet = $0 }
                     DayStrip(days: days, selected: $day, counts: counts, trackedDays: trackedDays, closedDays: closedDays)
                 }
                 .padding(.vertical, 8)
@@ -142,7 +159,19 @@ struct ClassesView: View {
         .onChange(of: filter) { _, _ in jumpToFirstMatchIfEmpty() }
         .onChange(of: engine.lastRefresh) { _, _ in if day < today { day = today } }
         .onChange(of: filters.onlyBookable) { _, _ in Haptics.tap(enabled: engine.settings.hapticsEnabled) }
-        .sheet(isPresented: $showFilters) { ClassFiltersSheet(filters: $filters, trainers: trainers, rooms: rooms) }
+        .onChange(of: filters) { _, _ in jumpToFirstMatchIfEmpty() }
+        .sheet(item: $filterSheet) { which in
+            Group {
+                switch which {
+                case .all: ClassFiltersSheet(filters: $filters, trainers: trainers, rooms: rooms)
+                case .time: TimeFilterSheet(filters: $filters)
+                case .trainer: TrainerFilterSheet(filters: $filters, trainers: trainers)
+                case .room: RoomFilterSheet(filters: $filters, rooms: rooms)
+                }
+            }
+            .environmentObject(engine)
+            .tint(accent)
+        }
         .sheet(item: $detail) { e in ClassDetailView(event: e).environmentObject(engine) }
         .confirmationDialog(selected.count == 1 ? "Aggiungi la lezione alle prenotazioni automatiche" : "Aggiungi \(selected.count) lezioni alle prenotazioni automatiche", isPresented: $showAddSheet, titleVisibility: .visible) {
             Button("Solo queste date") { add(engine.classes.filter { selected.contains($0.key) }, recurring: false) }

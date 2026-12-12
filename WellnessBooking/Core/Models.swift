@@ -25,6 +25,8 @@ struct ClassEvent: Codable, Identifiable, Hashable {
     var partitionDate: Int
     var room: String?
     var assignedTo: String?
+    /// Trainer nell'elenco del centro (gateway ≥ 0.2.25), per il filtro «Trainer» con le foto.
+    var staffId: String?
     var maxParticipants: Int?
     var numberOfParticipants: Int?
     var availablePlaces: Int?

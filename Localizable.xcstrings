@@ -336,6 +336,62 @@
     "%lld": {
       "shouldTranslate": false
     },
+    "%lld Stanze": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Rooms"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Räume"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld salas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld salles"
+          }
+        }
+      }
+    },
+    "%lld Trainer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Trainers"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Trainer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld entrenadores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld coachs"
+          }
+        }
+      }
+    },
     "%lld lezioni ferme": {
       "localizations": {
         "de": {
@@ -479,6 +535,34 @@
         }
       }
     },
+    "1 Stanza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Room"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Raum"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 sala"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 salle"
+          }
+        }
+      }
+    },
     "1 lezione ferma": {
       "localizations": {
         "de": {
@@ -507,6 +591,62 @@
         }
       }
     },
+    "A": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À"
+          }
+        }
+      }
+    },
+    "A %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À %@"
+          }
+        }
+      }
+    },
     "Accedi a mywellness": {
       "localizations": {
         "de": {
@@ -531,6 +671,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connexion à mywellness"
+          }
+        }
+      }
+    },
+    "Accedi con Pocket ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Pocket ID"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Pocket ID anmelden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Pocket ID"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec Pocket ID"
           }
         }
       }
@@ -1151,6 +1319,34 @@
         }
       }
     },
+    "Applica": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anwenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appliquer"
+          }
+        }
+      }
+    },
     "Apre %@ alle %@": {
       "localizations": {
         "de": {
@@ -1661,6 +1857,34 @@
         }
       }
     },
+    "Cancella": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer"
+          }
+        }
+      }
+    },
     "Cancella prenotazione": {
       "extractionState": "stale",
       "localizations": {
@@ -2027,6 +2251,34 @@
         }
       }
     },
+    "Collega Pocket ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link Pocket ID"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket ID verknüpfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vincular Pocket ID"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lier Pocket ID"
+          }
+        }
+      }
+    },
     "Collega al gateway": {
       "localizations": {
         "de": {
@@ -2163,6 +2415,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connectée"
+          }
+        }
+      }
+    },
+    "Collegato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linked"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verknüpft"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vinculado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lié"
           }
         }
       }
@@ -2528,6 +2808,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "C'est ainsi que je vous préviens quand je réserve ou qu'une place se libère."
+          }
+        }
+      }
+    },
+    "Da": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De"
+          }
+        }
+      }
+    },
+    "Da %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@"
+          }
+        }
+      }
+    },
+    "Da internet il gateway accetta solo Pocket ID (passkey): collegalo una volta, poi potrai rientrare anche da un iPhone nuovo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the internet the gateway only accepts Pocket ID (passkey): link it once, then you can sign in again even from a new iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus dem Internet akzeptiert das Gateway nur Pocket ID (Passkey): verknüpfe es einmal, dann kannst du dich auch von einem neuen iPhone anmelden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde internet el gateway solo acepta Pocket ID (passkey): vincúlalo una vez y podrás volver a entrar incluso desde un iPhone nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis internet, le gateway n'accepte que Pocket ID (passkey) : liez-le une fois, puis vous pourrez vous reconnecter même depuis un nouvel iPhone."
+          }
+        }
+      }
+    },
+    "Da internet non potrai più entrare finché non lo ricolleghi; in casa e con la VPN resta la password. Questo iPhone resta collegato.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You won't be able to sign in from the internet until you link it again; at home and over the VPN the password still works. This iPhone stays connected."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus dem Internet kannst du dich erst wieder anmelden, wenn du es erneut verknüpfst; zu Hause und über VPN bleibt das Passwort. Dieses iPhone bleibt verbunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde internet no podrás entrar hasta que lo vuelvas a vincular; en casa y con la VPN sigue valiendo la contraseña. Este iPhone sigue conectado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous ne pourrez plus vous connecter depuis internet tant que vous ne l'aurez pas lié à nouveau ; à la maison et via le VPN, le mot de passe reste valable. Cet iPhone reste connecté."
+          }
+        }
+      }
+    },
+    "Da internet si entra con Pocket ID (passkey): utente e password valgono solo in casa o con la VPN. La prima volta collega Pocket ID dalla web UI in casa o da Altro › Pocket ID.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the internet you sign in with Pocket ID (passkey): username and password only work at home or over the VPN. The first time, link Pocket ID from the web UI at home or from More › Pocket ID."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus dem Internet meldest du dich mit Pocket ID (Passkey) an: Benutzername und Passwort gelten nur zu Hause oder über VPN. Verknüpfe Pocket ID beim ersten Mal in der Web-UI zu Hause oder unter Mehr › Pocket ID."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde internet se entra con Pocket ID (passkey): usuario y contraseña solo valen en casa o con la VPN. La primera vez vincula Pocket ID desde la web UI en casa o desde Más › Pocket ID."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis internet, on se connecte avec Pocket ID (passkey) : identifiant et mot de passe ne valent qu'à la maison ou via le VPN. La première fois, liez Pocket ID depuis l'interface web à la maison ou depuis Plus › Pocket ID."
           }
         }
       }
@@ -5475,6 +5895,34 @@
         }
       }
     },
+    "Non collegato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not linked"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht verknüpft"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No vinculado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non lié"
+          }
+        }
+      }
+    },
     "Non connessa a mywellness": {
       "localizations": {
         "de": {
@@ -6256,6 +6704,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plusieurs jours"
+          }
+        }
+      }
+    },
+    "Pocket ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket ID"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket ID"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket ID"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket ID"
           }
         }
       }
@@ -7829,6 +8305,62 @@
         }
       }
     },
+    "Scollega Pocket ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlink Pocket ID"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket ID trennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desvincular Pocket ID"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délier Pocket ID"
+          }
+        }
+      }
+    },
+    "Scollegare Pocket ID?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlink Pocket ID?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pocket ID trennen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Desvincular Pocket ID?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délier Pocket ID ?"
+          }
+        }
+      }
+    },
     "Scorri verso il basso per aggiornare il calendario.": {
       "localizations": {
         "de": {
@@ -8922,6 +9454,34 @@
         }
       }
     },
+    "Tutte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes"
+          }
+        }
+      }
+    },
     "Tutte le prenotazioni attive del profilo, fatte dal gateway o dall'app/sito Technogym. Scorri a sinistra per disdire.": {
       "localizations": {
         "de": {
@@ -8946,6 +9506,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toutes les réservations actives du profil, faites par le gateway ou dans l'app/le site Technogym. Balayez vers la gauche pour annuler."
+          }
+        }
+      }
+    },
+    "Tutti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous"
           }
         }
       }
