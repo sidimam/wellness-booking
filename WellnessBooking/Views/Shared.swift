@@ -107,7 +107,10 @@ struct BellState: Equatable {
 /// Campanella dello stato del registro in alto nelle quattro schede (Simone, 7/12/2026: «in alto vicino a Registro
 /// aggiungi la campanella dello status (info,alert,error) e relativi colori in gateway e app»): blu = info, arancione =
 /// avvisi, rosso = errori, con il numero, come nella web UI. Apre il Registro (del gateway o dell'app); aprirlo la
-/// riporta al blu. Con un gateway più vecchio della 0.2.24 non compare.
+/// riporta al blu. Con un gateway più vecchio della 0.2.24 non compare. Dal 14/12/2026 senza capsula colorata
+/// («il colore della campanello (lo sfondo) è bruttissimo. rendilo uniforme con lo sfondo. solo il colore dell'icona
+/// campanella cambia»): lo sfondo è quello della barra, cambia colore solo l'icona; il numero ha il colore degli altri
+/// pulsanti.
 struct StatusBell: View {
     @EnvironmentObject var engine: BookingEngine
     @State private var showLog = false
@@ -116,17 +119,17 @@ struct StatusBell: View {
         if let b = engine.bell {
             Button { showLog = true } label: {
                 // Un solo Text con l'immagine dentro: nella barra di iOS 26 un HStack mostrava solo l'icona.
-                (b.count > 0 ? Text("\(Image(systemName: "bell.fill")) \(Text(verbatim: "\(b.count)"))")
-                             : Text(Image(systemName: "bell.fill")))
+                let icon = Text(Image(systemName: "bell.fill")).foregroundStyle(b.color)
+                (b.count > 0 ? Text("\(icon) \(Text(verbatim: "\(b.count)"))") : icon)
                 .monospacedDigit()
                 .fixedSize()
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 9)
+                .fontWeight(.semibold)
+                .foregroundStyle(.tint)
+                .padding(.trailing, b.count > 0 ? 6 : 0)
                 .frame(minWidth: 30, minHeight: 28)
-                .background(b.color, in: Capsule())
             }
             .buttonStyle(.plain)
+            .wtBarTint()
             .accessibilityLabel(Text("Stato del registro: \(b.label)"))
             .help(Text("Stato del registro: \(b.label)"))
             .sheet(isPresented: $showLog) {

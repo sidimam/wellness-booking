@@ -15,6 +15,9 @@ struct ClassesView: View {
     @State private var single: ClassEvent?
     @State private var didInit = false
     @State private var detail: ClassEvent?
+    /// Filtri e giorni disegnati sopra l'elenco: `barY` è quanto sono saliti (0 = tutti visibili, -barHeight = nascosti).
+    @State private var barY: CGFloat = 0
+    @State private var barHeight: CGFloat = 0
 
     private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
     private var appColor: AppIconColor { AppIconColor.color(for: engine.settings.accent) }
@@ -88,6 +91,10 @@ struct ClassesView: View {
 
     var body: some View {
         List {
+            // Posto riservato a filtri e giorni, che stanno sopra l'elenco (vedi QuickReturn).
+            Color.clear.frame(height: barHeight)
+                .listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+                .accessibilityHidden(true)
             if let err = engine.lastError, engine.classes.isEmpty {
                 Label(err, systemImage: "exclamationmark.triangle").foregroundStyle(.orange).wtCard().wtRow()
             }
@@ -110,19 +117,25 @@ struct ClassesView: View {
                         .wtRow()
                 }
                 footer.wtRow()
-            } header: {
-                VStack(spacing: 8) {
-                    ClassFilterBar(filters: $filters, trainers: trainers, rooms: rooms) { filterSheet = $0 }
-                    DayStrip(days: days, selected: $day, counts: counts, trackedDays: trackedDays, closedDays: closedDays)
-                }
-                .padding(.vertical, 8)
-                .frame(maxWidth: .infinity)
-                .background(Color(.systemGroupedBackground))
-                .listRowInsets(EdgeInsets())
-                .textCase(nil)
             }
         }
         .listStyle(.plain)
+        .overlay(alignment: .top) {
+            // Sopra l'elenco e non come intestazione fissa della sezione: un'intestazione fissa nascosta lasciava al suo
+            // posto una fascia sbiadita (l'effetto bordo di iOS 26 sotto le intestazioni fisse).
+            VStack(spacing: 8) {
+                ClassFilterBar(filters: $filters, trainers: trainers, rooms: rooms) { filterSheet = $0 }
+                DayStrip(days: days, selected: $day, counts: counts, trackedDays: trackedDays, closedDays: closedDays)
+            }
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background(Color(.systemGroupedBackground))
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { barHeight = $0 }
+            .offset(y: barY)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .clipped()
+        }
+        .modifier(QuickReturn(y: $barY, height: barHeight))
         .searchable(text: $filter, prompt: "Cerca lezione, istruttore, sala")
         .navigationTitle("Lezioni")
         .toolbar {
@@ -317,5 +330,47 @@ struct ClassCard: View {
         } else if event.isParticipant == true {
             Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
         }
+    }
+}
+
+/// Filtri e giorni «a scomparsa» di Lezioni, come nell'app del centro (Simone, 14/12/2026, con lo screenshot: «Questa
+/// parte appare solo se tiro giu lo schermo. i filtri allora appaiono»). In cima all'elenco stanno al loro posto e
+/// scorrono con le lezioni; scorrendo verso il basso spariscono sotto la barra colorata e tirando giù riscendono seguendo
+/// il dito, ovunque ci si trovi nell'elenco. A dito fermo, se sono rimasti a metà, finiscono di aprirsi o di chiudersi.
+/// Il rimbalzo in fondo all'elenco non li fa ricomparire; tirando giù in cima per aggiornare scendono con le lezioni.
+/// Da iOS 18 (serve onScrollGeometryChange): su iOS 17 restano fissi in alto come prima.
+private struct QuickReturn: ViewModifier {
+    @Binding var y: CGFloat
+    let height: CGFloat
+    @State private var last: CGFloat = 0
+
+    private struct Pos: Equatable { var y: CGFloat; var maxY: CGFloat }
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18, *) {
+            content
+                .onScrollGeometryChange(for: Pos.self) { g in
+                    Pos(y: (g.contentOffset.y + g.contentInsets.top).rounded(),
+                        maxY: (g.contentSize.height + g.contentInsets.top + g.contentInsets.bottom - g.containerSize.height).rounded())
+                } action: { _, p in update(min(p.y, max(0, p.maxY))) }
+                .onScrollPhaseChange { _, phase in
+                    if phase == .idle { settle() }
+                }
+        } else {
+            content
+        }
+    }
+
+    private func update(_ o: CGFloat) {
+        let d = o - last
+        last = o
+        // Sale e scende quanto il dito, ma mai oltre il suo posto nell'elenco: in cima segue le lezioni.
+        let new = max(min(0, max(-height, y - d)), -o)
+        if new != y { y = new }
+    }
+
+    private func settle() {
+        guard height > 0, last >= height, y < 0, y > -height else { return }
+        withAnimation(.easeOut(duration: 0.2)) { y = y > -height / 2 ? 0 : -height }
     }
 }
