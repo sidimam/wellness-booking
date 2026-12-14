@@ -4,7 +4,15 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 35, 12 dicembre 2026)
+## Novità 1.3 (build 36, 14 dicembre 2026)
+
+- **Filtri e giorni a scomparsa in Lezioni, come nell'app del centro.** In cima all'elenco stanno al loro posto; scorrendo
+  verso il basso spariscono sotto la barra colorata e tirando giù ricompaiono, ovunque ci si trovi nell'elenco (da iOS 18;
+  su iOS 17 restano fissi).
+- **Campanella senza capsula colorata**: lo sfondo è quello della barra, cambia colore solo l'icona (blu, arancione, rosso).
+
+Dalla build 35 (12 dicembre 2026):
+
 
 - **Filtri di Lezioni come nell'app del centro.** Ogni capsula apre il suo foglio con CANCELLA e APPLICA: «Orario di
   inizio» con un cursore a due maniglie (Da 00:00 – A 23:50, a passi di 10 minuti), «Trainer» con la griglia delle foto
