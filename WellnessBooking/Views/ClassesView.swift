@@ -15,8 +15,9 @@ struct ClassesView: View {
     @State private var single: ClassEvent?
     @State private var didInit = false
     @State private var detail: ClassEvent?
-    /// Filtri e giorni disegnati sopra l'elenco: `barY` è quanto sono saliti (0 = tutti visibili, -barHeight = nascosti).
-    @State private var barY: CGFloat = 0
+    /// Filtri e giorni disegnati sopra l'elenco: `bar.y` è quanto sono saliti (0 = tutti visibili, -barHeight = nascosti).
+    /// Sta in un oggetto a parte che legge solo la barra: scorrendo si ridisegna lei e non tutta la pagina.
+    @State private var bar = QuickReturnState()
     @State private var barHeight: CGFloat = 0
 
     private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
@@ -123,19 +124,14 @@ struct ClassesView: View {
         .overlay(alignment: .top) {
             // Sopra l'elenco e non come intestazione fissa della sezione: un'intestazione fissa nascosta lasciava al suo
             // posto una fascia sbiadita (l'effetto bordo di iOS 26 sotto le intestazioni fisse).
-            VStack(spacing: 8) {
-                ClassFilterBar(filters: $filters, trainers: trainers, rooms: rooms) { filterSheet = $0 }
-                DayStrip(days: days, selected: $day, counts: counts, trackedDays: trackedDays, closedDays: closedDays)
+            QuickReturnBar(state: bar, height: $barHeight) {
+                VStack(spacing: 8) {
+                    ClassFilterBar(filters: $filters, trainers: trainers, rooms: rooms) { filterSheet = $0 }
+                    DayStrip(days: days, selected: $day, counts: counts, trackedDays: trackedDays, closedDays: closedDays)
+                }
             }
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity)
-            .background(Color(.systemGroupedBackground))
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { barHeight = $0 }
-            .offset(y: barY)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .clipped()
         }
-        .modifier(QuickReturn(y: $barY, height: barHeight))
+        .modifier(QuickReturn(state: bar, height: barHeight))
         .searchable(text: $filter, prompt: "Cerca lezione, istruttore, sala")
         .navigationTitle("Lezioni")
         .toolbar {
@@ -339,10 +335,34 @@ struct ClassCard: View {
 /// il dito, ovunque ci si trovi nell'elenco. A dito fermo, se sono rimasti a metà, finiscono di aprirsi o di chiudersi.
 /// Il rimbalzo in fondo all'elenco non li fa ricomparire; tirando giù in cima per aggiornare scendono con le lezioni.
 /// Da iOS 18 (serve onScrollGeometryChange): su iOS 17 restano fissi in alto come prima.
+///
+/// La posizione sta in `QuickReturnState`, che legge solo `QuickReturnBar`: nella build 36 era uno stato di Lezioni e
+/// ogni punto di scorrimento con la barra in movimento ridisegnava tutta la pagina (filtri, giorni, conteggi, elenco),
+/// e l'app andava a scatti mentre i filtri comparivano (Simone, 14/12/2026: «l'applicazione va a scatti quando apre il
+/// filtro»).
+@Observable private final class QuickReturnState {
+    /// Quanto è salita la barra: 0 = visibile, -altezza = nascosta.
+    var y: CGFloat = 0
+    /// Ultima posizione dell'elenco: serve solo ai calcoli, non va osservata.
+    @ObservationIgnored private var last: CGFloat = 0
+
+    func update(_ o: CGFloat, height: CGFloat) {
+        let d = o - last
+        last = o
+        // Sale e scende quanto il dito, ma mai oltre il suo posto nell'elenco: in cima segue le lezioni.
+        let new = max(min(0, max(-height, y - d)), -o)
+        if new != y { y = new }
+    }
+
+    func settle(height: CGFloat) {
+        guard height > 0, last >= height, y < 0, y > -height else { return }
+        withAnimation(.easeOut(duration: 0.2)) { y = y > -height / 2 ? 0 : -height }
+    }
+}
+
 private struct QuickReturn: ViewModifier {
-    @Binding var y: CGFloat
+    let state: QuickReturnState
     let height: CGFloat
-    @State private var last: CGFloat = 0
 
     private struct Pos: Equatable { var y: CGFloat; var maxY: CGFloat }
 
@@ -352,25 +372,36 @@ private struct QuickReturn: ViewModifier {
                 .onScrollGeometryChange(for: Pos.self) { g in
                     Pos(y: (g.contentOffset.y + g.contentInsets.top).rounded(),
                         maxY: (g.contentSize.height + g.contentInsets.top + g.contentInsets.bottom - g.containerSize.height).rounded())
-                } action: { _, p in update(min(p.y, max(0, p.maxY))) }
+                } action: { _, p in state.update(min(p.y, max(0, p.maxY)), height: height) }
                 .onScrollPhaseChange { _, phase in
-                    if phase == .idle { settle() }
+                    if phase == .idle { state.settle(height: height) }
                 }
         } else {
             content
         }
     }
+}
 
-    private func update(_ o: CGFloat) {
-        let d = o - last
-        last = o
-        // Sale e scende quanto il dito, ma mai oltre il suo posto nell'elenco: in cima segue le lezioni.
-        let new = max(min(0, max(-height, y - d)), -o)
-        if new != y { y = new }
+/// La barra che sale e scende: è l'unica vista che legge `state.y`, quindi è l'unica che si ridisegna scorrendo.
+private struct QuickReturnBar<Content: View>: View {
+    let state: QuickReturnState
+    @Binding var height: CGFloat
+    let content: Content
+
+    init(state: QuickReturnState, height: Binding<CGFloat>, @ViewBuilder content: () -> Content) {
+        self.state = state
+        _height = height
+        self.content = content()
     }
 
-    private func settle() {
-        guard height > 0, last >= height, y < 0, y > -height else { return }
-        withAnimation(.easeOut(duration: 0.2)) { y = y > -height / 2 ? 0 : -height }
+    var body: some View {
+        content
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background(Color(.systemGroupedBackground))
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+            .offset(y: state.y)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .clipped()
     }
 }

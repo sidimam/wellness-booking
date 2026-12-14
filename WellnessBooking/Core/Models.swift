@@ -170,9 +170,20 @@ enum DateParsing {
         return f
     }()
 
+    /// Date già lette, per testo: `ClassEvent.start` ed `end` si calcolano dal testo a ogni accesso e Lezioni li chiede
+    /// migliaia di volte a ogni disegno (filtri, giorni, conteggi). Senza questa memoria, con ~400 lezioni ogni disegno
+    /// costava ~200 ms nella build Debug e l'app andava a scatti (Simone, 14/12/2026).
+    private static let parseLock = NSLock()
+    private static var parsed: [String: Date] = [:]
+
     /// "2026-10-06T17:30:00" (ora locale del centro)
     static func localDateTime(_ s: String) -> Date? {
-        local.date(from: String(s.prefix(19)))
+        parseLock.lock(); defer { parseLock.unlock() }
+        if let d = parsed[s] { return d }
+        guard let d = local.date(from: String(s.prefix(19))) else { return nil }
+        if parsed.count >= 20_000 { parsed.removeAll(keepingCapacity: true) }
+        parsed[s] = d
+        return d
     }
     /// "2026-10-03T05:00:00+02:00"
     static func offsetDateTime(_ s: String) -> Date? {
@@ -182,23 +193,35 @@ enum DateParsing {
     /// "2026-12-08" → mezzanotte di quel giorno (ora del centro)
     static func day(_ s: String) -> Date? { apiDay.date(from: String(s.prefix(10))) }
     static func partitionDate(_ d: Date) -> Int {
-        var cal = Calendar(identifier: .gregorian); cal.timeZone = rome
-        let c = cal.dateComponents([.year, .month, .day], from: d)
+        let c = calendar.dateComponents([.year, .month, .day], from: d)
         return (c.year ?? 0) * 10000 + (c.month ?? 0) * 100 + (c.day ?? 0)
     }
-    static var calendar: Calendar {
+    /// Calendario del centro, creato una volta sola (prima se ne creava uno nuovo, con la sua Locale, a ogni accesso).
+    static let calendar: Calendar = {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = rome
         cal.locale = Locale(identifier: "it_IT")
         return cal
-    }
+    }()
 }
 
 extension Date {
-    private func fmt(_ template: String) -> DateFormatter {
-        let f = DateFormatter(); f.locale = AppLanguage.current.locale; f.timeZone = DateParsing.rome
-        f.setLocalizedDateFormatFromTemplate(template); return f
+    /// Formattatori già pronti per lingua e formato: crearne uno a ogni data mostrata (orario di ogni scheda, giorni della
+    /// striscia) rallentava ogni disegno di Lezioni. DateFormatter si può usare da più thread per formattare.
+    private static let fmtLock = NSLock()
+    private static var fmtCache: [String: DateFormatter] = [:]
+
+    private static func formatter(_ pattern: String, template: Bool) -> DateFormatter {
+        let lang = AppLanguage.current
+        let key = "\(lang.rawValue)|\(template ? "t" : "f")|\(pattern)"
+        fmtLock.lock(); defer { fmtLock.unlock() }
+        if let f = fmtCache[key] { return f }
+        let f = DateFormatter(); f.locale = lang.locale; f.timeZone = DateParsing.rome
+        if template { f.setLocalizedDateFormatFromTemplate(pattern) } else { f.dateFormat = pattern }
+        fmtCache[key] = f
+        return f
     }
+    private func fmt(_ template: String) -> DateFormatter { Date.formatter(template, template: true) }
     var itShortDay: String { fmt("EEEdMMM").string(from: self) }
     /// "8" e "DIC" per il riquadro data degli avvisi del centro
     var dayNumber: String { fmt("d").string(from: self) }
@@ -208,13 +231,7 @@ extension Date {
     /// "SAB", "DOM"… per la striscia dei giorni di Lezioni.
     var weekdayShort: String { fmt("EEE").string(from: self).uppercased().replacingOccurrences(of: ".", with: "") }
     var itLongDay: String { fmt("EEEEdMMMM").string(from: self).capitalized }
-    var itTime: String {
-        let f = DateFormatter(); f.locale = AppLanguage.current.locale; f.timeZone = DateParsing.rome
-        f.dateFormat = "HH:mm"; return f.string(from: self)
-    }
+    var itTime: String { Date.formatter("HH:mm", template: false).string(from: self) }
     var itDateTime: String { "\(itShortDay) \(itTime)" }
-    var itFull: String {
-        let f = DateFormatter(); f.locale = AppLanguage.current.locale; f.timeZone = DateParsing.rome
-        f.dateFormat = "EEE d MMM HH:mm:ss"; return f.string(from: self)
-    }
+    var itFull: String { Date.formatter("EEE d MMM HH:mm:ss", template: false).string(from: self) }
 }
