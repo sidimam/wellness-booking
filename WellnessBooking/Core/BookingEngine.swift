@@ -489,7 +489,8 @@ final class BookingEngine: ObservableObject {
                                   maxBookings: settings.maxActiveBookings, updated: Date(),
                                   entries: items.filter { $0.start > Date().addingTimeInterval(-3600) }.prefix(20).map {
                                       .init(id: $0.id, name: $0.name, start: $0.start, end: $0.end, state: $0.stateLabel,
-                                            kind: snapshotKind($0.state), fireAt: $0.fireAt(settings: settings),
+                                            kind: $0.absence?.rawValue ?? snapshotKind($0.state), // vacation | suspension al posto di closed
+                                            fireAt: $0.fireAt(settings: settings),
                                             places: $0.availablePlaces, maxPlaces: $0.maxParticipants)
                                   },
                                   server: isServerMode ? true : nil, serverOnline: isServerMode ? serverOnline : nil)

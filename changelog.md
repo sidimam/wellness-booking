@@ -5,8 +5,16 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-16
-- **Vacanze e sospensioni dell'abbonamento** (commit solo locale, non pubblicato; uscirebbe con la build 38 e richiede il
-  gateway 0.2.26). Simone: «fai in modo che nel gateway io possa inserire una sorta di calendario, ma anche nell'app, di
+- **Watch e widget: vacanza e sospensione col loro colore** (uscita con la build 38). Nella prova di non regressione il
+  Watch mostrava «In vacanza» in grigio (il colore lo sceglie dal testo dello stato, che conosceva solo «Centro chiuso»), e il
+  widget avrebbe mostrato la porta viola del centro chiuso. Ora il Watch usa il blu per «In vacanza» e l'arancione per
+  «Abbonamento sospeso»; lo snapshot del widget ha `kind` = `vacation` o `suspension` al posto di `closed`, con aereo blu e
+  pausa arancione. File: `Watch/WatchApp.swift`, `Widget/WellnessWidget.swift`, `Shared/SharedSnapshot.swift`,
+  `WellnessBooking/Core/BookingEngine.swift`. Prova: build Debug 38, Watch Series 12 46 mm con l'app Watch 38 installata
+  direttamente, ↻ → «Aggiornato 10:58», le due Group Reformer di sabato 19 con aereo e «In vacanza» in blu; nello snapshot
+  del gruppo app (`group.com.sdimambro.wellness-booking`) le due lezioni hanno `kind: vacation`, quella del 17 `closed`. Il
+  widget sulla schermata Home non è stato aggiunto nel simulatore.
+- **Vacanze e sospensioni dell'abbonamento** (commit `c795908`, uscito con la build 38; richiede il gateway 0.2.26). Simone: «fai in modo che nel gateway io possa inserire una sorta di calendario, ma anche nell'app, di
   quando sarò in vacanza e di quando ho interrotto l'abbonamento, in modo tale che tu non vai a fare le prenotazioni delle
   classi su TechnoGym» (esempio: abbonamento sospeso dal 23/12 al 4/1).
   - **Altro › Vacanze e sospensioni** (e link «Le mie vacanze e sospensioni» in fondo a Centro): elenco dei periodi con data

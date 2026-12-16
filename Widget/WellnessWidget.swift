@@ -179,6 +179,8 @@ struct WellnessWidgetView: View {
         case "failed": return "exclamationmark.triangle.fill"
         case "expired": return "xmark.circle"
         case "closed": return "door.left.hand.closed"
+        case "vacation": return "airplane"          // vacanza (gateway 0.2.26)
+        case "suspension": return "pause.circle"    // abbonamento sospeso
         default: return "clock"
         }
     }
@@ -189,6 +191,8 @@ struct WellnessWidgetView: View {
         case "bursting": return .blue
         case "failed", "expired": return .red
         case "closed": return .purple
+        case "vacation": return .blue
+        case "suspension": return .orange
         default: return .secondary
         }
     }

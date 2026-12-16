@@ -8,7 +8,7 @@ struct SharedSnapshot: Codable {
         var start: Date
         var end: Date
         var state: String       // etichetta localizzata
-        var kind: String        // pending | bursting | watching | waitingList | booked | failed | expired
+        var kind: String        // pending | bursting | watching | waitingList | booked | failed | expired | closed | vacation | suspension
         var fireAt: Date?
         var places: Int?
         var maxPlaces: Int?

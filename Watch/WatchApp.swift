@@ -139,6 +139,8 @@ struct WatchRootView: View {
         case "Prenotazione in corso": return .blue
         case "Errore", "Scaduta": return .red
         case "Centro chiuso": return .purple
+        case "In vacanza": return .blue
+        case "Abbonamento sospeso": return .orange
         default: return .secondary
         }
     }
