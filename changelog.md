@@ -5,7 +5,15 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-16
-- **Campanella col bordino bianco, più visibile** (uscirà con la build 40). Simone: «L'icona verde, ma come anche quella
+- **1.3.0 (40) su TestFlight** (pubblicata senza chiedere, regola del 16/12): campanella col bordino bianco (codice nel commit
+  `f3c43ee`, voce qui sotto), insieme al gateway 0.2.28 in produzione. Build 40 in `project.yml` (`xcodegen generate`),
+  caricata alle 12:33 con `scripts/release.sh` («ARCHIVE SUCCEEDED», «Upload succeeded», «EXPORT SUCCEEDED»), elaborata
+  da Apple (VALID, scade il 16/3/2027), nel gruppo interno «Famiglia» (IN_BETA_TESTING), note di test in italiano e
+  inglese. Entitlement dell'app esportata (log di distribuzione di Xcode): `aps-environment` = production. README
+  «Novità 1.3 (build 40)», wiki Changelog e Features. Prove: quelle della voce qui sotto, più l'app Watch 40 installata
+  direttamente sull'Apple Watch Series 12 e avviata («Gateway di casa attivo», lezioni; sul Watch non c'è campanella).
+  Non verificato: il widget sulla schermata Home, iOS 17, un iPhone vero.
+- **Campanella col bordino bianco, più visibile** (commit `f3c43ee`, uscito con la build 40). Simone: «L'icona verde, ma come anche quella
   arancione sullo sfondo celestino non ha un buon contrasto, quindi cerca di rendere l'icona più visibile, magari fagli un
   bordino bianco… sia sulla parte web app… sia sull'applicazione dell'iPhone». Il pulsante nella barra di iOS 26 deve
   restare un solo `Text`, e un SF Symbol dentro un `Text` ha un colore solo: la campanella ora è un'immagine disegnata da
