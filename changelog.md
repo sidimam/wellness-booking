@@ -5,6 +5,18 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-16
+- **Campanella col bordino bianco, più visibile** (uscirà con la build 40). Simone: «L'icona verde, ma come anche quella
+  arancione sullo sfondo celestino non ha un buon contrasto, quindi cerca di rendere l'icona più visibile, magari fagli un
+  bordino bianco… sia sulla parte web app… sia sull'applicazione dell'iPhone». Il pulsante nella barra di iOS 26 deve
+  restare un solo `Text`, e un SF Symbol dentro un `Text` ha un colore solo: la campanella ora è un'immagine disegnata da
+  `BellIcon` (`bell.fill` stampato in bianco tutto attorno per il bordo, ombra nera al 45% per staccarlo dal vetro, poi il
+  simbolo colorato sopra), dimensione dal testo `.body` (segue la dimensione del testo di sistema), tenuta in memoria per
+  livello e dimensione, abbassata sulla linea del testo come il simbolo. Colori fissi come la web UI 0.2.28: verde
+  `#1A9E45`, arancione `#F57C00` (più scuri di quelli di sistema), rosso `#FF3B30`. File: `WellnessBooking/Views/Shared.swift`.
+  Prova: build Debug 40, iPhone 18 Pro Max iOS 27.2 contro `scripts/mockui.py` (porta 8599, `-mockGateway`): rossa con
+  «1» → Registro → «Fine» → verde; con il mock in modalità avviso (`wellness-mockui-warn`, installazione nuova) arancione
+  con «1», anche in tema scuro; bordo nitido e allineato al numero (ritagli dallo screenshot a piena risoluzione). iPad Pro
+  13: arancione con «1» nella barra. Screenshot in `/private/tmp/claude-501/s/937800066819/scratchpad/shots-b40/`.
 - **1.3.0 (39) su TestFlight** (Simone: «alla fine ricordati di pubblicare senza chiedermelo»): campanella verde quando è tutto
   a posto (codice nel commit `c7a3235`, voce qui sotto), insieme al gateway 0.2.27 in produzione. Build 39 in `project.yml`
   (`xcodegen generate`), caricata alle 11:50 con `scripts/release.sh` («ARCHIVE SUCCEEDED», «Upload succeeded», «EXPORT

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Miniatura della lezione (immagine mywellness).
 struct ClassThumb: View {
@@ -92,9 +93,16 @@ struct BellState: Equatable {
     var count: Int
     var latest: String?
 
-    var color: Color {
-        switch level { case .info: .green; case .warn: .orange; case .error: .red }
+    /// Riempimento dell'icona. Dal 16/12/2026 (build 40) verde e arancione più scuri di quelli di sistema, che sul vetro
+    /// celeste della barra si leggevano poco; gli stessi valori della web UI del gateway (0.2.28).
+    var uiColor: UIColor {
+        switch level {
+        case .info: UIColor(red: 0x1A / 255, green: 0x9E / 255, blue: 0x45 / 255, alpha: 1)
+        case .warn: UIColor(red: 0xF5 / 255, green: 0x7C / 255, blue: 0x00 / 255, alpha: 1)
+        case .error: UIColor(red: 0xFF / 255, green: 0x3B / 255, blue: 0x30 / 255, alpha: 1)
+        }
     }
+    var color: Color { Color(uiColor: uiColor) }
     var label: String {
         switch level {
         case .info: String(localized: "Nessun avviso né errore")
@@ -110,7 +118,9 @@ struct BellState: Equatable {
 /// riporta al verde. Con un gateway più vecchio della 0.2.24 non compare. Dal 14/12/2026 senza capsula colorata
 /// («il colore della campanello (lo sfondo) è bruttissimo. rendilo uniforme con lo sfondo. solo il colore dell'icona
 /// campanella cambia»): lo sfondo è quello della barra, cambia colore solo l'icona; il numero ha il colore degli altri
-/// pulsanti. Dal 16/12/2026 verde quando è tutto a posto, come nella web UI (Simone: «Sì, anche nell'app»).
+/// pulsanti. Dal 16/12/2026 verde quando è tutto a posto, come nella web UI (Simone: «Sì, anche nell'app»). Dalla build 40
+/// col bordino bianco e un filo d'ombra (Simone: «sullo sfondo celestino non ha un buon contrasto… fagli un bordino
+/// bianco»): vedi `BellIcon`.
 struct StatusBell: View {
     @EnvironmentObject var engine: BookingEngine
     @State private var showLog = false
@@ -119,7 +129,8 @@ struct StatusBell: View {
         if let b = engine.bell {
             Button { showLog = true } label: {
                 // Un solo Text con l'immagine dentro: nella barra di iOS 26 un HStack mostrava solo l'icona.
-                let icon = Text(Image(systemName: "bell.fill")).foregroundStyle(b.color)
+                let art = BellIcon.make(b.level, color: b.uiColor)
+                let icon = Text(Image(uiImage: art.image).renderingMode(.original)).baselineOffset(-art.descent)
                 (b.count > 0 ? Text("\(icon) \(Text(verbatim: "\(b.count)"))") : icon)
                 .monospacedDigit()
                 .fixedSize()
@@ -140,5 +151,45 @@ struct StatusBell: View {
                 .environmentObject(engine)
             }
         }
+    }
+}
+
+/// Icona della campanella piena col bordino bianco e un filo d'ombra, disegnata come immagine con i suoi colori: un SF
+/// Symbol dentro un Text ha un colore solo, e il pulsante nella barra deve restare un solo Text. Il bordo si ottiene
+/// stampando il simbolo bianco attorno al centro; l'ombra lo stacca dal vetro chiaro. Dimensione dal testo `.body`
+/// (segue la dimensione del testo di sistema), immagini tenute in memoria per livello e dimensione.
+@MainActor
+enum BellIcon {
+    struct Art { let image: UIImage; let descent: CGFloat }
+    private static var cache: [String: Art] = [:]
+
+    static func make(_ level: BellState.Level, color: UIColor) -> Art {
+        let pt = UIFontMetrics(forTextStyle: .body).scaledValue(for: 17)
+        let key = "\(level.rawValue)-\(Int(pt * 10))"
+        if let art = cache[key] { return art }
+        let cfg = UIImage.SymbolConfiguration(pointSize: pt, weight: .semibold)
+        guard let base = UIImage(systemName: "bell.fill", withConfiguration: cfg) else {
+            return Art(image: UIImage(), descent: 0)
+        }
+        let line = max(1.6, pt / 9)     // spessore del bordo bianco
+        let pad = line + 1.5            // margine per bordo e ombra
+        let size = CGSize(width: base.size.width + 2 * pad, height: base.size.height + 2 * pad)
+        let white = base.withTintColor(.white, renderingMode: .alwaysOriginal)
+        let outline = UIGraphicsImageRenderer(size: size).image { _ in
+            for i in 0..<24 {
+                let a = Double(i) * .pi / 12
+                white.draw(at: CGPoint(x: pad + cos(a) * line, y: pad + sin(a) * line))
+            }
+        }
+        let image = UIGraphicsImageRenderer(size: size).image { ctx in
+            ctx.cgContext.setShadow(offset: .zero, blur: 1.5, color: UIColor.black.withAlphaComponent(0.45).cgColor)
+            outline.draw(at: .zero)
+            ctx.cgContext.setShadow(offset: .zero, blur: 0, color: nil)
+            base.withTintColor(color, renderingMode: .alwaysOriginal).draw(at: CGPoint(x: pad, y: pad))
+        }.withRenderingMode(.alwaysOriginal)
+        // Il simbolo scende sotto la linea del testo: l'immagine va abbassata dello stesso tratto più il margine.
+        let art = Art(image: image, descent: pad + (base.baselineOffsetFromBottom ?? 0))
+        cache[key] = art
+        return art
     }
 }
