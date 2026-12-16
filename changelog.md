@@ -5,6 +5,13 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-16
+- **Campanella verde quando è tutto a posto** (commit solo locale, non pubblicato; uscirebbe con la build 39). Come nella
+  web UI del gateway (commit `b78e83f`, dove Simone ha chiesto l'icona «verde quando è tutto a posto, arancio quando c'è un
+  alert, rosso quando c'è un errore»), poi per l'app: «Sì, anche nell'app». `BellState.color` per `info` da blu a verde;
+  arancione e rosso invariati, sfondo e numero come prima. File: `WellnessBooking/Views/Shared.swift`.
+  Prova: build Debug, iPhone 18 Pro Max iOS 27.2 contro `scripts/mockui.py` del gateway (porta 8599, `-mockGateway`):
+  Lezioni con la campanella rossa e «1»; tocco → «Registro del gateway»; «Fine» → campanella verde senza numero, leggibile
+  sul vetro della barra. Screenshot in `/private/tmp/claude-501/s/937800066819/scratchpad/shots/bell/`.
 - **1.3.0 (38) su TestFlight** (Simone: «Sì, pubblica»): vacanze e sospensioni dell'abbonamento (codice nei commit `c795908`
   e `8f2123f`, voci qui sotto), insieme al gateway 0.2.26 in produzione. Build 38 in `project.yml`, caricata alle 11:00 con
   `scripts/release.sh` («Upload succeeded», «EXPORT SUCCEEDED»), elaborata da Apple (VALID, scade il 16/3/2027), nel gruppo

@@ -93,7 +93,7 @@ struct BellState: Equatable {
     var latest: String?
 
     var color: Color {
-        switch level { case .info: .blue; case .warn: .orange; case .error: .red }
+        switch level { case .info: .green; case .warn: .orange; case .error: .red }
     }
     var label: String {
         switch level {
@@ -105,12 +105,12 @@ struct BellState: Equatable {
 }
 
 /// Campanella dello stato del registro in alto nelle quattro schede (Simone, 7/12/2026: «in alto vicino a Registro
-/// aggiungi la campanella dello status (info,alert,error) e relativi colori in gateway e app»): blu = info, arancione =
+/// aggiungi la campanella dello status (info,alert,error) e relativi colori in gateway e app»): verde = info (blu fino al 16/12/2026), arancione =
 /// avvisi, rosso = errori, con il numero, come nella web UI. Apre il Registro (del gateway o dell'app); aprirlo la
-/// riporta al blu. Con un gateway più vecchio della 0.2.24 non compare. Dal 14/12/2026 senza capsula colorata
+/// riporta al verde. Con un gateway più vecchio della 0.2.24 non compare. Dal 14/12/2026 senza capsula colorata
 /// («il colore della campanello (lo sfondo) è bruttissimo. rendilo uniforme con lo sfondo. solo il colore dell'icona
 /// campanella cambia»): lo sfondo è quello della barra, cambia colore solo l'icona; il numero ha il colore degli altri
-/// pulsanti.
+/// pulsanti. Dal 16/12/2026 verde quando è tutto a posto, come nella web UI (Simone: «Sì, anche nell'app»).
 struct StatusBell: View {
     @EnvironmentObject var engine: BookingEngine
     @State private var showLog = false
