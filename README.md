@@ -4,7 +4,16 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 37, 14 dicembre 2026)
+## Novità 1.3 (build 38, 16 dicembre 2026)
+
+- **Vacanze e sospensioni dell'abbonamento** (gateway 0.2.26). Altro › Vacanze e sospensioni (o il link in fondo a Centro):
+  segni i giorni in cui sei in vacanza o hai sospeso l'abbonamento (un giorno o un periodo, una nota, per chi), e in quei
+  giorni il gateway non prenota le tue lezioni; le lezioni seguite restano ferme e ripartono da sole quando togli il
+  periodo. Lezioni, dettaglio, Prenotazioni, Watch e widget mostrano «In vacanza» (blu) o «Abbonamento sospeso»
+  (arancione) invece di «Centro chiuso». Le lezioni già prenotate nel periodo non vengono disdette da sole: la pagina le
+  elenca con «Disdici».
+
+Dalla build 37 (14 dicembre 2026):
 
 - **Lezioni senza scatti quando compaiono i filtri.** Mentre la barra scende si ridisegna solo lei, non tutta la pagina;
   date, giorni e orari sono tenuti in memoria invece di essere ricalcolati a ogni disegno. Con un calendario pieno
@@ -118,6 +127,8 @@ Dalla build 28:
   impostati) e si attiva la prenotazione automatica singola o settimanale. PRENOTA sulla scheda fa lo stesso senza aprirla;
   Seleziona serve per aggiungerne più di una.
 - **Centro** (con il gateway ≥ 0.2.16): chiusure del club e festività nazionali; in quei giorni il gateway non prenota.
+- **Vacanze e sospensioni** (con il gateway ≥ 0.2.26): periodi per profilo in cui il gateway non prenota; le lezioni già
+  prenotate restano e si disdicono dalla stessa pagina.
 - **Limite prenotazioni attive**: default 5 (regola del centro, modificabile in Altro → Centro). Il conteggio include le
   prenotazioni fatte direttamente su mywellness (`isParticipant` dal calendario letto con il login).
 - **Account**: login con le credenziali mywellness (Keychain). Centro configurabile tramite URL del widget.

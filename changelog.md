@@ -5,6 +5,22 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-16
+- **1.3.0 (38) su TestFlight** (Simone: «Sì, pubblica»): vacanze e sospensioni dell'abbonamento (codice nei commit `c795908`
+  e `8f2123f`, voci qui sotto), insieme al gateway 0.2.26 in produzione. Build 38 in `project.yml`, caricata alle 11:00 con
+  `scripts/release.sh` («Upload succeeded», «EXPORT SUCCEEDED»), elaborata da Apple (VALID, scade il 16/3/2027), nel gruppo
+  interno «Famiglia» (IN_BETA_TESTING), note di test in italiano e inglese. README «Novità 1.3 (build 38)» e funzione
+  nell'elenco, wiki Features e Changelog, manuale del kit (MD, DOCX, PDF).
+  Prova di non regressione (simulatori iOS/watchOS 27.2, build Debug 38 contro `scripts/mockui.py` del gateway sulla porta
+  8599, avviata con `-mockGateway`): iPhone 18 Pro Max da installazione nuova — walkthrough fino a «Server di casa» con le
+  righe di Cloudflare, «Salta» → Lezioni con la campanella rossa e «1», sabato 19 col banner «In vacanza · Montagna»,
+  Prenotazioni con «Lezioni ferme» (centro chiuso viola e vacanza blu), Altro › Vacanze e sospensioni, «+» con
+  «Abbonamento sospeso» e la nota incollata («Vacanze di Natale») → avviso «Lezioni già prenotate» → riquadro arancione;
+  scorrimento a sinistra › «Togli» con conferma. iPad Pro 13 da installazione nuova (app in finestra) — Lezioni del 19 con
+  banner e lezioni «In vacanza», Centro con «Le mie vacanze e sospensioni», pagina dei periodi. Apple Watch Series 12 46 mm
+  — app Watch 38 installata direttamente, ↻ → «Aggiornato 10:58», le lezioni del 19 con aereo e «In vacanza» in blu (dopo la
+  correzione nella voce qui sotto). Screenshot in `/private/tmp/claude-501/s/937800066819/scratchpad/shots/b38/`.
+  Non verificato: `aps-environment` nel log dell'export (la cartella della cache di build non è rimasta: l'export usa lo
+  stesso profilo «iOS Team Store» delle build 36 e 37), il widget sulla schermata Home, iOS 17, un iPhone vero.
 - **Watch e widget: vacanza e sospensione col loro colore** (uscita con la build 38). Nella prova di non regressione il
   Watch mostrava «In vacanza» in grigio (il colore lo sceglie dal testo dello stato, che conosceva solo «Centro chiuso»), e il
   widget avrebbe mostrato la porta viola del centro chiuso. Ora il Watch usa il blu per «In vacanza» e l'arancione per
