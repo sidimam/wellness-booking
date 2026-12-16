@@ -16,6 +16,21 @@ struct WatchListView: View {
         return engine.items.contains { $0.classId == e.id && $0.partitionDate == e.partitionDate && $0.profileId == pid }
     }
     private var done: [WatchItem] { engine.items.filter { $0.state.isTerminal } }
+    /// Titolo e nota delle lezioni ferme: centro chiuso, vacanza o abbonamento sospeso (o un misto).
+    private var closedKinds: Set<String> { Set(closedItems.map { $0.absence?.rawValue ?? "closed" }) }
+    private var closedTitle: String {
+        guard closedKinds.count == 1, let k = closedKinds.first else { return String(localized: "Lezioni ferme") }
+        return AbsenceKind(rawValue: k)?.title ?? String(localized: "Centro chiuso")
+    }
+    private var closedNote: String {
+        if closedKinds == ["closed"] {
+            return String(localized: "In questi giorni il centro è chiuso: il gateway non prova a prenotare. Se la chiusura viene tolta, la lezione torna in attesa da sola.")
+        }
+        if !closedKinds.contains("closed") {
+            return String(localized: "Sei in vacanza o hai l'abbonamento sospeso: il gateway non prova a prenotare. Finito o tolto il periodo (Altro → Vacanze e sospensioni), la lezione torna in attesa da sola.")
+        }
+        return String(localized: "In questi giorni il centro è chiuso o sei in vacanza o con l'abbonamento sospeso: il gateway non prova a prenotare. Finito o tolto il periodo, la lezione torna in attesa da sola.")
+    }
 
     var body: some View {
         List {
@@ -62,9 +77,8 @@ struct WatchListView: View {
             if !closedItems.isEmpty {
                 Section {
                     ForEach(closedItems) { item in row(item) }
-                    Text("In questi giorni il centro è chiuso: il gateway non prova a prenotare. Se la chiusura viene tolta, la lezione torna in attesa da sola.")
-                        .noteRow()
-                } header: { sectionTitle("Centro chiuso") }
+                    Text(closedNote).noteRow()
+                } header: { sectionTitle(LocalizedStringKey(closedTitle)) }
             }
             if !done.isEmpty { Section { ForEach(done) { item in row(item) } } header: { sectionTitle("Concluse") } }
         }
@@ -195,12 +209,12 @@ struct WatchItemRow: View {
                 if case .failed(let m) = item.state {
                     Text(m).font(.caption).foregroundStyle(.red)
                 } else if !item.lastMessage.isEmpty {
-                    Text(item.lastMessage).font(.caption).foregroundStyle(item.state == .closed ? Color.purple : Color.secondary)
+                    Text(item.lastMessage).font(.caption).foregroundStyle(item.state == .closed ? (item.absence?.tint ?? Color.purple) : Color.secondary)
                 }
                 if let c = item.lastCheck, item.state == .watching || item.state == .waitingList || item.state == .bursting {
                     Text("Ultimo controllo \(c.itTime) · tentativi \(item.attempts)").font(.caption2).foregroundStyle(.tertiary)
                 }
-                StateChip(state: item.state).padding(.top, 2)
+                StateChip(state: item.state, absence: item.absence).padding(.top, 2)
             }
             Spacer(minLength: 0)
         }

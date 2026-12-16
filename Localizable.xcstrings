@@ -14811,6 +14811,874 @@
           }
         }
       }
+    },
+    "%lld giorni": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours"
+          }
+        }
+      }
+    },
+    "1 giorno": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 day"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jour"
+          }
+        }
+      }
+    },
+    "Abbonamento sospeso": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitgliedschaft pausiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membership paused"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abono suspendido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnement suspendu"
+          }
+        }
+      }
+    },
+    "Aggiungi periodo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitraum hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add period"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir periodo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une période"
+          }
+        }
+      }
+    },
+    "Collega il gateway di casa (Altro → Server) per inserire vacanze e sospensioni dell'abbonamento.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde das Heim-Gateway (Mehr → Server), um Urlaub und Pausen der Mitgliedschaft einzutragen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect the home gateway (More → Server) to add holidays and membership suspensions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta el gateway de casa (Más → Servidor) para añadir vacaciones y suspensiones del abono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecte le gateway de la maison (Plus → Serveur) pour ajouter des vacances et des suspensions d'abonnement."
+          }
+        }
+      }
+    },
+    "Con l'abbonamento sospeso il gateway non prenota le lezioni di questi giorni. Le lezioni già prenotate restano: disdicile se non ci vai.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei pausierter Mitgliedschaft bucht das Gateway an diesen Tagen keine Kurse. Bereits gebuchte Kurse bleiben: Storniere sie, wenn du nicht hingehst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the membership paused the gateway does not book classes on these days. Classes already booked stay: cancel them if you will not go."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con el abono suspendido el gateway no reserva clases en estos días. Las clases ya reservadas se mantienen: anúlalas si no vas a ir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec l'abonnement suspendu, le gateway ne réserve pas de cours ces jours-là. Les cours déjà réservés restent : annule-les si tu n'y vas pas."
+          }
+        }
+      }
+    },
+    "Disdetta non riuscita": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stornierung fehlgeschlagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancellation failed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulación fallida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulation échouée"
+          }
+        }
+      }
+    },
+    "Già prenotate in questo periodo: il gateway non le disdice da solo.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In diesem Zeitraum schon gebucht: Das Gateway storniert sie nicht von selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already booked in this period: the gateway does not cancel them by itself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya reservadas en este periodo: el gateway no las anula solo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjà réservés pendant cette période : le gateway ne les annule pas tout seul."
+          }
+        }
+      }
+    },
+    "In programma": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geplant"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheduled"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previstos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévus"
+          }
+        }
+      }
+    },
+    "In questi giorni il centro è chiuso o sei in vacanza o con l'abbonamento sospeso: il gateway non prova a prenotare. Finito o tolto il periodo, la lezione torna in attesa da sola.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An diesen Tagen ist das Studio geschlossen oder du bist im Urlaub oder deine Mitgliedschaft pausiert: Das Gateway versucht nicht zu buchen. Endet der Zeitraum oder wird er entfernt, wartet der Kurs wieder von selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On these days the club is closed or you are on holiday or your membership is paused: the gateway does not try to book. Once the period ends or is removed, the class goes back to waiting by itself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estos días el centro está cerrado o estás de vacaciones o con el abono suspendido: el gateway no intenta reservar. Cuando el periodo termina o se quita, la clase vuelve sola a la espera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces jours-là le club est fermé ou tu es en vacances ou ton abonnement est suspendu : le gateway n'essaie pas de réserver. Une fois la période finie ou retirée, le cours revient seul en attente."
+          }
+        }
+      }
+    },
+    "In questo periodo c'è 1 lezione già prenotata: il gateway non la disdice da solo. La trovi sotto il periodo, con Disdici.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In diesem Zeitraum ist 1 Kurs schon gebucht: Das Gateway storniert ihn nicht von selbst. Du findest ihn unter dem Zeitraum, mit Stornieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is 1 class already booked in this period: the gateway does not cancel it by itself. You will find it under the period, with Cancel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En este periodo hay 1 clase ya reservada: el gateway no la anula solo. La encontrarás bajo el periodo, con Anular."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il y a 1 cours déjà réservé pendant cette période : le gateway ne l'annule pas tout seul. Tu le trouves sous la période, avec Annuler."
+          }
+        }
+      }
+    },
+    "In questo periodo ci sono %lld lezioni già prenotate: il gateway non le disdice da solo. Le trovi sotto il periodo, con Disdici.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In diesem Zeitraum sind %lld Kurse schon gebucht: Das Gateway storniert sie nicht von selbst. Du findest sie unter dem Zeitraum, mit Stornieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are %lld classes already booked in this period: the gateway does not cancel them by itself. You will find them under the period, with Cancel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En este periodo hay %lld clases ya reservadas: el gateway no las anula solo. Las encontrarás bajo el periodo, con Anular."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il y a %lld cours déjà réservés pendant cette période : le gateway ne les annule pas tout seul. Tu les trouves sous la période, avec Annuler."
+          }
+        }
+      }
+    },
+    "In vacanza": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Urlaub"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On holiday"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De vacaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En vacances"
+          }
+        }
+      }
+    },
+    "In vacanza il gateway non prenota le lezioni di questi giorni. Le lezioni già prenotate restano: disdicile se non ci vai.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Urlaub bucht das Gateway an diesen Tagen keine Kurse. Bereits gebuchte Kurse bleiben: Storniere sie, wenn du nicht hingehst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you are on holiday the gateway does not book classes on these days. Classes already booked stay: cancel them if you will not go."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De vacaciones el gateway no reserva clases en estos días. Las clases ya reservadas se mantienen: anúlalas si no vas a ir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En vacances, le gateway ne réserve pas de cours ces jours-là. Les cours déjà réservés restent : annule-les si tu n'y vas pas."
+          }
+        }
+      }
+    },
+    "Le mie vacanze e sospensioni": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein Urlaub und meine Pausen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My holidays and suspensions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis vacaciones y suspensiones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mes vacances et suspensions"
+          }
+        }
+      }
+    },
+    "Lezioni ferme": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angehaltene Kurse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classes on hold"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clases en pausa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours en pause"
+          }
+        }
+      }
+    },
+    "Lezioni già prenotate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits gebuchte Kurse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classes already booked"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clases ya reservadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cours déjà réservés"
+          }
+        }
+      }
+    },
+    "Modifica periodo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitraum bearbeiten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit period"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar periodo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier la période"
+          }
+        }
+      }
+    },
+    "Nessun periodo in programma.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Zeiträume geplant."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No periods scheduled."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún periodo previsto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune période prévue."
+          }
+        }
+      }
+    },
+    "Nota": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notiz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "Per chi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für wen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For whom"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para quién"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour qui"
+          }
+        }
+      }
+    },
+    "Quando sei in vacanza o hai sospeso l'abbonamento il gateway non prenota le tue lezioni: restano ferme e ripartono da sole quando il periodo finisce o lo togli.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während du im Urlaub bist oder die Mitgliedschaft pausiert, bucht das Gateway deine Kurse nicht: Sie bleiben angehalten und laufen von selbst weiter, wenn der Zeitraum endet oder du ihn entfernst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you are on holiday or your membership is paused the gateway does not book your classes: they stay on hold and resume by themselves when the period ends or you remove it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mientras estás de vacaciones o con el abono suspendido el gateway no reserva tus clases: quedan en pausa y se reanudan solas cuando termina el periodo o lo quitas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendant tes vacances ou si ton abonnement est suspendu, le gateway ne réserve pas tes cours : ils restent en pause et reprennent seuls à la fin de la période ou quand tu la retires."
+          }
+        }
+      }
+    },
+    "Sei in vacanza o hai l'abbonamento sospeso: il gateway non prova a prenotare. Finito o tolto il periodo (Altro → Vacanze e sospensioni), la lezione torna in attesa da sola.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist im Urlaub oder deine Mitgliedschaft pausiert: Das Gateway versucht nicht zu buchen. Endet der Zeitraum oder wird er entfernt (Mehr → Urlaub und Pausen), wartet der Kurs wieder von selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are on holiday or your membership is paused: the gateway does not try to book. Once the period ends or is removed (More → Holidays and suspensions), the class goes back to waiting by itself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás de vacaciones o con el abono suspendido: el gateway no intenta reservar. Cuando el periodo termina o se quita (Más → Vacaciones y suspensiones), la clase vuelve sola a la espera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu es en vacances ou ton abonnement est suspendu : le gateway n'essaie pas de réserver. Une fois la période finie ou retirée (Plus → Vacances et suspensions), le cours revient seul en attente."
+          }
+        }
+      }
+    },
+    "Serve il gateway 0.2.26 o successivo.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benötigt Gateway 0.2.26 oder neuer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requires gateway 0.2.26 or later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Necesita el gateway 0.2.26 o posterior."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nécessite le gateway 0.2.26 ou ultérieur."
+          }
+        }
+      }
+    },
+    "Tipo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        }
+      }
+    },
+    "Tocca un periodo per modificarlo, scorri a sinistra per toglierlo. Con + ne aggiungi un altro.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf einen Zeitraum, um ihn zu bearbeiten, wische nach links, um ihn zu entfernen. Mit + fügst du einen weiteren hinzu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a period to edit it, swipe left to remove it. Use + to add another."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca un periodo para editarlo, desliza a la izquierda para quitarlo. Con + añades otro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche une période pour la modifier, balaie vers la gauche pour la retirer. Avec + tu en ajoutes une autre."
+          }
+        }
+      }
+    },
+    "Togli il periodo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitraum entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove period"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar periodo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer la période"
+          }
+        }
+      }
+    },
+    "Togliere il periodo?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitraum entfernen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the period?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quitar el periodo?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer la période ?"
+          }
+        }
+      }
+    },
+    "Vacanze e sospensioni": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urlaub und Pausen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Holidays and suspensions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vacaciones y suspensiones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vacances et suspensions"
+          }
+        }
+      }
+    },
+    "es. Vacanze di Natale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "z. B. Weihnachtsurlaub"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Christmas holidays"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "p. ej. Vacaciones de Navidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ex. Vacances de Noël"
+          }
+        }
+      }
+    },
+    "Modifica": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bearbeiten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

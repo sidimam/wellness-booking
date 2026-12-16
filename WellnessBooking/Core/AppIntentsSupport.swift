@@ -44,7 +44,7 @@ struct BookingStatusIntent: AppIntent {
         let active = e.items.filter { !$0.state.isTerminal && $0.start > Date() }
         let booked = e.items.filter { $0.state == .booked && $0.start > Date() }
         if active.isEmpty && booked.isEmpty { return .result(dialog: "Nessuna lezione seguita.") }
-        let lines = (booked + active).sorted { $0.start < $1.start }.prefix(5).map { "\($0.name) \($0.start.itDateTime): \($0.state.label)" }
+        let lines = (booked + active).sorted { $0.start < $1.start }.prefix(5).map { "\($0.name) \($0.start.itDateTime): \($0.stateLabel)" }
         return .result(dialog: IntentDialog(stringLiteral: lines.joined(separator: ". ")))
     }
 }

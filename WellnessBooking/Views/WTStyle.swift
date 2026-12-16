@@ -81,16 +81,28 @@ struct InfoChip: View {
     }
 }
 
-/// Chip colorato con lo stato della lezione seguita.
+/// Chip colorato con lo stato della lezione seguita (ferma per vacanza o sospensione: il nome del periodo).
 struct StateChip: View {
     let state: WatchState
+    var absence: AbsenceKind? = nil
+    private var tint: Color { absence?.tint ?? state.tint }
     var body: some View {
-        HStack(spacing: 4) { Image(systemName: state.symbol); Text(state.label) }
+        HStack(spacing: 4) { Image(systemName: absence?.symbol ?? state.symbol); Text(absence?.title ?? state.label) }
             .font(.caption2.weight(.bold)).lineLimit(1)
             .padding(.horizontal, 8).padding(.vertical, 4)
-            .foregroundStyle(state.tint)
-            .background(state.tint.opacity(0.16), in: Capsule())
+            .foregroundStyle(tint)
+            .background(tint.opacity(0.16), in: Capsule())
     }
+}
+
+extension AbsenceKind {
+    /// Blu per la vacanza, arancione per l'abbonamento sospeso (come nella web UI del gateway).
+    var tint: Color { self == .vacation ? .blue : .orange }
+}
+
+extension ClosureTag {
+    /// Viola per il centro chiuso, il colore del periodo per le assenze.
+    var tint: Color { absence?.tint ?? .purple }
 }
 
 /// Pulsante a capsula pieno (PRENOTA).

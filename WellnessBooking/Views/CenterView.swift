@@ -68,6 +68,11 @@ struct CenterView: View {
                 Text(engine.closuresCanEdit ? "Le festività nazionali sono chiuse in automatico: scorri a sinistra per segnarne una aperta. Con + aggiungi un'altra chiusura."
                                             : "Le chiusure le cambia l'amministratore del gateway.")
                     .font(.footnote).foregroundStyle(.secondary).padding(.vertical, 8).wtRow()
+                // le assenze personali (vacanze, abbonamento sospeso) stanno accanto alle chiusure del centro
+                NavigationLink { AbsencesView() } label: {
+                    Label("Le mie vacanze e sospensioni", systemImage: "airplane").font(.subheadline.weight(.semibold))
+                }
+                .wtCard(padding: 12).wtRow()
             }
         }
         .listStyle(.plain)

@@ -54,10 +54,35 @@ struct ClassEvent: Codable, Identifiable, Hashable {
     }
 }
 
-/// Riferimento a una chiusura del centro (festività nazionale, chiusura inserita, avviso del centro).
+/// Riferimento a ciò che ferma una lezione: una chiusura del centro (festività nazionale, chiusura inserita, avviso
+/// del centro) o, dal gateway 0.2.26, un periodo di assenza del profilo (kind "vacation" o "suspension").
 struct ClosureTag: Codable, Hashable {
     var id: String
     var note: String?
+    var kind: String? = nil
+
+    var absence: AbsenceKind? { kind.flatMap(AbsenceKind.init(rawValue:)) }
+    /// «Centro chiuso», «In vacanza» o «Abbonamento sospeso».
+    var title: String { absence?.title ?? String(localized: "Centro chiuso") }
+    var symbol: String { absence?.symbol ?? "door.left.hand.closed" }
+}
+
+/// Tipo di periodo di assenza (gateway ≥ 0.2.26): il gateway non prenota le lezioni del profilo in quei giorni.
+enum AbsenceKind: String, Codable, CaseIterable, Identifiable {
+    case vacation, suspension
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .vacation: return String(localized: "In vacanza")
+        case .suspension: return String(localized: "Abbonamento sospeso")
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .vacation: return "airplane"
+        case .suspension: return "pause.circle"
+        }
+    }
 }
 
 struct APIError: Codable, Hashable {

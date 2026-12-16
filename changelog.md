@@ -4,6 +4,35 @@ Una voce per ogni modifica, la più recente in alto, raggruppate per giorno. Ser
 senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, perché, dove, come è stato provato).
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
+## 2026-12-16
+- **Vacanze e sospensioni dell'abbonamento** (commit solo locale, non pubblicato; uscirebbe con la build 38 e richiede il
+  gateway 0.2.26). Simone: «fai in modo che nel gateway io possa inserire una sorta di calendario, ma anche nell'app, di
+  quando sarò in vacanza e di quando ho interrotto l'abbonamento, in modo tale che tu non vai a fare le prenotazioni delle
+  classi su TechnoGym» (esempio: abbonamento sospeso dal 23/12 al 4/1).
+  - **Altro › Vacanze e sospensioni** (e link «Le mie vacanze e sospensioni» in fondo a Centro): elenco dei periodi con data
+    a riquadro (blu vacanza, arancione sospensione), giorni, profili e lezioni ferme; tocco o scorrimento per modificare o
+    togliere; «+» per aggiungerne uno. Nel modulo: tipo (In vacanza / Abbonamento sospeso), «Dal», «Più giorni» e «Al», nota,
+    e «Per chi» quando i profili sono più di uno (tutti accesi di partenza). Se nel periodo ci sono lezioni già prenotate,
+    l'avviso «Lezioni già prenotate» dopo il salvataggio e un riquadro arancione con «Disdici» per ognuna: il gateway non le
+    disdice da solo.
+  - **Lezioni, dettaglio, Prenotazioni.** I giorni di vacanza o sospensione mostrano il banner e lo stato «In vacanza» o
+    «Abbonamento sospeso» (con la nota) invece di «Centro chiuso»; il pallino nella striscia dei giorni prende il colore del
+    motivo. In Prenotazioni la sezione si chiama «Lezioni ferme» quando i motivi sono misti. Widget, Comandi rapidi e Watch
+    mostrano lo stesso stato (`closureKind` dal gateway).
+  - Con un gateway più vecchio (senza `/absences`) la pagina dice che serve aggiornarlo; i campi nuovi sono facoltativi.
+  - File: `Core/Models.swift`, `Core/GatewayClient.swift`, `Core/BookingEngine.swift`, `Core/BookingEngine+Server.swift`,
+    `Core/WatchModels.swift`, `Core/WatchBridge.swift`, `Core/AppIntentsSupport.swift`, `Views/AbsencesView.swift` (nuova),
+    `Views/WTStyle.swift`, `Views/ClassesView.swift`, `Views/ClassFilterBar.swift`, `Views/ClassDetailView.swift`,
+    `Views/WatchListView.swift`, `Views/MoreView.swift`, `Views/CenterView.swift`, `Localizable.xcstrings` (31 testi nuovi
+    con de/en/es/fr, solo aggiunte).
+  - Prova (build Debug, simulatore iPhone 18 Pro Max iOS 27.2, `scripts/mockui.py` del gateway sulla porta 8599, app avviata
+    con `-mockGateway`): Lezioni con il banner blu «In vacanza · Montagna · il gateway non prova a prenotare» e lezioni «In
+    vacanza · Montagna»; Prenotazioni con «Lezioni ferme» e i due tipi; Altro › Vacanze e sospensioni con l'avviso delle
+    lezioni prenotate; «+» → modulo (16–22 dic, «7 giorni», Per chi Daniela/Simone) → Salva → avviso «Lezioni già
+    prenotate… 1 lezione»; «Disdici» con conferma toglie il riquadro; tocco sulla riga → «Modifica periodo» → «Togli il
+    periodo» → tolto; link in Centro. La nota non si è potuta scrivere nel simulatore (la digitazione chiede il permesso di
+    incollare), il resto sì. Non provati: iPad, Watch, iOS 17, un iPhone vero, il gateway vero.
+
 ## 2026-12-14
 - **1.3.0 (37) su TestFlight** (Simone: «Sì, pubblica»): Lezioni senza scatti quando compaiono i filtri (codice nel commit `5551505`, voce qui sotto). Build 37 in `project.yml`, caricata alle 09:39 con `scripts/release.sh` («Upload succeeded»; profilo «iOS Team Store» con `aps-environment` production e `beta-reports-active`), elaborata da Apple (VALID), in test interno, note di test in italiano e inglese. README «Novità 1.3 (build 37)», wiki Features e Changelog, manuale del kit (MD, DOCX, PDF).
   Prova di non regressione (simulatori iOS/watchOS 27.2, build Debug 37 contro `scripts/mockui.py` del gateway sulla porta 8599, avviata con `-mockGateway`): iPhone 18 Pro Max da installazione nuova — permesso notifiche, walkthrough fino a «Server di casa» con le righe di Cloudflare, «Salta» → Lezioni con la campanella rossa e «1»; dettaglio di PILATES («Lunedì 14 Dicembre · 09:00–09:50», «Aggiornato lun 14 dic 08:00»), Prenotazioni («Giovedì 17 Dicembre · 17:00–18:00», «Prenoto lun 14 dic alle 19:00 e alle 21:00»), Centro (riquadri DIC 15 / GEN 1, giorni della settimana giusti anche nel 2027), Altro. Le date contano perché i formattatori ora sono in memoria. Apple Watch Series 12 46 mm — app Watch 37 installata direttamente: «Gateway di casa attivo», «Aggiornato 9:37» all'ora della prova. iPad Pro 13 provato nella voce qui sotto con lo stesso codice (barra che si nasconde e riappare). Screenshot in `/private/tmp/claude-501/s/937800066819/scratchpad/shots/b37/`.

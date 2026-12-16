@@ -133,6 +133,13 @@ struct WatchItem: Codable, Identifiable, Equatable {
     var lastCheck: Date?
     var attempts: Int = 0
     var createdAt: Date = Date()
+    /// "vacation" | "suspension": lezione ferma per un periodo di assenza del profilo (gateway ≥ 0.2.26).
+    var closureKind: String? = nil
+
+    /// Una lezione ferma per vacanza o abbonamento sospeso si chiama così, non «Centro chiuso».
+    var absence: AbsenceKind? { state == .closed ? closureKind.flatMap(AbsenceKind.init(rawValue:)) : nil }
+    var stateLabel: String { absence?.title ?? state.label }
+    var stateSymbol: String { absence?.symbol ?? state.symbol }
 
     init(event e: ClassEvent, recurring: Bool) {
         id = e.key; classId = e.id; partitionDate = e.partitionDate; name = e.name
@@ -149,6 +156,7 @@ struct WatchItem: Codable, Identifiable, Equatable {
         serverOpensOn = g.serverOpensOn; serverFireAt = g.fireAt; serverFireTimes = g.fireTimes ?? []; serverRound = g.round ?? 0
         maxParticipants = g.maxParticipants; availablePlaces = g.availablePlaces
         recurring = g.recurring; lastMessage = g.lastMessage; lastCheck = g.lastCheck; attempts = g.attempts
+        closureKind = g.closureKind
         switch g.state {
         case "pending": state = .pending
         case "bursting": state = .bursting

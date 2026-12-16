@@ -59,9 +59,11 @@ struct ClassesView: View {
     private var trackedDays: Set<Date> {
         Set(upcoming.filter { $0.isParticipant == true || engine.trackedItem(for: $0) != nil }.map { DateParsing.calendar.startOfDay(for: $0.start) })
     }
-    private var closedDays: Set<Date> {
+    private var closedDays: [Date: Color] {
         let byDay = Dictionary(grouping: upcoming) { DateParsing.calendar.startOfDay(for: $0.start) }
-        return Set(byDay.filter { !$0.value.isEmpty && $0.value.allSatisfy { $0.closure != nil } }.keys)
+        return byDay.compactMapValues { evs in
+            evs.isEmpty || !evs.allSatisfy({ $0.closure != nil }) ? nil : evs.first?.closure?.tint
+        }
     }
     /// Trainer delle lezioni del calendario, con nome di battesimo e foto dall'elenco del centro (gateway ≥ 0.2.25);
     /// senza elenco il nome scritto nella lezione e l'iniziale. Due trainer con lo stesso nome prendono l'iniziale del cognome.
@@ -103,7 +105,7 @@ struct ClassesView: View {
                 Text(day.itLongDay).font(.title3.weight(.bold)).foregroundStyle(.primary).wtRow()
                 let events = dayEvents
                 if let c = events.first(where: { $0.closure != nil && $0.end > Date() })?.closure, events.allSatisfy({ $0.closure != nil }) {
-                    ClosureBanner(note: c.note).wtRow()
+                    ClosureBanner(tag: c).wtRow()
                 }
                 if events.isEmpty && !engine.classes.isEmpty {
                     emptyDay.wtRow()
@@ -248,21 +250,23 @@ struct ClassesView: View {
     }
 }
 
-/// Avviso viola in testa a un giorno in cui il centro è chiuso.
+/// Avviso in testa a un giorno in cui il centro è chiuso (viola) o il profilo è in vacanza o ha l'abbonamento
+/// sospeso (blu o arancione).
 struct ClosureBanner: View {
-    let note: String?
+    let tag: ClosureTag
+    private var note: String? { tag.note?.isEmpty == false ? tag.note : nil }
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "door.left.hand.closed").font(.title3)
+            Image(systemName: tag.symbol).font(.title3)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Centro chiuso").font(.subheadline.weight(.bold))
+                Text(tag.title).font(.subheadline.weight(.bold))
                 Text(note.map { "\($0) · " } ?? "").font(.caption) + Text("il gateway non prova a prenotare").font(.caption)
             }
             Spacer(minLength: 0)
         }
-        .foregroundStyle(.purple)
+        .foregroundStyle(tag.tint)
         .padding(12)
-        .background(Color.purple.opacity(0.14), in: RoundedRectangle(cornerRadius: WTStyle.corner, style: .continuous))
+        .background(tag.tint.opacity(0.14), in: RoundedRectangle(cornerRadius: WTStyle.corner, style: .continuous))
     }
 }
 
@@ -278,7 +282,10 @@ struct ClassCard: View {
     private var minutes: Int { max(0, Int(event.end.timeIntervalSince(event.start) / 60)) }
     private var status: (String, Color) {
         if ended { return (String(localized: "Conclusa"), .secondary) }
-        if let c = event.closure { return (c.note.map { String(localized: "Centro chiuso · \($0)") } ?? String(localized: "Centro chiuso"), .purple) }
+        if let c = event.closure {
+            if c.absence == nil { return (c.note.map { String(localized: "Centro chiuso · \($0)") } ?? String(localized: "Centro chiuso"), .purple) }
+            return (c.note?.isEmpty == false ? "\(c.title) · \(c.note!)" : c.title, c.tint)
+        }
         if event.isParticipant == true { return (String(localized: "Prenotata"), .green) }
         if event.isInWaitingList == true { return (String(localized: "In lista d'attesa"), .orange) }
         if event.bookingInfo?.bookingAvailable == false { return (String(localized: "Prenotazione non disponibile"), .secondary) }
@@ -315,7 +322,7 @@ struct ClassCard: View {
 
     @ViewBuilder private var action: some View {
         if let t = tracked {
-            StateChip(state: t.state)
+            StateChip(state: t.state, absence: t.absence)
         } else if selecting {
             if bookable {
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(.tint)

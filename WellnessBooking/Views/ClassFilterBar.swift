@@ -399,7 +399,8 @@ struct DayStrip: View {
     @Binding var selected: Date
     let counts: [Date: Int]
     let trackedDays: Set<Date>
-    let closedDays: Set<Date>
+    /// Giorni in cui tutte le lezioni sono ferme, col colore del motivo (centro chiuso, vacanza, abbonamento sospeso).
+    let closedDays: [Date: Color]
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -424,8 +425,9 @@ struct DayStrip: View {
         let isToday = cal.isDateInToday(d)
         let n = counts[d] ?? 0
         let weekend = cal.isDateInWeekend(d)
-        let dot: AnyShapeStyle = closedDays.contains(d) ? AnyShapeStyle(isSel ? Color.white : Color.purple)
-            : trackedDays.contains(d) ? (isSel ? AnyShapeStyle(Color.white) : AnyShapeStyle(.tint)) : AnyShapeStyle(Color.clear)
+        let dot: AnyShapeStyle = closedDays[d].map { AnyShapeStyle(isSel ? Color.white : $0) }
+            ?? (trackedDays.contains(d) ? (isSel ? AnyShapeStyle(Color.white) : AnyShapeStyle(.tint)) : AnyShapeStyle(Color.clear))
+
         return VStack(spacing: 3) {
             Text(d.weekdayShort).font(.caption2.weight(.semibold))
                 .foregroundStyle(isSel ? AnyShapeStyle(.white) : weekend ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))

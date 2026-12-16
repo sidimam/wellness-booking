@@ -27,8 +27,8 @@ struct ClassDetailView: View {
     }
     private var bookingStatus: (String, Color) {
         if ended { return (String(localized: "Conclusa"), .secondary) }
-        if event.closure != nil { return (String(localized: "Centro chiuso"), .purple) }
-        if let t = tracked { return (t.state.label, t.state.tint) }
+        if let c = event.closure { return (c.title, c.tint) }
+        if let t = tracked { return (t.stateLabel, t.absence?.tint ?? t.state.tint) }
         if event.isParticipant == true { return (String(localized: "Prenotata"), .green) }
         if event.isInWaitingList == true { return (String(localized: "In lista d'attesa"), .orange) }
         if event.bookingInfo?.bookingAvailable == false { return (String(localized: "Prenotazione non disponibile"), .secondary) }
@@ -105,7 +105,7 @@ struct ClassDetailView: View {
     }
 
     @ViewBuilder private var banners: some View {
-        if let c = event.closure, !ended { ClosureBanner(note: c.note) }
+        if let c = event.closure, !ended { ClosureBanner(tag: c) }
         if event.isParticipant == true { Label("Sei già prenotata/o", systemImage: "checkmark.seal.fill").font(.subheadline.weight(.semibold)).foregroundStyle(.green).frame(maxWidth: .infinity, alignment: .leading).wtCard() }
         if event.isInWaitingList == true { Label("Sei in lista d'attesa", systemImage: "person.2.wave.2").font(.subheadline.weight(.semibold)).foregroundStyle(.orange).frame(maxWidth: .infinity, alignment: .leading).wtCard() }
     }
@@ -196,7 +196,7 @@ struct ClassDetailView: View {
     private func trackedCard(_ t: WatchItem) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                StateChip(state: t.state)
+                StateChip(state: t.state, absence: t.absence)
                 if t.recurring { Label("Ogni settimana", systemImage: "repeat").font(.caption).foregroundStyle(.secondary) }
                 Spacer()
             }

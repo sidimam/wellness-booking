@@ -237,6 +237,7 @@ struct GWItem: Codable, Identifiable, Equatable {
     var maxParticipants: Int?
     var createdBy: String?
     var closureId: String? = nil   // chiusura del centro che tiene ferma la lezione (stato "closed", gateway ≥ 0.2.16)
+    var closureKind: String? = nil // "vacation" | "suspension": ferma per un periodo di assenza del profilo (gateway ≥ 0.2.26)
 }
 
 /// Chiusura del centro (gateway ≥ 0.2.16): giorno o intervallo, fascia oraria facoltativa, motivo.
@@ -253,6 +254,34 @@ struct GWClosure: Codable, Identifiable, Equatable {
     var fromDate: Date? { DateParsing.day(from) }
     var toDate: Date? { to.flatMap { $0.isEmpty ? nil : DateParsing.day($0) } }
 }
+/// Periodo di vacanza o di abbonamento sospeso (gateway ≥ 0.2.26): per i profili indicati il gateway non prenota.
+struct GWAbsence: Codable, Identifiable, Equatable {
+    struct Profile: Codable, Identifiable, Equatable { var id: String; var label: String }
+    /// Lezione già prenotata nel periodo: il gateway non la disdice da solo.
+    struct Booked: Codable, Identifiable, Equatable {
+        var profileId: String; var profileLabel: String; var classId: String; var partitionDate: Int; var name: String; var start: Date
+        var id: String { "\(profileId)|\(classId)|\(partitionDate)" }
+    }
+    var id: String
+    var profileIds: [String]
+    var from: String               // AAAA-MM-GG
+    var to: String? = nil
+    var kind: String
+    var note: String? = nil
+    var title: String? = nil
+    var profiles: [Profile]? = nil
+    var affected: Int? = nil
+    var booked: [Booked]? = nil
+    var absence: AbsenceKind { AbsenceKind(rawValue: kind) ?? .vacation }
+    var fromDate: Date? { DateParsing.day(from) }
+    var toDate: Date? { to.flatMap { $0.isEmpty ? nil : DateParsing.day($0) } }
+    /// Giorni del periodo, estremi compresi.
+    var days: Int {
+        guard let f = fromDate else { return 1 }
+        return (Calendar.current.dateComponents([.day], from: f, to: toDate ?? f).day ?? 0) + 1
+    }
+}
+struct GWAbsences: Codable { var absences: [GWAbsence]; var profiles: [GWAbsence.Profile] }
 struct GWHoliday: Codable, Identifiable, Equatable { var date: String; var name: String; var id: String { date } }
 struct GWClosures: Codable { var closures: [GWClosure]; var openHolidays: [GWHoliday]?; var canEdit: Bool }
 
@@ -494,6 +523,16 @@ actor GatewayClient {
         return try await request("POST", "/closures", body: B(from: from, to: to, startTime: startTime, endTime: endTime, note: note), as: GWClosure.self)
     }
     func deleteClosure(_ id: String) async throws { _ = try await request("DELETE", "/closures/\(id)", as: Empty.self) }
+    // Vacanze e abbonamenti sospesi (gateway ≥ 0.2.26; i più vecchi rispondono 404)
+    func absences() async throws -> GWAbsences { try await request("GET", "/absences", as: GWAbsences.self) }
+    private struct AbsenceBody: Encodable { let profileIds: [String]; let from: String; let to: String?; let kind: String; let note: String }
+    func addAbsence(profileIds: [String], from: String, to: String?, kind: String, note: String) async throws -> GWAbsence {
+        try await request("POST", "/absences", body: AbsenceBody(profileIds: profileIds, from: from, to: to, kind: kind, note: note), as: GWAbsence.self)
+    }
+    func updateAbsence(_ id: String, profileIds: [String], from: String, to: String?, kind: String, note: String) async throws -> GWAbsence {
+        try await request("PUT", "/absences/\(id)", body: AbsenceBody(profileIds: profileIds, from: from, to: to, kind: kind, note: note), as: GWAbsence.self)
+    }
+    func deleteAbsence(_ id: String) async throws { _ = try await request("DELETE", "/absences/\(id)", as: Empty.self) }
     func log(limit: Int = 200) async throws -> [GWLogLine] { try await request("GET", "/log", query: ["limit": String(limit)], as: [GWLogLine].self) }
     /// Riepilogo per la campanella (gateway ≥ 0.2.24; i più vecchi rispondono 404 e la campanella non compare).
     func logSummary(since: Date?) async throws -> GWLogSummary {

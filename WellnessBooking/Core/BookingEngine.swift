@@ -32,6 +32,9 @@ final class BookingEngine: ObservableObject {
     @Published var openHolidays: [GWHoliday] = []      // festività in cui il centro è aperto
     @Published var closuresCanEdit = false
     @Published var closuresAvailable = false           // false con un gateway più vecchio (404)
+    @Published var absences: [GWAbsence] = []          // vacanze e abbonamenti sospesi dei profili visibili (gateway ≥ 0.2.26)
+    @Published var absenceProfiles: [GWAbsence.Profile] = []
+    @Published var absencesAvailable: Bool? = nil      // nil = non ancora letto; false con un gateway più vecchio (404)
     @Published var serverLog: [GWLogLine] = []
     @Published var logSummary: GWLogSummary?   // campanella dello stato del registro (gateway ≥ 0.2.24)
     @Published var serverOnline: Bool? = nil { didSet { if serverOnline != oldValue { WatchBridge.shared.push(self); publishSnapshot() } } }   // nil = non ancora verificato
@@ -485,7 +488,7 @@ final class BookingEngine: ObservableObject {
         let snap = SharedSnapshot(running: isRunning, loggedIn: isLoggedIn, activeBookings: activeBookingsCount,
                                   maxBookings: settings.maxActiveBookings, updated: Date(),
                                   entries: items.filter { $0.start > Date().addingTimeInterval(-3600) }.prefix(20).map {
-                                      .init(id: $0.id, name: $0.name, start: $0.start, end: $0.end, state: $0.state.label,
+                                      .init(id: $0.id, name: $0.name, start: $0.start, end: $0.end, state: $0.stateLabel,
                                             kind: snapshotKind($0.state), fireAt: $0.fireAt(settings: settings),
                                             places: $0.availablePlaces, maxPlaces: $0.maxParticipants)
                                   },

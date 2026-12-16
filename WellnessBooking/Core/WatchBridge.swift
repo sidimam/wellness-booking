@@ -43,7 +43,7 @@ final class WatchBridge: NSObject, WCSessionDelegate {
         let snap = WatchSnapshot(running: running, updated: Date(), entries: items
             .filter { !$0.state.isTerminal || $0.start > Date().addingTimeInterval(-3600) }
             .prefix(12)
-            .map { .init(id: $0.id, name: $0.name, start: $0.start, state: $0.state.label, symbol: $0.state.symbol,
+            .map { .init(id: $0.id, name: $0.name, start: $0.start, state: $0.stateLabel, symbol: $0.stateSymbol,
                          message: $0.lastMessage, places: $0.availablePlaces) },
                                  server: server ? true : nil, serverOnline: server ? serverOnline : nil)
         guard let data = try? JSONEncoder().encode(snap) else { return }

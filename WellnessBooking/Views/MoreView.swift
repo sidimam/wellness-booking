@@ -58,6 +58,11 @@ struct MoreView: View {
                         NavigationLink { ServerProfilesView() } label: { Label(engine.serverUser?.isAdmin == true ? "Profili mywellness (\(engine.profiles.count))" : "Collega il mio account mywellness", systemImage: engine.serverUser?.isAdmin == true ? "person.2" : "person.crop.circle.badge.plus") }
                     }
                     NavigationLink { ServerSettingsView() } label: { Label("Scheduler e osservazione", systemImage: "clock.badge") }
+                    NavigationLink { AbsencesView() } label: {
+                        LabeledContent {
+                            if !engine.absences.isEmpty { Text("\(engine.absences.count)").foregroundStyle(.secondary) }
+                        } label: { Label("Vacanze e sospensioni", systemImage: "airplane") }
+                    }
                     NavigationLink { HeadersView() } label: {
                         LabeledContent { Text(engine.gatewayHeadersSummary).foregroundStyle(.secondary) } label: { Label("Header", systemImage: "list.bullet.rectangle") }
                     }

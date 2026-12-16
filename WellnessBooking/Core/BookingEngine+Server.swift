@@ -189,6 +189,7 @@ extension BookingEngine {
         serverUser = nil; profiles = []; bookings = []; serverStatus = nil; serverSettings = nil
         serverOIDC = false; serverOIDCLinked = false; staff = []; staffProfileID = ""
         closures = []; openHolidays = []; closuresCanEdit = false; closuresAvailable = false
+        absences = []; absenceProfiles = []; absencesAvailable = nil
         serverPollTask?.cancel(); serverPollTask = nil
         items = []
         addLog("Scollegata dal gateway")
@@ -309,6 +310,50 @@ extension BookingEngine {
     func recloseHoliday(_ h: GWHoliday) async {
         do { _ = try await gateway.addClosure(from: h.date, to: nil, startTime: nil, endTime: nil, note: nil); await loadClosures(); await refreshServer(force: false) }
         catch { lastError = error.localizedDescription }
+    }
+
+    // MARK: - Vacanze e abbonamenti sospesi (gateway ≥ 0.2.26)
+
+    func loadAbsences() async {
+        guard isServerMode else { return }
+        do {
+            let r = try await gateway.absences()
+            absences = r.absences; absenceProfiles = r.profiles; absencesAvailable = true
+        } catch {
+            if (error as? GatewayClient.Failure)?.status == 404 { absencesAvailable = false }
+        }
+    }
+
+    /// Nuovo periodo o modifica di uno esistente. Restituisce il periodo salvato (con le lezioni già prenotate che
+    /// ci cadono) oppure l'errore del gateway.
+    func saveAbsence(id: String?, profileIds: [String], from: Date, to: Date?, kind: AbsenceKind, note: String) async -> Result<GWAbsence, Error> {
+        let f = DateParsing.apiDayString(from), t = to.map(DateParsing.apiDayString)
+        let n = note.trimmingCharacters(in: .whitespaces)
+        do {
+            let a: GWAbsence
+            if let id { a = try await gateway.updateAbsence(id, profileIds: profileIds, from: f, to: t, kind: kind.rawValue, note: n) }
+            else { a = try await gateway.addAbsence(profileIds: profileIds, from: f, to: t, kind: kind.rawValue, note: n) }
+            addLog("\(kind.title): \(f)\(t.map { " → \($0)" } ?? "") salvato sul gateway", .info)
+            await loadAbsences(); await refreshServer(force: false)
+            return .success(a)
+        } catch { return .failure(error) }
+    }
+
+    /// Toglie il periodo (per i profili dell'utente): le lezioni ferme tornano in prenotazione.
+    func deleteAbsence(_ a: GWAbsence) async {
+        do { try await gateway.deleteAbsence(a.id); await loadAbsences(); await refreshServer(force: false) }
+        catch { lastError = error.localizedDescription }
+    }
+
+    /// Disdice una lezione già prenotata che cade in un periodo di assenza (anche di un profilo non selezionato).
+    func unbookAbsence(_ b: GWAbsence.Booked) async -> String? {
+        do {
+            try await gateway.unbook(profile: b.profileId, classId: b.classId, partitionDate: b.partitionDate)
+            addLog("Disdetta inviata al gateway: \(b.name) \(b.start.itDateTime) per \(b.profileLabel)", .warn)
+            Haptics.success(enabled: settings.hapticsEnabled)
+            await loadAbsences(); await refreshServer(force: true)
+            return nil
+        } catch { return error.localizedDescription }
     }
 
     func selectProfile(_ id: String) {
