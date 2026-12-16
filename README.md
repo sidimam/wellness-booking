@@ -4,7 +4,12 @@ App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezi
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 38, 16 dicembre 2026)
+## Novità 1.3 (build 39, 16 dicembre 2026)
+
+- **Campanella verde quando è tutto a posto** (prima era blu), arancione con avvisi, rossa con errori: la stessa scala di
+  colori della web UI del gateway 0.2.27.
+
+Dalla build 38 (16 dicembre 2026):
 
 - **Vacanze e sospensioni dell'abbonamento** (gateway 0.2.26). Altro › Vacanze e sospensioni (o il link in fondo a Centro):
   segni i giorni in cui sei in vacanza o hai sospeso l'abbonamento (un giorno o un periodo, una nota, per chi), e in quei

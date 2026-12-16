@@ -5,7 +5,21 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-16
-- **Campanella verde quando è tutto a posto** (commit solo locale, non pubblicato; uscirebbe con la build 39). Come nella
+- **1.3.0 (39) su TestFlight** (Simone: «alla fine ricordati di pubblicare senza chiedermelo»): campanella verde quando è tutto
+  a posto (codice nel commit `c7a3235`, voce qui sotto), insieme al gateway 0.2.27 in produzione. Build 39 in `project.yml`
+  (`xcodegen generate`), caricata alle 11:50 con `scripts/release.sh` («ARCHIVE SUCCEEDED», «Upload succeeded», «EXPORT
+  SUCCEEDED»), elaborata da Apple (VALID, scade il 16/3/2027), nel gruppo interno «Famiglia» (IN_BETA_TESTING), note di test
+  in italiano e inglese. Entitlement dell'app esportata (log di distribuzione di Xcode): `aps-environment` = production,
+  `beta-reports-active`. README «Novità 1.3 (build 39)», wiki Changelog e Features.
+  Prova di non regressione (simulatori iOS/watchOS 27.2, build Debug 39 contro `scripts/mockui.py` del gateway sulla porta
+  8599, avviata con `-mockGateway`): iPhone 18 Pro Max da installazione nuova — permesso delle notifiche, walkthrough,
+  «Salta» → Lezioni con la campanella rossa e «1»; tocco → «Registro del gateway» (errore, avviso, info, prenotazione);
+  «Fine» → campanella verde; Altro con la campanella verde e la riga «Vacanze e sospensioni». iPad Pro 13 — Lezioni con
+  campanella rossa e «1» sullo sfondo della barra. Apple Watch Series 12 46 mm — app Watch 39 installata direttamente e
+  avviata («Gateway di casa attivo», lezioni; sul Watch non c'è campanella). Screenshot in
+  `/private/tmp/claude-501/s/937800066819/scratchpad/shots-b39/`. Non verificato: il widget sulla schermata Home, iOS 17,
+  un iPhone vero.
+- **Campanella verde quando è tutto a posto** (commit `c7a3235`, uscito con la build 39). Come nella
   web UI del gateway (commit `b78e83f`, dove Simone ha chiesto l'icona «verde quando è tutto a posto, arancio quando c'è un
   alert, rosso quando c'è un errore»), poi per l'app: «Sì, anche nell'app». `BellState.color` per `info` da blu a verde;
   arancione e rosso invariati, sfondo e numero come prima. File: `WellnessBooking/Views/Shared.swift`.
