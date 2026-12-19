@@ -5,6 +5,11 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-19
+- **1.3.0 (41) su TestFlight** (Simone: «alla fine pubblica»): «Altro» come le Impostazioni e app anche per iPad (codice e
+  build 41 nel commit `01c3dc0`, voce qui sotto). Caricata alle 19:38 con `scripts/release.sh` («ARCHIVE SUCCEEDED»,
+  «Upload succeeded», «EXPORT SUCCEEDED»), elaborata da Apple (VALID, scade il 19/3/2027), nel gruppo interno «Famiglia»
+  (IN_BETA_TESTING), note di test in italiano e inglese. Entitlement dell'app esportata (log di distribuzione di Xcode):
+  `aps-environment` = production. Wiki Changelog e Features (`3cde5b4`). Prove: quelle della voce qui sotto.
 - **«Altro» come le Impostazioni di iOS; l'app diventa anche per iPad** (esce con la build 41). Simone: «su ios for iphone
   deve essere come le impostazioni di ios in un iphone. Argomenti e poi si entra dentro dove ci sono le selezioni e le
   opzione in una sorta di drill-down menu. per ios per ipad invece si inizia come le impostazioni di ipad cioè a colonne e
