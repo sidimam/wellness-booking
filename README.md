@@ -1,10 +1,22 @@
 # Wellness Booking
 
-App iOS (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezioni di un centro
+App per iPhone e iPad (SwiftUI, iOS 17+) con companion Apple Watch che prenota da sola le lezioni di un centro
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 40, 16 dicembre 2026)
+## Novità 1.3 (build 41, 19 dicembre 2026)
+
+- **Altro come le Impostazioni di iOS.** Su iPhone un elenco di argomenti con le icone colorate: in cima la scheda con
+  l'utente e il server di casa (come l'account Apple), poi gli argomenti del gateway (Il mio profilo, Persone del centro,
+  Profili, Scheduler e osservazione, Vacanze e sospensioni, Sicurezza), poi l'app (Notifiche, Aspetto, Lingua, iCloud),
+  poi Registro attività e Informazioni; ogni argomento apre la sua pagina e da lì si scende ancora (Server di casa ›
+  Header). Su iPad due colonne come le Impostazioni di iPad: argomenti a sinistra, pagina a destra, che scende di livello
+  nella colonna di destra.
+- **App iPad vera.** Fino alla build 40 l'app era solo per iPhone e sull'iPad girava in una finestra da iPhone; ora è
+  un'app iPad (anche il widget): tutto schermo, anche in orizzontale e nelle finestre di iPadOS. In una finestra stretta
+  «Altro» torna all'elenco come su iPhone.
+
+Dalla build 40 (16 dicembre 2026):
 
 - **Campanella più visibile**: bordino bianco e un filo d'ombra, verde e arancione più scuri, così si legge sul vetro
   chiaro della barra con ogni colore dell'app (come nella web UI del gateway 0.2.28).
@@ -143,8 +155,9 @@ Dalla build 28:
   prenotazioni fatte direttamente su mywellness (`isParticipant` dal calendario letto con il login).
 - **Account**: login con le credenziali mywellness (Keychain). Centro configurabile tramite URL del widget.
 - **Apple Watch**: stato delle lezioni seguite, Avvia/Ferma motore, Aggiorna (WatchConnectivity).
-- **Altro**: colore app + icona alternativa (7 colori, Icon Composer), tema chiaro/scuro, iCloud KVS
-  (impostazioni e lezioni, non la password), notifiche di prova, registro attività esportabile, walkthrough.
+- **Altro** (dalla build 41 come le Impostazioni: argomenti e pagine su iPhone, due colonne su iPad): colore app + icona
+  alternativa (7 colori, Icon Composer), tema chiaro/scuro, lingua, iCloud KVS (impostazioni e lezioni, non la password),
+  notifiche di prova, registro attività esportabile, walkthrough.
 
 ## Limite iOS da conoscere
 

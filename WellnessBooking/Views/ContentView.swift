@@ -14,7 +14,7 @@ struct ContentView: View {
                 .badge(engine.items.filter { !$0.state.isTerminal && $0.state != .closed }.count).tag(1)
             NavigationStack { CenterView() }
                 .tabItem { Label("Centro", systemImage: "building.2") }.tag(3)
-            NavigationStack { MoreView() }
+            MoreView()   // ha la sua navigazione: pila su iPhone, due colonne su iPad (build 41)
                 .tabItem { Label("Altro", systemImage: "ellipsis.circle") }.tag(2)
         }
         .fullScreenCover(isPresented: .init(get: { !walkthroughDone }, set: { walkthroughDone = !$0 })) {

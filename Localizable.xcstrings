@@ -731,6 +731,62 @@
         }
       }
     },
+    "Accesso": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugang"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès"
+          }
+        }
+      }
+    },
+    "Account mywellness": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mywellness-Konto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mywellness account"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuenta mywellness"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte mywellness"
+          }
+        }
+      }
+    },
     "Account Technogym mywellness": {
       "localizations": {
         "de": {
@@ -2247,6 +2303,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Club fermé"
+          }
+        }
+      }
+    },
+    "Collega il container wellness-gateway": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde den wellness-gateway-Container"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect the wellness-gateway container"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta el contenedor wellness-gateway"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez le conteneur wellness-gateway"
           }
         }
       }
@@ -3905,6 +3989,62 @@
         }
       }
     },
+    "iCloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        }
+      }
+    },
+    "iCloud sincronizza impostazioni e lezioni selezionate tra i tuoi dispositivi (non la password).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud synchronisiert Einstellungen und ausgewählte Kurse zwischen deinen Geräten (nicht das Passwort)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud syncs settings and selected classes across your devices (not the password)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud sincroniza ajustes y clases seleccionadas entre tus dispositivos (no la contraseña)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud synchronise réglages et cours sélectionnés entre vos appareils (pas le mot de passe)."
+          }
+        }
+      }
+    },
     "Il centro è aperto: il gateway prenota": {
       "localizations": {
         "de": {
@@ -3929,6 +4069,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le club est ouvert : la passerelle réserve"
+          }
+        }
+      }
+    },
+    "Il colore cambia anche l'icona.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Farbe ändert auch das Symbol."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The color also changes the icon."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El color también cambia el icono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La couleur change aussi l'icône."
           }
         }
       }
@@ -4831,6 +4999,34 @@
         }
       }
     },
+    "La lingua si applica subito ai testi e completamente al riavvio dell'app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sprache gilt sofort für Texte und vollständig nach Neustart der App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The language applies to texts right away and fully after restarting the app."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El idioma se aplica de inmediato a los textos y por completo al reiniciar la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La langue s'applique aussitôt aux textes et complètement au redémarrage de l'app."
+          }
+        }
+      }
+    },
     "Le chiusure le cambia l'amministratore del gateway.": {
       "localizations": {
         "de": {
@@ -5527,6 +5723,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun avertissement ni erreur"
+          }
+        }
+      }
+    },
+    "Nessun profilo mywellness": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein mywellness-Profil"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mywellness profile"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún perfil mywellness"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun profil mywellness"
           }
         }
       }
@@ -9281,6 +9505,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vider"
+          }
+        }
+      }
+    },
+    "Tema": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thème"
           }
         }
       }

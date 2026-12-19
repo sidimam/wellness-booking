@@ -4,6 +4,45 @@ Una voce per ogni modifica, la più recente in alto, raggruppate per giorno. Ser
 senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, perché, dove, come è stato provato).
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
+## 2026-12-19
+- **«Altro» come le Impostazioni di iOS; l'app diventa anche per iPad** (esce con la build 41). Simone: «su ios for iphone
+  deve essere come le impostazioni di ios in un iphone. Argomenti e poi si entra dentro dove ci sono le selezioni e le
+  opzione in una sorta di drill-down menu. per ios per ipad invece si inizia come le impostazioni di ipad cioè a colonne e
+  poi anche li segue il ragionamento drill-down menu.»
+  - iPhone: `MoreView` è un elenco di argomenti (`MoreTopic`) con le icone bianche su quadrati colorati (`MoreIcon`), in
+    gruppi vicini come Impostazioni: in cima la scheda dell'utente e del server di casa (`MoreAccountCard`, come l'account
+    Apple), poi gli argomenti del gateway (Il mio profilo mywellness, Persone del centro, Profili, Scheduler e
+    osservazione, Vacanze e sospensioni, Sicurezza solo per gli amministratori) o, senza server, Account mywellness,
+    Centro e Scheduler; poi Notifiche, Aspetto, Lingua, iCloud; poi Registro attività e Informazioni. A destra il valore
+    (numero di profili e di periodi, livello e punteggio di sicurezza, tema, lingua, iCloud Sì/No). Ogni argomento apre la
+    sua pagina (`MoreTopicPage`) e da lì si scende ancora (Server di casa › Header). Pagine nuove: `ServerPage` (stato,
+    accesso, Scollega; senza server i campi di accesso), `LocalAccountPage`, `LocalCenterPage`, `LocalSchedulerPage`,
+    `NotificationsPage`, `AppearancePage`, `LanguagePage`, `ICloudPage`, `AboutPage`; le altre sono le viste di prima.
+  - iPad: con larghezza regolare `NavigationSplitView` a due colonne (argomenti a sinistra, larghi 320–420 punti, con la
+    fascia colorata e la campanella; a destra la pagina scelta dentro una sua `NavigationStack`, così il drill-down resta
+    nella colonna di destra e cambiando argomento si riparte dalla pagina principale). Se l'argomento scelto sparisce
+    (Scollega, non più amministratore) si torna alla scheda in alto. Nella colonna di sinistra la sicurezza mostra solo il
+    livello (con il punteggio la riga andava a capo; lì dentro `horizontalSizeClass` vale compact, quindi lo decide
+    `MoreView` e lo passa alla riga).
+  - **L'app era solo per iPhone** (`TARGETED_DEVICE_FAMILY: "1"`): sull'iPad girava in una finestra da iPhone e le colonne
+    non sarebbero mai comparse. Ora app e widget sono `"1,2"`, con tutte e quattro le orientazioni su iPad (le chiede il
+    multitasking a finestre); su iPhone resta solo verticale. Le icone alternative ci sono anche per iPad
+    (`CFBundleIcons~ipad`).
+  - `ContentView`: la scheda Altro non è più dentro una `NavigationStack` (ha la sua navigazione). 9 testi nuovi tradotti in
+    en, es, fr, de (582 chiavi).
+  - File: `WellnessBooking/Views/MoreView.swift`, `WellnessBooking/Views/ContentView.swift`, `Localizable.xcstrings`,
+    `project.yml` (iPad e build 41), `README.md`.
+  - Prove (build Debug 41 contro `scripts/mockui.py` del gateway sulla porta 8599, `-mockGateway`, simulatori iOS 27.2):
+    iPhone 18 Pro Max in italiano e in inglese (tutti i testi nuovi tradotti), Aspetto, Lingua e Server di casa › Header
+    (tre livelli), Scollega → pagina con i campi di accesso → elenco senza server (Account, Centro, Scheduler locale);
+    iPad Pro 13: in una finestra stretta l'elenco come su iPhone; a tutto schermo due colonne, Server di casa › Header
+    nella colonna di destra con la freccia indietro, cambio di argomento (Aspetto, Sicurezza, Persone) che riparte dalla
+    pagina principale, tema scuro, orizzontale; Lezioni, Prenotazioni, Centro e il foglio di una lezione a tutta larghezza.
+    App Watch 41 installata e avviata («Gateway di casa attivo»). Screenshot in
+    `/private/tmp/claude-501/s/937800066819/scratchpad/shots-b41/`. Non verificato: widget sulla schermata Home
+    dell'iPad, iPad mini e 11 pollici, dispositivi veri, iOS 17. Restano 12 testi che dicono «iPhone» (alcuni giusti, come
+    quelli del Watch): sull'iPad si legge per esempio «questo iPhone».
+
 ## 2026-12-16
 - **1.3.0 (40) su TestFlight** (pubblicata senza chiedere, regola del 16/12): campanella col bordino bianco (codice nel commit
   `f3c43ee`, voce qui sotto), insieme al gateway 0.2.28 in produzione. Build 40 in `project.yml` (`xcodegen generate`),
