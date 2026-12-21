@@ -4,7 +4,15 @@ App per iPhone e iPad (SwiftUI, iOS 17+) con companion Apple Watch che prenota d
 Technogym **mywellness** (es. Wellness Town, Roma) all'apertura delle prenotazioni e, se la classe è
 piena, tiene un **osservazione** che prende al volo i posti che si liberano.
 
-## Novità 1.3 (build 41, 19 dicembre 2026)
+## Novità 1.3 (build 42, 21 dicembre 2026)
+
+- **DISDICI nella scheda della lezione**, come nell'app Technogym: una lezione prenotata (dal gateway o da mywellness) ha
+  in basso il pulsante rosso DISDICI, con la conferma; se è di una ricorrenza si può disdire solo questa lezione o anche
+  fermare la ricorrenza. In Prenotazioni si tocca una lezione per aprirne la scheda; restano lo scorrimento a sinistra
+  (pulsante ora rosso) e la pressione lunga con «Disdici». La disdetta usa il profilo della lezione anche nell'elenco
+  con più profili (prima partiva con il profilo selezionato).
+
+Dalla build 41 (19 dicembre 2026):
 
 - **Altro come le Impostazioni di iOS.** Su iPhone un elenco di argomenti con le icone colorate: in cima la scheda con
   l'utente e il server di casa (come l'account Apple), poi gli argomenti del gateway (Il mio profilo, Persone del centro,

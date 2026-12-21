@@ -255,7 +255,7 @@ final class BookingEngine: ObservableObject {
     }
 
     func cancelBooking(_ item: WatchItem) async {
-        if isServerMode { await serverUnbook(classId: item.classId, partitionDate: item.partitionDate); return }
+        if isServerMode { await serverUnbook(classId: item.classId, partitionDate: item.partitionDate, profileId: item.profileId); return }
         if !isLoggedIn { guard await login() else { return } }
         do {
             if try await api.unbook(classId: item.classId, partitionDate: item.partitionDate) {

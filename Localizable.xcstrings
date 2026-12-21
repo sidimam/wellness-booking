@@ -3204,6 +3204,34 @@
         }
       }
     },
+    "Disdici e ferma la ricorrenza": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stornieren und Wiederholung beenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel and stop recurrence"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anular y detener la repetición"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler et arrêter la récurrence"
+          }
+        }
+      }
+    },
     "Disdici su mywellness": {
       "localizations": {
         "de": {
@@ -3985,6 +4013,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Graphite"
+          }
+        }
+      }
+    },
+    "Le prossime settimane il gateway continua a prenotarla, a meno che non fermi anche la ricorrenza.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Gateway bucht sie in den nächsten Wochen weiter, es sei denn, die Wiederholung wird ebenfalls beendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the coming weeks the gateway keeps booking it, unless you also stop the recurrence."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las próximas semanas el gateway seguirá reservándola, salvo que también detengas la repetición."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les semaines suivantes, le gateway continuera à la réserver, sauf si vous arrêtez aussi la récurrence."
+          }
+        }
+      }
+    },
+    "Tutte le prenotazioni attive del profilo, fatte dal gateway o dall'app/sito Technogym. Tocca una lezione e poi Disdici, oppure scorri a sinistra.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle aktiven Buchungen des Profils, vom Gateway oder in der Technogym-App/Website gemacht. Einen Kurs antippen und dann Stornieren, oder nach links wischen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All active bookings of the profile, made by the gateway or in the Technogym app/website. Tap a class and then Unbook, or swipe left."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las reservas activas del perfil, hechas por el gateway o en la app/web de Technogym. Toca una clase y luego Anular, o desliza a la izquierda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les réservations actives du profil, faites par le gateway ou dans l'app/le site Technogym. Touchez un cours puis Désinscrire, ou balayez vers la gauche."
           }
         }
       }
@@ -9730,34 +9814,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toutes"
-          }
-        }
-      }
-    },
-    "Tutte le prenotazioni attive del profilo, fatte dal gateway o dall'app/sito Technogym. Scorri a sinistra per disdire.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle aktiven Buchungen des Profils, vom Gateway oder in der Technogym-App/Website gemacht. Nach links wischen zum Stornieren."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All active bookings of the profile, made by the gateway or in the Technogym app/website. Swipe left to cancel."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todas las reservas activas del perfil, hechas por el gateway o en la app/web de Technogym. Desliza a la izquierda para anular."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toutes les réservations actives du profil, faites par le gateway ou dans l'app/le site Technogym. Balayez vers la gauche pour annuler."
           }
         }
       }

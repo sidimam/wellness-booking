@@ -8,8 +8,20 @@ struct ClassDetailView: View {
     let event: ClassEvent
     @State private var askBook = false
     @State private var confirmRemove = false
+    @State private var confirmCancel = false
+    @State private var cancelling = false
 
     private var tracked: WatchItem? { engine.trackedItem(for: event) }
+    /// Lezione prenotata e non ancora finita: in basso c'è DISDICI, come nell'app Technogym (Simone, 21/12/2026: «le
+    /// prenotazioni prese non si possono più disdire da iphone con la nuova interfaccia»). Fino alla build 41 la scheda
+    /// aveva solo RIMUOVI per le lezioni seguite e niente per quelle prenotate da mywellness: si disdiceva solo scorrendo
+    /// la riga in Prenotazioni, e non si vedeva.
+    private var isBooked: Bool { !ended && (event.isParticipant == true || tracked?.state == .booked) }
+    private var cancelMessage: String {
+        let what = "\(event.name) · \(event.start.itShortDay) \(event.start.itTime)"
+        guard tracked?.recurring == true else { return what }
+        return what + "\n" + String(localized: "Le prossime settimane il gateway continua a prenotarla, a meno che non fermi anche la ricorrenza.")
+    }
     private var probe: WatchItem { WatchItem(event: event, recurring: false) }
     private var ended: Bool { event.end <= Date() }
     private var minutes: Int { max(0, Int(event.end.timeIntervalSince(event.start) / 60)) }
@@ -70,6 +82,15 @@ struct ClassDetailView: View {
                 Button("Annulla", role: .cancel) {}
             } message: {
                 Text("L'app prenoterà all'apertura delle prenotazioni e, se la classe è piena, attiverà l'osservazione per prendere al volo i posti che si liberano.")
+            }
+            .confirmationDialog("Disdire la prenotazione?", isPresented: $confirmCancel, titleVisibility: .visible) {
+                Button("Disdici su mywellness", role: .destructive) { cancel(stopRule: false) }
+                if tracked?.recurring == true {
+                    Button("Disdici e ferma la ricorrenza", role: .destructive) { cancel(stopRule: true) }
+                }
+                Button("Annulla", role: .cancel) {}
+            } message: {
+                Text(cancelMessage)
             }
             .alert("Rimuovere la lezione?", isPresented: $confirmRemove) {
                 Button("Rimuovi", role: .destructive) { if let t = tracked { engine.remove(t); dismiss() } }
@@ -213,7 +234,13 @@ struct ClassDetailView: View {
                 Text(bookingStatus.0).font(.subheadline.weight(.bold)).foregroundStyle(bookingStatus.1).lineLimit(1)
             }
             Spacer()
-            if tracked != nil {
+            if isBooked {
+                if cancelling {
+                    ProgressView().padding(.horizontal, 14)
+                } else {
+                    Button("Disdici", role: .destructive) { confirmCancel = true }.buttonStyle(CapsuleButtonStyle(destructive: true))
+                }
+            } else if tracked != nil {
                 Button("Rimuovi", role: .destructive) { confirmRemove = true }.buttonStyle(CapsuleButtonStyle(prominent: false))
             } else if event.closure == nil && event.isParticipant != true {
                 Button("Prenota") { askBook = true }.buttonStyle(CapsuleButtonStyle())
@@ -221,6 +248,19 @@ struct ClassDetailView: View {
         }
         .padding(.horizontal, 16).padding(.vertical, 12)
         .background(.bar)
+    }
+
+    /// Disdice la lezione (con il profilo della lezione seguita, se c'è) e chiude la scheda; con `stopRule` ferma anche la
+    /// ricorrenza, che disdice questa e le lezioni future della serie.
+    private func cancel(stopRule: Bool) {
+        if stopRule, let t = tracked { engine.removeRule(of: t); dismiss(); return }
+        let item = tracked ?? probe
+        cancelling = true
+        Task {
+            await engine.cancelBooking(item)
+            cancelling = false
+            dismiss()
+        }
     }
 
     private func subscribe(recurring: Bool) {

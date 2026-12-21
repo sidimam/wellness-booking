@@ -395,8 +395,12 @@ extension BookingEngine {
         await refreshServer(force: false)
     }
 
-    func serverUnbook(classId: String, partitionDate: Int) async {
-        guard let p = selectedProfile else { return }
+    /// Disdice su mywellness tramite il gateway. `profileId` è quello della lezione seguita (che può essere di un profilo
+    /// non selezionato, nell'elenco con tutti i profili); senza, il profilo selezionato.
+    func serverUnbook(classId: String, partitionDate: Int, profileId: String? = nil) async {
+        guard let p = profileId.flatMap({ id in profiles.first { $0.id == id } }) ?? selectedProfile else {
+            addLog("Disdetta non inviata: nessun profilo mywellness", .error); return
+        }
         do {
             try await gateway.unbook(profile: p.id, classId: classId, partitionDate: partitionDate)
             addLog("Disdetta inviata al gateway per \(p.label)", .warn)

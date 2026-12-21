@@ -105,14 +105,19 @@ extension ClosureTag {
     var tint: Color { absence?.tint ?? .purple }
 }
 
-/// Pulsante a capsula pieno (PRENOTA).
+/// Pulsante a capsula pieno (PRENOTA); `destructive` = rosso pieno (DISDICI).
 struct CapsuleButtonStyle: ButtonStyle {
     var prominent = true
+    var destructive = false
+    private var fill: AnyShapeStyle {
+        if destructive { return AnyShapeStyle(Color.red) }
+        return prominent ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.secondary.opacity(0.16))
+    }
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.caption.weight(.heavy)).textCase(.uppercase)
             .padding(.horizontal, 14).padding(.vertical, 7)
-            .foregroundStyle(prominent ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
-            .background(prominent ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.secondary.opacity(0.16)), in: Capsule())
+            .foregroundStyle(prominent || destructive ? AnyShapeStyle(.white) : AnyShapeStyle(.tint))
+            .background(fill, in: Capsule())
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }

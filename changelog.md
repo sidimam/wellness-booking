@@ -4,6 +4,36 @@ Una voce per ogni modifica, la più recente in alto, raggruppate per giorno. Ser
 senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, perché, dove, come è stato provato).
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
+## 2026-12-21
+- **DISDICI nella scheda della lezione; build 42** (Simone: «le prenotazioni prese non si possono più disdire da iphone
+  con la nuova interfaccia»). Diagnosi: dal 16/12 il log del gateway in produzione non ha nessuna richiesta di disdetta
+  (né `POST …/unbook` né `DELETE /items`); il 20/12 alle 20:47 l'app era aperta e il gateway ha rilevato una disdetta
+  fatta da mywellness. La scheda lezione in stile Technogym (dalla build 28) non aveva un pulsante per disdire: RIMUOVI
+  solo per le lezioni seguite, niente per quelle prenotate da mywellness; si disdiceva solo scorrendo la riga in
+  Prenotazioni, che non si vede (sul simulatore funziona). Ora:
+  - `ClassDetailView`: lezione prenotata e non finita (`isParticipant` o lezione seguita in stato prenotata) → in basso
+    DISDICI rosso (`CapsuleButtonStyle(destructive:)`), conferma «Disdire la prenotazione?» con «Disdici su mywellness» e,
+    per una ricorrenza, «Disdici e ferma la ricorrenza»; rotellina finché il gateway risponde, poi la scheda si chiude.
+  - `WatchListView`: le prenotazioni si toccano e aprono la scheda; pressione lunga con «Disdici» (anteprima con gli
+    angoli della scheda); pulsante dello scorrimento rosso; VoiceOver legge ogni prenotazione come un pulsante. Le righe
+    seguite aprono la scheda (solo del profilo selezionato) e hanno il menu con Disdici e Rimuovi. Nota: «Tocca una
+    lezione e poi Disdici, oppure scorri a sinistra».
+  - `serverUnbook(…, profileId:)`: la disdetta usa il profilo della lezione seguita; prima partiva sempre con il profilo
+    selezionato, sbagliato per le righe di un altro profilo nell'elenco con più profili. Senza profilo lo scrive nel
+    registro invece di non fare niente.
+  - 3 frasi nuove tradotte in de/en/es/fr (una sostituisce la vecchia nota «Scorri a sinistra…»): 584 chiavi.
+  - `CURRENT_PROJECT_VERSION` 42; README «Novità 1.3 (build 42)».
+  File: `WellnessBooking/Views/ClassDetailView.swift`, `WellnessBooking/Views/WatchListView.swift`,
+  `WellnessBooking/Views/WTStyle.swift`, `WellnessBooking/Core/BookingEngine.swift`,
+  `WellnessBooking/Core/BookingEngine+Server.swift`, `Localizable.xcstrings`, `project.yml`, `README.md`.
+  Prove (simulatori iOS 27.2, mock del gateway con una copia temporanea in cui una lezione seguita con ricorrenza è
+  prenotata): iPhone 18 Pro Max — tocco su una prenotazione del gateway → scheda con DISDICI → conferma con le due
+  scelte → «Disdici su mywellness» → la prenotazione sparisce; da Lezioni la lezione prenotata da mywellness → DISDICI →
+  conferma senza scelta della ricorrenza → la spunta verde sparisce; pressione lunga → menu «Disdici»; scorrimento →
+  pulsante rosso. iPad Pro 13 (finestra stretta): tocco su una lezione seguita in «Concluse» → scheda con DISDICI.
+  Prima della correzione, sulla build 41: scorrimento → Disdici → conferma funzionava. Non provato: «Disdici e ferma la
+  ricorrenza» fino in fondo (usa `removeRule`, lo stesso di «Stop ricorrenza»), modalità senza gateway, dispositivi veri.
+
 ## 2026-12-19
 - **1.3.0 (41) su TestFlight** (Simone: «alla fine pubblica»): «Altro» come le Impostazioni e app anche per iPad (codice e
   build 41 nel commit `01c3dc0`, voce qui sotto). Caricata alle 19:38 con `scripts/release.sh` («ARCHIVE SUCCEEDED»,

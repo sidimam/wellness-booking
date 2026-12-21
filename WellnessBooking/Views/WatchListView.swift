@@ -3,9 +3,11 @@ import SwiftUI
 /// Lezioni seguite + prenotazioni attive (gateway e mywellness), con disdetta.
 struct WatchListView: View {
     @EnvironmentObject var engine: BookingEngine
-    @State private var confirmCancel: (name: String, classId: String, partitionDate: Int)?
+    @State private var confirmCancel: (name: String, classId: String, partitionDate: Int, profileId: String?)?
     @State private var confirmLeave: WatchItem?
     @State private var confirmRemove: (item: WatchItem, rule: Bool)?
+    /// Scheda della lezione aperta toccando una riga: in basso c'è DISDICI (build 42).
+    @State private var detail: ClassEvent?
 
     private var accent: Color { AppIconColor.tint(for: engine.settings.accent) }
     private var appColor: AppIconColor { AppIconColor.color(for: engine.settings.accent) }
@@ -16,6 +18,13 @@ struct WatchListView: View {
         return engine.items.contains { $0.classId == e.id && $0.partitionDate == e.partitionDate && $0.profileId == pid }
     }
     private var done: [WatchItem] { engine.items.filter { $0.state.isTerminal } }
+    /// La lezione di una riga seguita, per aprirne la scheda: solo per il profilo selezionato, perché la scheda legge e
+    /// disdice con quello.
+    private func event(for item: WatchItem) -> ClassEvent? {
+        if engine.isServerMode, item.profileId != nil, item.profileId != engine.selectedProfile?.id { return nil }
+        let match = { (e: ClassEvent) in e.id == item.classId && e.partitionDate == item.partitionDate }
+        return engine.bookings.first(where: match) ?? engine.classes.first(where: match)
+    }
     /// Titolo e nota delle lezioni ferme: centro chiuso, vacanza o abbonamento sospeso (o un misto).
     private var closedKinds: Set<String> { Set(closedItems.map { $0.absence?.rawValue ?? "closed" }) }
     private var closedTitle: String {
@@ -53,9 +62,18 @@ struct WatchListView: View {
                             Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
                         }
                         .wtCard(padding: 10)
+                        .contentShape(Rectangle())
+                        .onTapGesture { detail = e }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(.isButton)
+                        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: WTStyle.corner, style: .continuous))
+                        .contextMenu {
+                            Button(role: .destructive) { confirmCancel = (e.name, e.id, e.partitionDate, nil) } label: { Label("Disdici", systemImage: "xmark.circle") }
+                        }
                         .wtRow()
                         .swipeActions(edge: .trailing) {
-                            Button(role: .destructive) { confirmCancel = (e.name, e.id, e.partitionDate) } label: { Label("Disdici", systemImage: "xmark.circle") }
+                            Button(role: .destructive) { confirmCancel = (e.name, e.id, e.partitionDate, nil) } label: { Label("Disdici", systemImage: "xmark.circle") }
+                                .tint(.red)
                         }
                     }
                     // Note come righe e non come footer: nell'elenco semplice il footer ha uno sfondo bianco a tutta larghezza.
@@ -64,7 +82,7 @@ struct WatchListView: View {
                             Text("Prenotazioni attive \(p.activeBookings)/\(p.maxBookings)" + (p.limits ?? []).map { " · " + $0.summary }.joined())
                                 .foregroundStyle(p.activeBookings >= p.maxBookings ? .orange : .secondary)
                         }
-                        Text("Tutte le prenotazioni attive del profilo, fatte dal gateway o dall'app/sito Technogym. Scorri a sinistra per disdire.")
+                        Text("Tutte le prenotazioni attive del profilo, fatte dal gateway o dall'app/sito Technogym. Tocca una lezione e poi Disdici, oppure scorri a sinistra.")
                     }
                     .noteRow()
                 } header: { sectionTitle("Prenotate su mywellness · \(engine.selectedProfile?.label ?? "")") }
@@ -96,11 +114,12 @@ struct WatchListView: View {
         }
         .wtHeader(appColor)
         .refreshable { await engine.refreshClasses() }
+        .sheet(item: $detail) { e in ClassDetailView(event: e).environmentObject(engine) }
         .alert("Disdire la prenotazione?", isPresented: .init(get: { confirmCancel != nil }, set: { if !$0 { confirmCancel = nil } })) {
             Button("Disdici su mywellness", role: .destructive) {
                 if let c = confirmCancel {
                     Task {
-                        if engine.isServerMode { await engine.serverUnbook(classId: c.classId, partitionDate: c.partitionDate) }
+                        if engine.isServerMode { await engine.serverUnbook(classId: c.classId, partitionDate: c.partitionDate, profileId: c.profileId) }
                         else if let it = engine.items.first(where: { $0.classId == c.classId && $0.partitionDate == c.partitionDate }) { await engine.cancelBooking(it) }
                     }
                 }
@@ -163,7 +182,21 @@ struct WatchListView: View {
 
     @ViewBuilder
     private func row(_ item: WatchItem) -> some View {
+        let canCancel = item.state == .booked && item.start > Date()
         WatchItemRow(item: item, settings: engine.settings, showProfile: engine.isServerMode && engine.profiles.count > 1)
+            .contentShape(Rectangle())
+            .onTapGesture { if let e = event(for: item) { detail = e } }
+            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: WTStyle.corner, style: .continuous))
+            .contextMenu {
+                if canCancel {
+                    Button(role: .destructive) { confirmCancel = (item.name, item.classId, item.partitionDate, item.profileId) } label: { Label("Disdici", systemImage: "xmark.circle") }
+                }
+                Button(role: .destructive) {
+                    if engine.isServerMode && (item.state == .booked || item.state == .waitingList) { confirmRemove = (item, false) } else { engine.remove(item) }
+                } label: {
+                    Label(item.state == .booked ? "Rimuovi e disdici" : (item.state == .waitingList ? "Rimuovi ed esci dalla lista" : "Rimuovi"), systemImage: "trash")
+                }
+            }
             .wtRow()
             .swipeActions(edge: .trailing) {
                 // Rimuovere = anche disdire su mywellness (prenotazione o lista d'attesa), lato gateway.
@@ -178,8 +211,8 @@ struct WatchListView: View {
             }
             .swipeActions(edge: .leading) {
                 if case .failed = item.state { Button { engine.retry(item) } label: { Label("Riprova", systemImage: "arrow.clockwise") }.tint(.blue) }
-                if item.state == .booked, item.start > Date() {
-                    Button { confirmCancel = (item.name, item.classId, item.partitionDate) } label: { Label("Disdici", systemImage: "xmark.circle") }.tint(.red)
+                if canCancel {
+                    Button { confirmCancel = (item.name, item.classId, item.partitionDate, item.profileId) } label: { Label("Disdici", systemImage: "xmark.circle") }.tint(.red)
                 }
             }
     }
