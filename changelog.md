@@ -5,6 +5,11 @@ senza rileggere le conversazioni: ogni commit aggiunge qui la sua voce (cosa, pe
 Le voci fino al 16/11/2026 sono ricostruite dalla storia git (messaggio del commit e hash).
 
 ## 2026-12-21
+- **1.3.0 (42) su TestFlight** (regola «pubblicare alla fine senza chiedere»): DISDICI nella scheda della lezione (codice e
+  build 42 nel commit `4ef37f7`, voce qui sotto). Caricata alle 08:40 con `scripts/release.sh` («ARCHIVE SUCCEEDED»,
+  «Upload succeeded», «EXPORT SUCCEEDED»), elaborata da Apple (VALID, scade il 21/3/2027), nel gruppo interno «Famiglia»
+  (IN_BETA_TESTING), note di test in italiano e inglese. Entitlement dell'app esportata (log di distribuzione di Xcode):
+  `aps-environment` = production. Wiki Changelog e Features (`b8ae771`). Prove: quelle della voce qui sotto.
 - **DISDICI nella scheda della lezione; build 42** (Simone: «le prenotazioni prese non si possono più disdire da iphone
   con la nuova interfaccia»). Diagnosi: dal 16/12 il log del gateway in produzione non ha nessuna richiesta di disdetta
   (né `POST …/unbook` né `DELETE /items`); il 20/12 alle 20:47 l'app era aperta e il gateway ha rilevato una disdetta
